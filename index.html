@@ -1,1808 +1,999 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gia Phả Dòng Họ - Cây Chính & Mở Rộng Nhánh Tiên Tổ</title>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #F8F5F0;
-      color: #2B231D;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: linear-gradient(to right, #6B1414, #8B1E1E, #6B1414);
-      color: #FEF3C7;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid #D4AF37;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-      flex-shrink: 0;
-      z-index: 30;
-    }
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .header-logo {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid #D4AF37; background: #451a03;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-    }
-    .header-title h1 { font-size: 18px; font-weight: bold; color: #FDE68A; letter-spacing: 0.5px; display: inline-block; }
-    .header-title p { font-size: 11px; color: rgba(254, 243, 199, 0.8); }
-    .btn-edit-title {
-      background: none; border: 1px solid rgba(253, 230, 138, 0.4);
-      color: #FDE68A; font-size: 11px; padding: 2px 6px; border-radius: 4px; cursor: pointer; margin-left: 6px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8E1D1A">
+<title>Gia phả</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238E1D1A'/%3E%3Cpath d='M16 6v8M16 14H8v6M16 14h8v6' stroke='%23E9B44C' stroke-width='2.5' fill='none'/%3E%3Cg fill='%23FFF6E6'%3E%3Crect x='11' y='4' width='10' height='6' rx='1'/%3E%3Crect x='3' y='19' width='10' height='6' rx='1'/%3E%3Crect x='19' y='19' width='10' height='6' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontcss" rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{
+  --men:#E6ECE6; --men2:#D9E2DB; --giay:#FCFDFB; --muc:#1D2622; --muc2:#55625B; --vien:#B7C4BB;
+  --son:#8E1D1A; --son2:#6F1412; --vang:#E9B44C; --vang2:#FFF3D6; --nam:#2C5E63; --nu:#964664;
+  --ten:'Alegreya',Georgia,serif; --chu:'Be Vietnam Pro',system-ui,'Segoe UI',sans-serif;
+  --nav:0px; color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--men);color:var(--muc);font:400 16px/1.5 var(--chu);overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+h1,h2,h3{font-family:var(--ten);line-height:1.15;margin:0;text-wrap:balance}
 
-    nav.tabs { display: flex; background: rgba(69, 26, 3, 0.7); padding: 4px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3); gap: 4px; }
-    nav.tabs button {
-      background: none; border: none; color: rgba(254, 243, 199, 0.8);
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.2s;
-    }
-    nav.tabs button.active {
-      background: #8B1E1E; color: #FEF3C7; border: 1px solid #D4AF37; font-weight: bold;
-    }
+/* đầu trang */
+header{background:var(--son);color:#FFF6E6;display:flex;align-items:center;gap:24px;padding:0 20px;min-height:68px;flex:none;position:relative;z-index:30}
+header .ten{min-width:0;flex:none;max-width:34vw}
+header h1{font-size:27px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+header p{margin:-2px 0 0;font-size:13px;color:#F2D2C4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;align-self:stretch;gap:2px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;border-top:4px solid transparent;padding:0 13px;color:#F6DCD0;font-weight:500;white-space:nowrap}
+nav button:hover{color:#fff;background:var(--son2)}
+nav button[aria-current=page]{color:#fff;border-bottom-color:var(--vang)}
+nav small{font-size:12px;background:var(--vang);color:#3A2400;border-radius:9px;padding:1px 7px;margin-left:6px;font-weight:600}
+header .phai{margin-left:auto;display:flex;gap:10px;align-items:center}
+header .picker{width:210px}
+header .picker input[type=search]:not([type=x]){background:var(--son2);border-color:#B5524A;color:#fff}
+header .picker input::placeholder{color:#E9B9AB}
 
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .role-badge {
-      background: rgba(69, 26, 3, 0.9); padding: 4px 12px; border-radius: 20px;
-      border: 1px solid rgba(245, 158, 11, 0.5); font-size: 11px; display: flex; align-items: center; gap: 6px;
-    }
-    .btn-login {
-      background: linear-gradient(to right, #D97706, #D4AF37); color: #1c1917;
-      font-weight: bold; padding: 2px 10px; border-radius: 12px; border: none; cursor: pointer; font-size: 11px;
-    }
-    .btn-action {
-      background: #047857; color: white; border: 1px solid #10B981;
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer;
-    }
-    .btn-toggle-ancestors {
-      background: #78350F; color: #FEF3C7; border: 1px solid #D4AF37;
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer;
-      display: flex; align-items: center; gap: 6px; transition: 0.2s;
-    }
-    .btn-toggle-ancestors:hover { background: #92400E; }
-    .btn-toggle-ancestors.active { background: #D97706; color: #1C1917; }
+/* nút */
+.nut{border:1px solid var(--vien);background:var(--giay);border-radius:6px;padding:7px 13px;font-weight:500;min-height:40px;white-space:nowrap}
+.nut:hover:not(:disabled){border-color:var(--nam);background:#fff}
+.nut.chinh{background:var(--son);border-color:var(--son);color:#fff}
+.nut.chinh:hover:not(:disabled){background:var(--son2);border-color:var(--son2)}
+.nut.vang{background:var(--vang);border-color:var(--vang);color:#3A2400}
+.nut.xoa{color:#A3231F;border-color:#DDB5B2}
+.nut.nho{min-height:34px;padding:4px 10px;font-size:14px}
+.chu{background:none;border:0;padding:2px 0;color:var(--nam);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.chu:hover{color:var(--son)}
 
-    /* Controls bar */
-    .controls-bar {
-      background: #FDFBF7; border-bottom: 1px solid #D9CBB8; padding: 6px 16px;
-      display: flex; align-items: center; justify-content: space-between; font-size: 12px; flex-shrink: 0; z-index: 20;
-    }
-    .controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-ctrl {
-      background: white; border: 1px solid #D9CBB8; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;
-    }
-    .btn-ctrl:hover { background: #FEF3C7; }
+/* thanh sửa */
+#editbar{background:var(--vang2);border-bottom:1px solid #E3C98D;padding:8px 20px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;flex:none;z-index:20;font-size:15px}
+#editbar .tt{margin-right:auto;font-weight:500}
+#oldbar{background:#DCEBEA;border-bottom:1px solid #A9C6C4;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:none}
+#oldbar span{margin-right:auto}
 
-    .branch-focus-tag {
-      background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E;
-      padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .btn-reset-branch {
-      background: #8B1E1E; color: white; border: none; border-radius: 12px;
-      padding: 2px 8px; font-size: 10px; cursor: pointer; font-weight: bold; margin-left: 4px;
-    }
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow:auto}
+#v-tree{overflow:hidden}
+.trang{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.trang h2{font-size:30px;font-weight:800;color:var(--son);margin-bottom:6px}
+.trang .mo{color:var(--muc2);margin:0 0 20px;max-width:65ch}
 
-    /* Workspace */
-    .app-workspace { flex: 1; display: flex; position: relative; overflow: hidden; }
+/* cây */
+#stage{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;display:block;user-select:none;-webkit-user-select:none}
+#stage.keo{cursor:grabbing}
+#rail{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none;z-index:2}
+#rail div{position:absolute;left:0;transform:translateY(-50%);background:var(--son);color:#FFF6E6;font:700 16px/1 var(--ten);padding:7px 12px 7px 10px;border-radius:0 5px 5px 0;white-space:nowrap}
+#tbar{position:absolute;left:14px;top:12px;right:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5;pointer-events:none}
+#tbar>*{pointer-events:auto}
+.seg{display:flex;border:1px solid var(--vien);border-radius:6px;overflow:hidden;background:var(--giay)}
+.seg button{border:0;background:none;padding:4px 12px;min-height:34px;font-size:14px;font-weight:500}
+.seg button+button{border-left:1px solid var(--vien)}
+.seg button[aria-pressed=true]{background:var(--nam);color:#fff}
+.tick{display:flex;gap:7px;align-items:center;font-size:14px;font-weight:500;background:var(--giay);border:1px solid var(--vien);border-radius:6px;padding:0 11px;min-height:36px;cursor:pointer}
+.tick input{accent-color:var(--nam);width:17px;height:17px;margin:0}
+#zoom{position:absolute;right:14px;bottom:calc(14px + var(--nav));display:flex;flex-direction:column;gap:6px;z-index:5}
+#zoom button{width:44px;height:44px;padding:0;font-size:22px;line-height:1}
+#zoom svg{width:20px;height:20px;display:block;margin:auto}
+.trong{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
 
-    /* Main Tree Pane */
-    .main-tree-pane {
-      flex: 1; position: relative; height: 100%; overflow: hidden;
-      background-image: radial-gradient(#E8DFC8 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
-    }
-    #treeContainer { width: 100%; height: 100%; cursor: grab; }
-    #treeContainer:active { cursor: grabbing; }
+/* bảng thông tin */
+#panel{position:absolute;right:0;top:0;bottom:0;width:390px;max-width:100%;background:var(--giay);border-left:1px solid var(--vien);box-shadow:-8px 0 24px #1d262214;z-index:15;overflow:auto;padding:20px 22px 40px}
+#panel .dong{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:1;border-radius:6px;color:var(--muc2)}
+#panel .dong:hover{background:var(--men)}
+#panel img.anh{width:112px;height:140px;object-fit:cover;border-radius:4px;display:block;margin-bottom:14px}
+#panel h2{font-size:28px;font-weight:800;padding-right:40px}
+#panel .vai{color:var(--muc2);margin:4px 0 0}
+#panel .goi{margin:14px 0 0;background:var(--men);border-radius:6px;padding:9px 13px}
+#panel .goi b{font-family:var(--ten);font-size:19px;color:var(--son)}
+#panel dl{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;margin:18px 0 0}
+#panel dt{color:var(--muc2);font-size:14px;padding-top:2px}
+#panel dd{margin:0;min-width:0;overflow-wrap:anywhere}
+#panel dd.pre{white-space:pre-wrap}
+#panel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#panel .hd{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#panel .sua{margin-top:22px;padding-top:18px;border-top:1px solid var(--vien)}
+.canh{background:var(--vang2);border-left:4px solid var(--vang);padding:8px 12px;margin-top:14px;font-size:15px}
 
-    .link-path {
-      fill: none;
-      stroke: #B8860B;
-      stroke-width: 2.2px;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.85;
-    }
+/* danh sách */
+.loc{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.loc input{flex:1;min-width:200px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid var(--vien);border-radius:6px;background:#fff;padding:8px 11px;min-height:42px;width:100%}
+.loc select{width:auto}
+.bang{overflow-x:auto;background:var(--giay);border:1px solid var(--vien);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--muc2);padding:11px 14px;border-bottom:2px solid var(--vien);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid var(--men2);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#F1F5F1}
+td.tn{font:700 18px/1.3 var(--ten);min-width:170px}
+td.tn button{all:unset;cursor:pointer}
+td.tn button:focus-visible{outline:3px solid var(--vang)}
+td.tn small{display:block;font:400 13px/1.3 var(--chu);color:var(--muc2)}
+td.so{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-    /* DUAL COUPLE CARD */
-    .node-card {
-      background: white; border: 2px solid #E5E7EB; border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08); font-family: sans-serif;
-      overflow: hidden; cursor: pointer; transition: 0.2s; position: relative;
-    }
-    .node-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(100, 30, 20, 0.18); border-color: #F59E0B; }
-    .node-card.focused { border-color: #D97706; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+/* giỗ */
+.gio{list-style:none;margin:0;padding:0;background:var(--giay);border:1px solid var(--vien);border-radius:6px}
+.gio li{display:grid;grid-template-columns:92px 1fr auto;gap:4px 20px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--men2)}
+.gio li:last-child{border-bottom:0}
+.gio .am{font:800 26px/1 var(--ten);color:var(--son);font-variant-numeric:lining-nums}
+.gio .am small{display:block;font:400 13px/1.5 var(--chu);color:var(--muc2)}
+.gio .nt{font:700 20px/1.25 var(--ten)}
+.gio .nt+div{color:var(--muc2);font-size:15px}
+.gio .con{text-align:right;font-weight:600;white-space:nowrap}
+.gio .con small{display:block;font-weight:400;color:var(--muc2)}
+.gio li.gan{background:var(--vang2)}
+.tren{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
 
-    .node-top-bar {
-      background: #FFFBEB; border-bottom: 1px solid #FCD34D;
-      padding: 4px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px;
-    }
-    .node-gen-badge {
-      font-weight: bold; color: #8B1E1E; background: #FEF3C7;
-      padding: 1px 8px; border-radius: 8px; font-size: 10px;
-    }
+/* xưng hô */
+.hoi{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.hoi label{font-weight:500}
+.dap{margin-top:22px;max-width:760px;display:grid;gap:12px}
+.dap p{margin:0;background:var(--giay);border:1px solid var(--vien);border-radius:6px;padding:16px 20px;font-size:17px}
+.dap b{display:block;font:800 30px/1.3 var(--ten);color:var(--son)}
 
-    .couple-container { display: flex; align-items: stretch; }
-    .person-half {
-      flex: 1; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center;
-    }
-    
-    .person-member {
-      background: #FFF8F8; border-right: 1.5px dashed #FCA5A5;
-    }
-    .person-member.gender-female {
-      background: #FFF1F2; border-right-color: #FDA4AF;
-    }
-    .member-name {
-      font-weight: bold; color: #991B1B; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .member-name.gender-female { color: #BE123C; }
-    .member-sub {
-      font-size: 11px; color: #991B1B; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
-    }
-    .member-sub.gender-female { color: #BE123C; }
-    .member-years {
-      font-size: 11px; color: #6B7280; margin-top: 2px; font-weight: 500;
-    }
+/* ô chọn người */
+.picker{position:relative}
+.picker ul{position:absolute;z-index:60;left:0;right:0;min-width:270px;top:calc(100% + 4px);background:#fff;border:1px solid var(--vien);border-radius:6px;box-shadow:0 10px 26px #1d262230;list-style:none;margin:0;padding:4px;max-height:290px;overflow:auto;color:var(--muc);font-weight:400}
+header .picker ul{left:auto}
+.picker li{padding:7px 10px;border-radius:4px;cursor:pointer;line-height:1.35}
+.picker li small{display:block;color:var(--muc2);font-size:13px}
+.picker li[aria-selected=true],.picker li:hover{background:var(--men)}
 
-    .person-spouse { background: #F0FDF4; }
-    .spouse-name {
-      font-weight: bold; color: #047857; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .spouse-sub {
-      font-size: 11px; color: #047857; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
-    }
-    .spouse-years {
-      font-size: 11px; color: #6B7280; margin-top: 2px; font-weight: 500;
-    }
+/* hộp thoại */
+dialog{border:0;border-radius:8px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--giay);color:var(--muc);box-shadow:0 24px 60px #1d262266;overflow:visible}
+dialog::backdrop{background:#1d262299}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);margin:0}
+dialog h2{font-size:25px;font-weight:800;color:var(--son);padding:20px 24px 12px}
+dialog .than{padding:4px 24px 18px;overflow:auto}
+dialog .than p{margin:0 0 12px}
+dialog .cuoi{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--vien)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f .ca{grid-column:1/-1}
+.f label,.f .lb{display:block;font-size:14px;font-weight:500}
+.f label>input,.f label>select,.f label>textarea,.f .lb>.picker,.f .lb>.h{margin-top:4px;font-weight:400;font-size:16px}
+.f .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.f .h select{width:auto;flex:1}
+.f .nhe{font-weight:400;color:var(--muc2);font-size:13px}
+.f .rd label{display:inline-flex;gap:7px;align-items:center;font-size:16px;font-weight:400;margin-right:14px}
+input[type=radio],input[type=checkbox]{accent-color:var(--son);width:18px;height:18px;margin:0}
+.ds{list-style:none;margin:0;padding:0}
+.ds li{padding:10px 0;border-bottom:1px solid var(--men2);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ds li:last-child{border:0}
+ol.buoc{padding-left:22px;margin:0 0 14px}
+ol.buoc li{margin-bottom:7px}
+code{background:var(--men);padding:1px 6px;border-radius:4px;font-size:.92em}
+#toast{position:fixed;inset:auto;margin:0;border:0;width:max-content;left:50%;bottom:calc(22px + var(--nav));transform:translateX(-50%);background:var(--muc);color:#fff;border-radius:6px;padding:11px 18px;z-index:90;max-width:calc(100vw - 28px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.hien{opacity:1}
+#print{display:none}
 
-    .node-bottom-actions {
-      display: flex; justify-content: space-between; align-items: center; padding: 4px 8px;
-      background: #F9FAFB; border-top: 1px solid #F3F4F6;
-    }
-    .btn-node {
-      font-size: 11px; padding: 2px 7px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; font-weight: 500;
-    }
-    .btn-filter-branch {
-      background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D;
-      display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: bold;
-    }
-    .btn-filter-branch:hover { background: #FDE68A; }
-    .btn-node-add { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
-    .btn-node-edit { background: #F3F4F6; color: #374151; border-color: #D1D5DB; }
-    .btn-node-del { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
-
-    /* Side Panel */
-    .ancestor-side-panel {
-      width: 0; opacity: 0; pointer-events: none;
-      background: #FAF7F2; border-left: 2px solid #D4AF37;
-      display: flex; flex-direction: column; overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: -4px 0 15px rgba(0,0,0,0.08);
-      position: relative; z-index: 25;
-    }
-    .ancestor-side-panel.open {
-      width: 460px; opacity: 1; pointer-events: auto;
-    }
-    @media (max-width: 900px) {
-      .ancestor-side-panel.open { width: 100%; position: absolute; right: 0; top: 0; bottom: 0; }
-    }
-
-    .side-panel-header {
-      background: #78350F; color: #FEF3C7; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #D4AF37;
-    }
-    .side-panel-header h3 { font-size: 14px; font-weight: bold; }
-    .side-panel-body {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 16px;
-    }
-
-    .branch-block {
-      background: white; border-radius: 10px; border: 1.5px solid #E5E7EB;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.04); overflow: hidden;
-    }
-    .branch-block.paternal { border-top: 4px solid #1D4ED8; }
-    .branch-block.maternal { border-top: 4px solid #059669; }
-
-    .branch-header {
-      padding: 8px 12px; background: #F9FAFB; border-bottom: 1px solid #E5E7EB;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .branch-title { font-size: 13px; font-weight: bold; color: #1F2937; }
-    .branch-content { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-
-    .pedigree-row { display: flex; gap: 8px; justify-content: center; position: relative; }
-    .pedigree-card {
-      flex: 1; background: #FFF8F8; border: 1.5px solid #FECDD3; border-radius: 8px;
-      padding: 8px; text-align: center; cursor: pointer; transition: 0.2s; position: relative;
-    }
-    .pedigree-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(153, 27, 27, 0.15); border-color: #F87171; }
-    .pedigree-card.female { background: #F0FDF4; border-color: #A7F3D0; }
-    .pedigree-card.female:hover { box-shadow: 0 4px 10px rgba(4, 120, 87, 0.15); border-color: #34D399; }
-    .pedigree-role { font-size: 10px; font-weight: bold; color: #991B1B; margin-bottom: 2px; }
-    .pedigree-role.female { color: #047857; }
-    .pedigree-name { font-size: 13px; font-weight: bold; color: #1F2937; }
-    .pedigree-info { font-size: 10px; color: #6B7280; margin-top: 2px; }
-
-    /* Thẻ con của Cụ Cố trong cột Tiên Tổ */
-    .ancestor-child-card {
-      border: 1px solid #E5E7EB; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s;
-    }
-    .ancestor-child-card:hover { background: #FEF3C7; border-color: #F59E0B; transform: translateX(2px); }
-    .ancestor-child-card.is-main { background: #FEF9C3; border: 1.5px solid #CA8A04; }
-
-    body.role-viewer .admin-only { display: none !important; }
-
-    /* Modals */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-      display: flex; align-items: center; justify-content: center; z-index: 100;
-    }
-    .modal-box {
-      background: white; border-radius: 12px; width: 90%; max-width: 560px;
-      padding: 20px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; font-family: sans-serif;
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB; padding-bottom: 10px; margin-bottom: 14px; }
-    .modal-header h3 { font-size: 16px; color: #8B1E1E; }
-    .btn-close { background: none; border: none; font-size: 18px; cursor: pointer; color: #9CA3AF; }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 6px 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 12px;
-    }
-    .form-row { display: flex; gap: 8px; }
-    .form-row > div { flex: 1; }
-
-    .gender-radio-group {
-      display: flex; gap: 16px; align-items: center; background: #FEF3C7;
-      padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #FCD34D;
-    }
-    .gender-radio-label {
-      font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 4px;
-    }
-
-    /* Tab tables */
-    .tab-pane { width: 100%; height: 100%; position: relative; overflow: hidden; display: none; }
-    .tab-pane.active { display: block; }
-    .table-container { padding: 24px; max-width: 1100px; margin: 0 auto; overflow-y: auto; height: 100%; }
-    .table-box { background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 20px; border: 1px solid #E5E7EB; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { background: #FEF3C7; padding: 10px; text-align: left; border-bottom: 2px solid #D4AF37; }
-    td { padding: 8px 10px; border-bottom: 1px solid #E5E7EB; }
-    tr:hover td { background: #FFFBEB; }
-  </style>
+@media (max-width:1080px){
+  header{flex-wrap:wrap;gap:0 14px;padding:8px 14px 0}
+  header .ten{max-width:none;flex:1}
+  nav{order:3;width:100%;min-height:46px;overflow-x:auto}
+}
+@media (max-width:700px){
+  header h1{font-size:22px}
+  header .picker{display:none}
+  header .phai .nut{min-height:38px;padding:4px 11px;font-size:14px}
+  nav{justify-content:space-between}
+  nav button{padding:0 6px;font-size:15px;flex:1}
+  nav small{margin-left:4px;padding:1px 5px}
+  #panel{top:auto;left:0;width:100%;height:64%;border-left:0;border-top:1px solid var(--vien);box-shadow:0 -10px 30px #1d262226;border-radius:12px 12px 0 0}
+  .chimay{display:none!important}
+  #rail div{font-size:13px!important;padding:5px 6px 5px 5px;opacity:.88}
+  #editbar,#oldbar{padding:8px 14px}
+  #editbar .tt{width:100%}
+  .trang{padding:20px 14px 50px}
+  .f,.hoi{grid-template-columns:1fr}
+  .gio li{grid-template-columns:74px 1fr;padding:12px 14px;gap:2px 12px}
+  .gio .con{grid-column:2;text-align:left}
+  .gio .con small{display:inline;margin-left:8px}
+}
+@media print{
+  @page{size:A3 landscape;margin:10mm}
+  body.intree>*:not(#print){display:none!important}
+  body.intree{display:block;background:#fff}
+  body.intree #print{display:block}
+  #print img{width:100%;height:270mm;object-fit:contain}
+  body:not(.intree),body:not(.intree) main,body:not(.intree) .view{overflow:visible;position:static;height:auto;display:block}
+  body:not(.intree) header nav,body:not(.intree) .phai,body:not(.intree) #editbar,body:not(.intree) .loc,body:not(.intree) .tren button,body:not(.intree) #panel{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="role-viewer">
-
-  <!-- HEADER -->
-  <header>
-    <div class="header-left">
-      <div class="header-logo">🏛️</div>
-      <div class="header-title">
-        <div>
-          <h1 id="clanTitleText">GIA PHẢ DÒNG HỌ BÙI</h1>
-          <button id="btnEditClanTitle" class="btn-edit-title admin-only">✏️ Sửa</button>
-        </div>
-        <p>Cây Chính Mặc Định & Xem Từng Nhánh Con Của Cụ Cố</p>
-      </div>
+<body>
+<header>
+  <div class="ten"><h1 id="title">Gia phả</h1><p id="sub"></p></div>
+  <nav aria-label="Mục chính"></nav>
+  <div class="phai"><div id="find"></div><button class="nut vang" id="btnEdit">Sửa gia phả</button></div>
+</header>
+<div id="oldbar" hidden></div>
+<div id="editbar" hidden></div>
+<main>
+  <section class="view" id="v-tree">
+    <svg id="stage" role="group" aria-label="Cây gia phả"></svg>
+    <div id="rail" aria-hidden="true"></div>
+    <div id="tbar"></div>
+    <div id="zoom">
+      <button class="nut" data-z="in" aria-label="Phóng to">+</button>
+      <button class="nut" data-z="out" aria-label="Thu nhỏ">−</button>
+      <button class="nut" data-z="fit" aria-label="Vừa màn hình" title="Vừa màn hình"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
     </div>
+    <div id="empty" class="trong" hidden></div>
+  </section>
+  <section class="view" id="v-list" hidden></section>
+  <section class="view" id="v-gio" hidden></section>
+  <section class="view" id="v-kin" hidden></section>
+  <aside id="panel" hidden aria-label="Thông tin một người"></aside>
+</main>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<script type="application/json" id="seed">{"schema":2,"title":"Gia phả họ Bùi","subtitle":"","root":"1","genStart":1,"people":[{"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2},"verify":true},{"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"],"verify":true},{"id":"mf","name":"Trần Văn Quý","gender":"m","alias":"Phúc Quý","birth":"1870","death":"1940","dead":true,"gio":{"d":4,"m":5},"verify":true},{"id":"mm","name":"Vũ Thị Sen","gender":"f","alias":"Hiền Thục","birth":"1875","death":"1948","dead":true,"gio":{"d":22,"m":9},"spouses":["mf"],"verify":true},{"id":"1","name":"Bùi Văn Nhị","gender":"m","birth":"1937","death":"2003","dead":true,"gio":{"d":14,"m":8},"father":"pf","mother":"pm","burial":"Khu nghĩa trang dòng họ"},{"id":"1s","name":"Bùi Thị Bàn","gender":"f","birth":"1938","death":"2011","dead":true,"gio":{"d":20,"m":10},"father":"mf","mother":"mm","spouses":["1"]},{"id":"2","name":"Bùi Văn Cư","gender":"m","alias":"Bác Cả","birth":"1960","father":"1","mother":"1s","order":1},{"id":"2s","name":"Xa Thị Biên","gender":"f","birth":"1959","death":"2025","dead":true,"gio":{"d":15,"m":4},"spouses":["2"],"burial":"Khu mộ gia tộc"},{"id":"3","name":"Bùi Văn Lữ","gender":"m","alias":"Chú Hai","birth":"1963","father":"1","mother":"1s","order":2},{"id":"3s","name":"Bạch Thị Diệu","gender":"f","birth":"1966","spouses":["3"]},{"id":"4","name":"Bùi Văn Chiêu","gender":"m","alias":"Chú Ba","birth":"1965","father":"1","mother":"1s","order":3},{"id":"4s","name":"Bùi Thị ...","gender":"f","spouses":["4"]},{"id":"6","name":"Bùi Văn Khương","gender":"m","birth":"1984","father":"2","mother":"2s","order":1},{"id":"6s","name":"Lê Thị Ngọc","gender":"f","birth":"1988","spouses":["6"]},{"id":"7","name":"Bùi Hoàng Anh","gender":"m","birth":"2016","father":"6","mother":"6s","order":1},{"id":"8","name":"Bùi Văn Khánh","gender":"m","birth":"1987","father":"2","mother":"2s","order":2},{"id":"8s","name":"Phùng Thị Hà","gender":"f","birth":"1993","spouses":["8"]},{"id":"11","name":"Bùi Văn Thắng","gender":"m","birth":"1987","father":"3","mother":"3s","order":1},{"id":"11s","name":"Bùi Thị Hiếu","gender":"f","birth":"1987","spouses":["11"]},{"id":"12","name":"Bùi Thu Phương","gender":"f","birth":"2012","father":"11","mother":"11s","order":1},{"id":"anc_child_1","name":"Bùi Văn Nhất","gender":"m","birth":"1932","death":"2010","dead":true,"gio":{"d":5,"m":6},"father":"pf","mother":"pm","verify":true},{"id":"anc_child_1s","name":"Nguyễn Thị Đào","gender":"f","birth":"1935","spouses":["anc_child_1"],"verify":true},{"id":"anc_subchild_1","name":"Bùi Văn Hùng","gender":"m","birth":"1962","father":"anc_child_1","mother":"anc_child_1s","order":1,"verify":true},{"id":"anc_subchild_1s","name":"Trần Thị Mai","gender":"f","birth":"1965","spouses":["anc_subchild_1"],"verify":true},{"id":"anc_child_2","name":"Bùi Thị Lan","gender":"f","birth":"1942","father":"pf","mother":"pm","verify":true},{"id":"anc_child_2s","name":"Lê Văn Tự","gender":"m","birth":"1940","spouses":["anc_child_2"],"verify":true}]}</script>
+<script>
+'use strict';
+/* ============ CẤU HÌNH ============ */
+const REPO_MAC_DINH={owner:'buithangz11',repo:'giapha',branch:'main'};
+const TEP='giapha.json';
 
-    <!-- TABS -->
-    <nav class="tabs">
-      <button onclick="switchTab('tree')" id="tab-btn-tree" class="active">🌳 Cây Phả Hệ</button>
-      <button onclick="switchTab('table')" id="tab-btn-table">📋 Toàn Bộ Danh Sách</button>
-      <button onclick="switchTab('anniversary')" id="tab-btn-anniversary">🔔 Sổ Kỵ Nhật (Giỗ)</button>
-    </nav>
+/* ============ TIỆN ÍCH ============ */
+const $=s=>document.querySelector(s);
+const LS={get(k,d=null){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},
+  del(k){try{localStorage.removeItem(k)}catch{}}};
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+function fill(e,args){
+  let [props,...kids]=args;
+  if(props==null||typeof props!=='object'||props instanceof Node||Array.isArray(props)){kids=props==null?kids:[props,...kids];props={}}
+  for(const[k,v]of Object.entries(props)){
+    if(v==null||v===false)continue;
+    if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k==='value'||k==='checked'||k==='disabled')e[k]=v;
+    else e.setAttribute(k,v===true?'':v);
+  }
+  e.append(...kids.flat(3).filter(x=>x!=null&&x!==false).map(x=>x instanceof Node?x:String(x)));
+  return e;
+}
+function h(tag,...a){const[t,...c]=tag.split('.');const e=document.createElement(t);if(c.length)e.className=c.join(' ');return fill(e,a)}
+function s(tag,...a){const[t,...c]=tag.split('.');const e=document.createElementNS('http://www.w3.org/2000/svg',t);if(c.length)e.setAttribute('class',c.join(' '));return fill(e,a)}
+const bodau=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const nam=t=>{const m=/\d{4}/.exec(t||'');return m?+m[0]:null};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let toastT;function toast(t,ms=3500){const e=$('#toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}e.classList.add('hien');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('hien'),ms)}
+function taive(ten,blob){const a=h('a',{href:URL.createObjectURL(blob),download:ten});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
-    <!-- RIGHT TOOLS -->
-    <div class="header-right">
-      <button id="btnToggleAncestors" class="btn-toggle-ancestors active" onclick="toggleAncestorPanel()">
-        <span>📜 Tiên Tổ 2 Bên (Nội - Ngoại)</span>
-      </button>
+/* Hộp thoại: nuts=[{t,cls,run}] ; run trả về false thì giữ hộp thoại mở */
+function hop(tieude,than,nuts,{submit}={}){
+  const d=h('dialog');
+  const f=h('form',{onsubmit:e=>{e.preventDefault();submit&&submit()}},h('h2',tieude),h('div.than',than),
+    h('div.cuoi',nuts.map(n=>h('button.nut'+(n.cls?'.'+n.cls:''),{type:n.submit?'submit':'button',onclick:async ev=>{
+      if(n.submit&&!f.reportValidity()){ev.preventDefault();return}
+      if(n.submit)ev.preventDefault();
+      const b=ev.currentTarget;b.disabled=true;
+      let r;try{r=n.run?await n.run():undefined}catch(x){r=false;toast(x.message,6000)}
+      b.disabled=false;if(r!==false)d.close();
+    }},n.t))));
+  d.append(f);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();return d;
+}
+const hoi=(tieude,noidung,ok,cls='chinh')=>new Promise(r=>{const d=hop(tieude,[].concat(noidung).map(t=>h('p',t)),[{t:'Thôi',run(){r(false)}},{t:ok,cls,run(){r(true)}}]);d.addEventListener('close',()=>r(false))});
 
-      <div class="role-badge">
-        <div id="viewerBadge" style="display: flex; align-items: center; gap: 6px;">
-          <span>👁️ Khách xem</span>
-          <button onclick="openLoginModal()" class="btn-login">🔒 Đăng nhập Admin</button>
-        </div>
-        <div id="adminBadge" style="display: none; align-items: center; gap: 8px;">
-          <span style="color: #34D399; font-weight: bold;">🛡️ Quản trị viên</span>
-          <button onclick="openChangePassModal()" style="background: none; border: none; color: #FDE68A; text-decoration: underline; cursor: pointer; font-size: 11px;">Đổi MK</button>
-          <button onclick="logoutAdmin()" style="background: #991B1B; color: white; border: none; padding: 2px 6px; border-radius: 4px; cursor: pointer; font-size: 10px;">Thoát</button>
-        </div>
-      </div>
+/* ============ ÂM LỊCH (thuật toán Hồ Ngọc Đức, múi giờ +7) ============ */
+const AL=(()=>{
+  const I=Math.floor,D=Math.PI/180,sin=x=>Math.sin(x*D);
+  function nm(k){const T=k/1236.85,T2=T*T,T3=T2*T;
+    let j=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3+0.00033*sin(166.56+132.87*T-0.009173*T2);
+    const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,P=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+    const c=(0.1734-0.000393*T)*sin(M)+0.0021*sin(2*M)-0.4068*sin(P)+0.0161*sin(2*P)-0.0004*sin(3*P)+0.0104*sin(2*F)-0.0051*sin(M+P)-0.0074*sin(M-P)+0.0004*sin(2*F+M)-0.0004*sin(2*F-M)-0.0006*sin(2*F+P)+0.0010*sin(2*F-P)+0.0005*sin(2*P+M);
+    const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+    return I(j+c-dt+0.5+7/24)}
+  function sun(n){const T=(n-0.5-7/24-2451545)/36525,T2=T*T,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+    let L=L0+(1.9146-0.004817*T-0.000014*T2)*sin(M)+(0.019993-0.000101*T)*sin(2*M)+0.00029*sin(3*M);L=((L%360)+360)%360;return I(L/30)}
+  const jd=(d,m,y)=>Math.round(Date.UTC(y,m-1,d)/864e5)+2440588;
+  const tu=j=>{const x=new Date((j-2440588)*864e5);return{d:x.getUTCDate(),m:x.getUTCMonth()+1,y:x.getUTCFullYear(),w:x.getUTCDay()}};
+  function m11(y){const k=I((jd(31,12,y)-2415021)/29.530588853);let n=nm(k);if(sun(n)>=9)n=nm(k-1);return n}
+  function nhuan(a){const k=I((a-2415021.076998695)/29.530588853+0.5);let i=1,arc=sun(nm(k+1)),l;do{l=arc;i++;arc=sun(nm(k+i))}while(arc!==l&&i<14);return i-1}
+  function sangAm(n){const y=tu(n).y,k=I((n-2415021.076998695)/29.530588853);let ms=nm(k+1);if(ms>n)ms=nm(k);
+    let a=m11(y),b=a,ly;if(a>=ms){ly=y;a=m11(y-1)}else{ly=y+1;b=m11(y+1)}
+    const df=I((ms-a)/29);let lm=df+11,leap=false;
+    if(b-a>365){const lo=nhuan(a);if(df>=lo){lm=df+10;leap=df===lo}}
+    if(lm>12)lm-=12;if(lm>=11&&df<4)ly--;return{d:n-ms+1,m:lm,y:ly,leap}}
+  function sangDuong(ld,lm,ly){const a=lm<11?m11(ly-1):m11(ly),b=lm<11?m11(ly):m11(ly+1),k=I(0.5+(a-2415021.076998695)/29.530588853);
+    let o=lm-11;if(o<0)o+=12;if(b-a>365&&o>=nhuan(a))o++;
+    const ms=nm(k+o),len=nm(k+o+1)-ms;return ms+Math.min(ld,len)-1}
+  const nay=()=>{const t=new Date();return jd(t.getDate(),t.getMonth()+1,t.getFullYear())};
+  function ke(g){const t=nay(),ly=sangAm(t).y;for(let y=ly;y<ly+3;y++){const j=sangDuong(g.d,g.m,y);if(j>=t)return{jd:j,con:j-t,...tu(j)}}}
+  return{jd,tu,sangAm,sangDuong,nay,ke};
+})();
+const THU=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const gioText=g=>g?`${g.d}/${g.m} âm lịch`:'';
+const duong=x=>`${THU[x.w]}, ${x.d}/${x.m}/${x.y}`;
+const conText=n=>n===0?'Hôm nay':n===1?'Ngày mai':`Còn ${n} ngày`;
 
-      <div class="admin-only" style="display: flex; gap: 6px;">
-        <button onclick="openAddMemberModal()" class="btn-action">➕ Thêm người</button>
-        <button onclick="confirmResetAll()" class="btn-ctrl" style="background: #292524; color: #FDE68A;" title="Xóa trắng để làm lại">🗑️ Làm lại</button>
-      </div>
+/* ============ DỮ LIỆU ============ */
+let base=null,data=null,undo=[],editing=false;
+let P=new Map(),K=new Map(),SP=new Map(),GEN=new Map(),INLAW=new Set(),TOP=null,ORDER=[];
+function thuTu(a,b){
+  const x=P.get(a),y=P.get(b);
+  if(x.order&&y.order&&x.order!==y.order)return x.order-y.order;
+  const nx=nam(x.birth),ny=nam(y.birth);
+  if(nx&&ny&&nx!==ny)return nx-ny;
+  return data.people.indexOf(x)-data.people.indexOf(y);
+}
+const roThuTu=(a,b)=>{const x=P.get(a),y=P.get(b);return!!((x.order&&y.order&&x.order!==y.order)||(nam(x.birth)&&nam(y.birth)&&nam(x.birth)!==nam(y.birth)))};
+function index(){
+  P=new Map(data.people.map(p=>[p.id,p]));K=new Map();SP=new Map();GEN=new Map();INLAW=new Set();ORDER=[];
+  const push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);const a=m.get(k);if(!a.includes(v))a.push(v)};
+  for(const p of data.people){
+    for(const x of p.spouses||[])if(P.has(x)&&x!==p.id){push(SP,p.id,x);push(SP,x,p.id)}
+    for(const a of[p.father,p.mother])if(a&&P.has(a))push(K,a,p.id);
+    if(p.father&&p.mother&&P.has(p.father)&&P.has(p.mother)){push(SP,p.father,p.mother);push(SP,p.mother,p.father)}
+  }
+  for(const a of K.values())a.sort(thuTu);
+  if(!P.has(data.root))data.root=data.people[0]?.id||'';
+  TOP=data.root||null;
+  const seen=new Set();while(TOP&&!seen.has(TOP)){seen.add(TOP);const f=P.get(TOP).father;if(f&&P.has(f))TOP=f;else break}
+  const di=(id,g)=>{if(GEN.has(id)&&!INLAW.has(id))return;INLAW.delete(id);GEN.set(id,g);ORDER.push(id);
+    for(const x of SP.get(id)||[])if(!GEN.has(x)){GEN.set(x,g);INLAW.add(x);ORDER.push(x)}
+    for(const c of K.get(id)||[])di(c,g+1)};
+  if(TOP)di(TOP,+data.genStart||1);
+  ORDER=[...new Set(ORDER)];
+  for(const p of data.people)if(!GEN.has(p.id))ORDER.push(p.id);
+}
+const ten=id=>P.get(id)?.name||'';
+const vc=id=>SP.get(id)||[];
+const con=id=>K.get(id)||[];
+const anhem=id=>{const p=P.get(id);return[...new Set([...con(p.father),...con(p.mother)])].filter(x=>x!==id).sort(thuTu)};
+function namText(p){const dead=p.dead||p.death;
+  if(dead)return p.birth||p.death?`${p.birth||'?'} – ${p.death||'?'}`:'đã mất';
+  return p.birth?`sinh ${p.birth}`:''}
+function vaiText(id){
+  const p=P.get(id),out=[];
+  if(GEN.has(id))out.push(`Đời ${GEN.get(id)}`);
+  if(INLAW.has(id)){const x=vc(id)[0];out.push(`${p.gender==='f'?'vợ':'chồng'} của ${ten(x)}`)}
+  else if(p.father||p.mother){
+    const ae=[...con(p.father||p.mother)].sort(thuTu),i=ae.indexOf(id)+1;
+    out.push(`con ${p.gender==='f'?'gái':'trai'}${ae.length>1?`, thứ ${i} trong ${ae.length} anh chị em`:''}`);
+  }
+  return out.join(', ');
+}
+/* Sửa dữ liệu */
+function sua(fn){undo.push(JSON.stringify(data));if(undo.length>60)undo.shift();fn(data);luuNhap();render()}
+function luuNhap(){
+  if(soThayDoi()===0)LS.del('giapha.nhap');
+  else if(!LS.set('giapha.nhap',{base,data}))toast('Trình duyệt hết chỗ lưu nháp. Hãy lưu lên GitHub ngay.',7000);
+}
+function soThayDoi(){
+  const B=new Map(base.people.map(p=>[p.id,JSON.stringify(p)]));let n=0;
+  for(const p of data.people){if(B.get(p.id)!==JSON.stringify(p))n++;B.delete(p.id)}
+  n+=B.size;for(const k of['title','subtitle','root','genStart'])if(base[k]!==data[k])n++;return n;
+}
+function gop(b,m,t){ // gộp 3 bên khi có người khác vừa lưu
+  const mk=o=>new Map(o.people.map(p=>[p.id,p])),B=mk(b),M=mk(m),T=mk(t),out=[];
+  const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+  for(const id of new Set([...T.keys(),...M.keys()])){const v=eq(M.get(id),B.get(id))?T.get(id):M.get(id);if(v)out.push(v)}
+  const r={...t,people:out};for(const k of['title','subtitle','root','genStart'])if(m[k]!==b[k])r[k]=m[k];return r;
+}
+function chuan(o){ // kiểm tra tệp đọc vào
+  if(!o||!Array.isArray(o.people))throw new Error('Tệp này không phải dữ liệu gia phả.');
+  o.people=o.people.filter(p=>p&&p.id&&typeof p.name==='string');
+  return{schema:2,title:'Gia phả',subtitle:'',root:'',genStart:1,...o};
+}
+function tuBanCu(mem,anc,title){ // chuyển dữ liệu của trang cũ
+  const people=[],chung=new Set(['con','cháu','dâu','rể','con trai','con gái','cụ ông','cụ bà','thím','dượng','bác','cậu','bác dâu','bác gái','']);
+  const g=t=>{const m=/(\d{1,2})\D+(\d{1,2})/.exec(t||'');return m&&+m[1]<=30&&+m[2]<=12?{d:+m[1],m:+m[2]}:undefined};
+  const mk=(id,name,gender,x)=>{const p={id,name,gender};for(const k in x)if(x[k])p[k]=x[k];people.push(p);return p};
+  const al=t=>chung.has((t||'').trim().toLowerCase())?'':t.trim();
+  const A=(id,x,gender,sp)=>{if(!x||!x.name)return;const y=(x.years||'').match(/\d{4}/g)||[];mk(id,x.name,gender,{alias:al(x.honorific),birth:y[0],death:y[1],dead:true,gio:g(x.anniversary),spouses:sp})};
+  A('pf',anc?.paternal?.father,'m');A('pm',anc?.paternal?.mother,'f',['pf']);A('mf',anc?.maternal?.father,'m');A('mm',anc?.maternal?.mother,'f',['mf']);
+  const ids=new Map(mem.map(m=>[m.id,m]));
+  for(const m of mem){
+    const gd=m.gender==='female'?'f':'m',x={alias:al(m.honorific),birth:m.birth,death:m.death,dead:!!(m.death||g(m.anniversary)),gio:g(m.anniversary),burial:m.burial,bio:m.bio};
+    if(m.parentId==='ROOT_PATERNAL'){x.father='pf';x.mother='pm'}
+    else if(m.parentId==='ROOT_MATERNAL'){x.father='mf';x.mother='mm'}
+    else if(ids.has(m.parentId)){const q=ids.get(m.parentId),s2=q.spouse?q.id+'s':'';if(q.gender==='female'){x.mother=q.id;x.father=s2}else{x.father=q.id;x.mother=s2}}
+    mk(m.id,m.name,gd,x);
+    if(m.spouse){const y={alias:al(m.spouseHonorific),birth:m.spouseBirth,death:m.spouseDeath,dead:!!(m.spouseDeath||g(m.spouseAnni)),gio:g(m.spouseAnni),spouses:[m.id]};
+      if(m.id==='1'){y.father='mf';y.mother='mm'}
+      mk(m.id+'s',m.spouse,gd==='m'?'f':'m',y)}
+  }
+  return chuan({title:title||'Gia phả họ Bùi',root:ids.has('1')?'1':(mem[0]?.id||'pf'),people});
+}
+/* Kiểm tra dữ liệu */
+function kiemTra(){
+  const L=[],add=(id,t)=>L.push({id,t});
+  for(const p of data.people){
+    const b=nam(p.birth),d=nam(p.death),F=P.get(p.father),M=P.get(p.mother);
+    if(b&&d&&d<b)add(p.id,`năm mất (${d}) trước năm sinh (${b})`);
+    if(b&&!p.dead&&!p.death&&new Date().getFullYear()-b>105)add(p.id,`sinh năm ${b} nhưng chưa đánh dấu đã mất`);
+    if(b&&F){const fb=nam(F.birth),fd=nam(F.death);if(fd&&b>fd+1)add(p.id,`sinh năm ${b}, sau khi bố (${F.name}) mất năm ${fd}`);if(fb&&b-fb<15)add(p.id,`chỉ kém bố (${F.name}) ${b-fb} tuổi`)}
+    if(b&&M){const mb=nam(M.birth),md=nam(M.death);if(md&&b>md)add(p.id,`sinh năm ${b}, sau khi mẹ (${M.name}) mất năm ${md}`);if(mb&&b-mb<14)add(p.id,`chỉ kém mẹ (${M.name}) ${b-mb} tuổi`);else if(mb&&b-mb>52)add(p.id,`mẹ (${M.name}) sinh khi đã ${b-mb} tuổi`)}
+    if(/\.\.\.|…|\?/.test(p.name))add(p.id,'tên chưa đầy đủ');
+    if(!p.father&&!p.mother&&!vc(p.id).length&&!con(p.id).length&&data.people.length>1)add(p.id,'chưa nối với ai trong cây');
+    if(p.verify)add(p.id,'được đánh dấu cần xác minh');
+  }
+  return L;
+}
 
-      <button onclick="exportJSON()" class="btn-ctrl" title="Xuất dữ liệu dự phòng">💾 Tải sao lưu</button>
-    </div>
-  </header>
+/* ============ XƯNG HÔ (theo lối miền Bắc) ============ */
+const XH=(()=>{
+  function len(id){const m=new Map([[id,[id]]]),q=[id];while(q.length){const c=q.shift(),p=P.get(c);for(const a of[p.father,p.mother])if(a&&P.has(a)&&!m.has(a)){m.set(a,[...m.get(c),a]);q.push(a)}}return m}
+  let ro=true;
+  function mau(a,b){const A=len(a),B=len(b);let best=null;
+    for(const[k,pa]of A){const pb=B.get(k);if(pb&&(!best||pa.length+pb.length<best.n))best={n:pa.length+pb.length,pa,pb}}
+    return best?goi(best.pa,best.pb):null}
+  const gt=id=>P.get(id).gender;
+  function goi(pa,pb){ // A gọi B
+    const da=pa.length-1,db=pb.length-1,B=pb[0],m=gt(B)==='m';
+    if(db===0){
+      if(da===1)return m?'bố':'mẹ';
+      const ben=gt(pa[1])==='m'?' nội':' ngoại';
+      return da===2?(m?'ông':'bà')+ben:da===3?(m?'cụ ông':'cụ bà')+ben:da===4?(m?'kỵ ông':'kỵ bà'):`tổ tiên cách ${da} đời`}
+    if(da===0){
+      if(db===1)return m?'con trai':'con gái';
+      return db===2?'cháu'+(gt(pb[1])==='m'?' nội':' ngoại'):db===3?'chắt':db===4?'chút':`hậu duệ cách ${db} đời`}
+    const sa=pa[da-1],sb=pb[db-1],tren=thuTu(sb,sa)<0,df=da-db;
+    if(df>-1&&df<3&&!roThuTu(sa,sb))ro=false;
+    if(df===0){if(da===1)return tren?(m?'anh trai':'chị gái'):(m?'em trai':'em gái');return(tren?(m?'anh':'chị'):'em')+' họ'}
+    const xa=db>1?' họ':'';
+    if(df===1){if(tren)return'bác'+xa;return(gt(pa[1])==='m'?(m?'chú':'cô'):(m?'cậu':'dì'))+xa}
+    if(df===2){if(tren)return(m?'ông bác':'bà bác')+xa;return(gt(pa[2])==='m'?(m?'ông chú':'bà cô'):(m?'ông cậu':'bà dì'))+xa}
+    if(df===3)return(m?'cụ ông':'cụ bà')+xa;
+    if(df>3)return(m?'kỵ ông':'kỵ bà')+xa;
+    const xb=da>1?' họ':'';
+    return df>=-2?'cháu'+xb:df===-3?'chắt'+xb:'chút'+xb;
+  }
+  function vcCua(t,g){ // vợ/chồng của người mà A gọi là t ; g = giới của người đó
+    const ho=/ họ$/.test(t)?' họ':'',c=t.replace(/ họ$/,''),f=g==='f';
+    const m={'bố':'mẹ kế','mẹ':'bố dượng','bác':'bác','chú':'thím','cô':'chú (chồng cô)','cậu':'mợ','dì':'chú (chồng dì)','anh trai':'chị dâu','anh':'chị dâu','chị gái':'anh rể','chị':'anh rể','em trai':'em dâu','em gái':'em rể','em':f?'em dâu':'em rể','con trai':'con dâu','con gái':'con rể','ông bác':'bà bác','bà bác':'ông bác','ông chú':'bà thím','bà cô':'ông dượng','ông cậu':'bà mợ','bà dì':'ông dượng'};
+    if(m[c])return m[c]+ho;
+    if(c.startsWith('cụ ông'))return'cụ bà'+c.slice(6)+ho;if(c.startsWith('cụ bà'))return'cụ ông'+c.slice(5)+ho;
+    if(c.startsWith('kỵ ông'))return'kỵ bà'+ho;if(c.startsWith('kỵ bà'))return'kỵ ông'+ho;
+    if(c.startsWith('ông'))return'bà'+c.slice(3)+ho;if(c.startsWith('bà'))return'ông'+c.slice(2)+ho;
+    if(/^(cháu|chắt|chút)/.test(c))return c.split(' ')[0]+(f?' dâu':' rể')+ho;
+    return t;
+  }
+  function ben(t,g){ // A gọi họ hàng của vợ/chồng mình ; g = giới của vợ/chồng
+    const x=g==='m'?'chồng':'vợ',m={'bố':'bố','mẹ':'mẹ','anh trai':'anh','chị gái':'chị','em trai':'em','em gái':'em'};
+    if(m[t])return m[t]+' '+x;if(/^con (trai|gái)/.test(t))return'con riêng của '+x;
+    return t+' (bên '+x+')';
+  }
+  function tim(a,b){
+    if(a===b)return'chính mình';
+    if(vc(a).includes(b))return gt(b)==='m'?'chồng':'vợ';
+    let t=mau(a,b);if(t)return t;
+    for(const x of vc(b)){t=mau(a,x);if(t)return vcCua(t,gt(b))}
+    for(const x of vc(a)){t=mau(x,b);if(t)return ben(t,gt(x))}
+    for(const x of vc(a))for(const y of vc(b)){if(x===y)continue;t=mau(x,y);if(t)return ben(vcCua(t,gt(b)),gt(x))}
+    return null;
+  }
+  return(a,b)=>{ro=true;const t=tim(a,b);return t?{t,ro}:null};
+})();
 
-  <!-- WORKSPACE -->
-  <div class="app-workspace">
-
-    <!-- CÂY CHÍNH (MÀN HÌNH CHÍNH) -->
-    <div class="main-tree-pane">
-      <div class="controls-bar" id="treeControls">
-        <div class="controls-left">
-          <button onclick="showDefaultMainTree()" class="btn-ctrl" id="btnShowDefaultMain" style="font-weight: bold; background: #FEF3C7; border-color: #D4AF37;">
-            ⭐ Cây Chính Mặc Định (Cụ Bùi Văn Nhị)
-          </button>
-          
-          <div id="branchTagContainer" style="display: none;" class="branch-focus-tag">
-            <span>🌿 Đang xem nhánh phả hệ của: <b id="branchFocusName">...</b></span>
-            <button onclick="showDefaultMainTree()" class="btn-reset-branch" title="Quay về cây chính mặc định">✕ Về Cây Chính Cụ Nhị</button>
-          </div>
-
-          <button onclick="resetZoom()" class="btn-ctrl">🎯 Căn giữa</button>
-          <button onclick="zoomIn()" class="btn-ctrl font-bold">➕</button>
-          <button onclick="zoomOut()" class="btn-ctrl font-bold">➖</button>
-        </div>
-        <div>
-          <span style="color: #4B5563; font-size: 11px;">
-            💡 <b>Mẹo:</b> Mở bảng <b>"Tiên Tổ 2 Bên"</b> bên phải để thêm các bác/chú là con Cụ Cố và bấm xem riêng từng nhánh!
-          </span>
-        </div>
-      </div>
-
-      <div id="treeContainer"></div>
-    </div>
-
-    <!-- CÂY PHỤ BÊN CẠNH: TIÊN TỔ & DANH SÁCH CÁC CON CỦA CỤ CỐ -->
-    <aside id="ancestorPanel" class="ancestor-side-panel open">
-      <div class="side-panel-header">
-        <div>
-          <h3>📜 TIÊN TỔ 2 BÊN NỘI - NGOẠI</h3>
-          <p style="font-size: 10px; color: rgba(254, 243, 199, 0.8);">Bậc Cố Tiên Tổ & Các Nhánh Con Cháu</p>
-        </div>
-        <button onclick="toggleAncestorPanel()" style="background: none; border: none; color: white; font-size: 18px; cursor: pointer;">✕</button>
-      </div>
-
-      <div class="side-panel-body">
-        <!-- NHÁNH NỘI: CỤ CỐ ÔNG BÀ & CÁC CON CỦA CỤ CỐ (GỒM CỤ NHỊ VÀ CÁC ANH EM) -->
-        <div class="branch-block paternal">
-          <div class="branch-header">
-            <span class="branch-title">🏛️ Tiên Tổ Bên Nội (Nhà Cụ Cố)</span>
-            <div class="admin-only" style="display: flex; gap: 4px;">
-              <button onclick="openAddChildForAncestor('paternal')" class="btn-ctrl" style="font-size: 10px; padding: 2px 6px; background: #ECFDF5; color: #047857; font-weight: bold; border-color: #A7F3D0;">
-                ➕ Thêm con cho Cụ Cố
-              </button>
-              <button onclick="openEditAncestorLevel('paternal')" class="btn-ctrl" style="font-size: 10px; padding: 2px 6px;">✏️ Sửa Cụ Cố</button>
-            </div>
-          </div>
-          <div class="branch-content">
-            <!-- Thẻ Cụ Cố Ông & Cụ Cố Bà -->
-            <div class="pedigree-row">
-              <div class="pedigree-card" onclick="viewSingleAncestor('paternal', 'father')">
-                <div class="pedigree-role">🔴 CỤ CỐ ÔNG (NỘI)</div>
-                <div class="pedigree-name" id="anc_paternal_gf_name">Bùi Phúc Nghiêm</div>
-                <div class="pedigree-info" id="anc_paternal_gf_info">1868 - 1935</div>
-              </div>
-              <div class="pedigree-card female" onclick="viewSingleAncestor('paternal', 'mother')">
-                <div class="pedigree-role female">🟢 CỤ CỐ BÀ (NỘI)</div>
-                <div class="pedigree-name" id="anc_paternal_gm_name">Nguyễn Thị Lành</div>
-                <div class="pedigree-info" id="anc_paternal_gm_info">1872 - 1942</div>
-              </div>
-            </div>
-
-            <!-- Danh sách các người con do Cụ Cố sinh ra -->
-            <div style="margin-top: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <span style="font-size: 11px; font-weight: bold; color: #1E3A8A;">
-                  ⬇️ Các người con của Cụ Cố (Kích vào để mở cây):
-                </span>
-              </div>
-              <div id="paternalChildrenList">
-                <!-- Render động: Cụ Bùi Văn Nhị, Bùi Văn Bác, Bùi Thị Cô... -->
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- NHÁNH NGOẠI: CỤ ÔNG NGOẠI & CỤ BÀ NGOẠI -->
-        <div class="branch-block maternal">
-          <div class="branch-header">
-            <span class="branch-title">🌸 Tiên Tổ Bên Ngoại (Nhà Cụ Bà)</span>
-            <div class="admin-only" style="display: flex; gap: 4px;">
-              <button onclick="openAddChildForAncestor('maternal')" class="btn-ctrl" style="font-size: 10px; padding: 2px 6px; background: #ECFDF5; color: #047857; font-weight: bold; border-color: #A7F3D0;">
-                ➕ Thêm con cho Cụ Ngoại
-              </button>
-              <button onclick="openEditAncestorLevel('maternal')" class="btn-ctrl" style="font-size: 10px; padding: 2px 6px;">✏️ Sửa Cụ Ngoại</button>
-            </div>
-          </div>
-          <div class="branch-content">
-            <div class="pedigree-row">
-              <div class="pedigree-card" onclick="viewSingleAncestor('maternal', 'father')">
-                <div class="pedigree-role">🔴 CỤ ÔNG NGOẠI</div>
-                <div class="pedigree-name" id="anc_maternal_gf_name">Trần Văn Quý</div>
-                <div class="pedigree-info" id="anc_maternal_gf_info">1870 - 1940</div>
-              </div>
-              <div class="pedigree-card female" onclick="viewSingleAncestor('maternal', 'mother')">
-                <div class="pedigree-role female">🟢 CỤ BÀ NGOẠI</div>
-                <div class="pedigree-name" id="anc_maternal_gm_name">Vũ Thị Sen</div>
-                <div class="pedigree-info" id="anc_maternal_gm_info">1875 - 1948</div>
-              </div>
-            </div>
-
-            <!-- Danh sách con của Cụ Ngoại -->
-            <div style="margin-top: 8px;">
-              <div style="font-size: 11px; font-weight: bold; color: #065F46; margin-bottom: 6px;">
-                ⬇️ Các người con của Cụ Ngoại:
-              </div>
-              <div id="maternalChildrenList">
-                <!-- Render động: Cụ Bùi Thị Bàn và các anh em ruột bên ngoại -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-  </div>
-
-  <!-- TAB 2: TABLE -->
-  <div id="tabContentTable" class="tab-pane">
-    <div class="table-container">
-      <div class="table-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-          <h2 style="font-size: 16px; color: #8B1E1E; font-weight: bold;">TOÀN BỘ DANH SÁCH THÀNH VIÊN TRONG GIA ĐÌNH</h2>
-          <button onclick="openAddMemberModal()" class="btn-action admin-only">➕ Thêm thành viên</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Đời</th>
-              <th>Thế hệ</th>
-              <th>Thành viên trong họ (Nam / Nữ)</th>
-              <th>Phối ngẫu (Vợ / Chồng)</th>
-              <th>Năm sinh / mất</th>
-              <th>Ngày giỗ</th>
-              <th style="text-align: center;">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: ANNIVERSARY -->
-  <div id="tabContentAnniversary" class="tab-pane">
-    <div class="table-container" style="max-width: 800px;">
-      <div class="table-box">
-        <h2 style="font-size: 18px; color: #8B1E1E; font-weight: bold; text-align: center; margin-bottom: 16px;">SỔ KỴ NHẬT (LỊCH GIỖ TIÊN TỔ & HỌ HÀNG)</h2>
-        <div id="anniversaryList" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ĐĂNG NHẬP -->
-  <div id="loginModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box" style="max-width: 360px;">
-      <div class="modal-header">
-        <h3>🛡️ Đăng Nhập Quản Trị</h3>
-        <button onclick="closeModal('loginModal')" class="btn-close">✕</button>
-      </div>
-      <form onsubmit="handleAdminLogin(event)">
-        <div class="form-group">
-          <label>Mật khẩu quản trị:</label>
-          <input type="password" id="loginPassInput" required placeholder="Nhập mật khẩu...">
-        </div>
-        <div id="loginError" style="color: #DC2626; font-size: 11px; margin-bottom: 8px; display: none;">Mật khẩu không đúng!</div>
-        <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <button type="button" onclick="closeModal('loginModal')" class="btn-ctrl">Hủy</button>
-          <button type="submit" class="btn-action">Xác nhận</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL ĐỔI MK -->
-  <div id="changePassModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box" style="max-width: 360px;">
-      <div class="modal-header">
-        <h3>🔑 Đổi Mật Khẩu Admin</h3>
-        <button onclick="closeModal('changePassModal')" class="btn-close">✕</button>
-      </div>
-      <form onsubmit="handleChangePass(event)">
-        <div class="form-group">
-          <label>Mật khẩu cũ:</label>
-          <input type="password" id="oldPassInput" required>
-        </div>
-        <div class="form-group">
-          <label>Mật khẩu mới:</label>
-          <input type="password" id="newPassInput" required minlength="4">
-        </div>
-        <div id="changePassMsg" style="font-size: 11px; margin-bottom: 8px; display: none;"></div>
-        <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <button type="button" onclick="closeModal('changePassModal')" class="btn-ctrl">Đóng</button>
-          <button type="submit" class="btn-action">Lưu</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL THÊM / SỬA THÀNH VIÊN -->
-  <div id="editModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="editModalTitle">Thông Tin Thành Viên & Phối Ngẫu</h3>
-        <button onclick="closeModal('editModal')" class="btn-close">✕</button>
-      </div>
-      <form onsubmit="saveMember(event)">
-        <input type="hidden" id="formId">
-        
-        <div class="gender-radio-group">
-          <span style="font-size: 12px; font-weight: bold; color: #78350F;">Vai vế trong họ:</span>
-          <label class="gender-radio-label" style="color: #991B1B;">
-            <input type="radio" name="formGenderSelect" value="male" id="genderRadioMale" onchange="updateFormGenderUI()" checked>
-            👦 Con Trai (Cụ Ông / Chồng)
-          </label>
-          <label class="gender-radio-label" style="color: #BE123C;">
-            <input type="radio" name="formGenderSelect" value="female" id="genderRadioFemale" onchange="updateFormGenderUI()">
-            👧 Con Gái (Cụ Bà / Vợ)
-          </label>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Thuộc nhánh cha/mẹ:</label>
-            <select id="formParentId"></select>
-          </div>
-          <div class="form-group">
-            <label>Thứ bậc:</label>
-            <input type="text" id="formOrder" placeholder="Trưởng nam, Trưởng nữ, Thứ...">
-          </div>
-        </div>
-
-        <!-- KHUNG 1: THÀNH VIÊN TRONG DÒNG HỌ -->
-        <div id="memberBoxWrapper" style="background: #FFF1F2; border: 1.5px solid #FECDD3; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <div id="memberBoxTitle" style="font-weight: bold; color: #991B1B; font-size: 12px; margin-bottom: 6px;">
-            🔴 THÔNG TIN THÀNH VIÊN TRONG HỌ (CON TRAI / CHỒNG)
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Họ và Tên (*):</label>
-              <input type="text" id="formName" required placeholder="Ví dụ: Bùi Văn ... hoặc Bùi Thị ...">
-            </div>
-            <div class="form-group">
-              <label id="formHonorificLabel">Danh xưng / Tự hiệu:</label>
-              <input type="text" id="formHonorific" placeholder="Ví dụ: Cụ Ông, Bác Cả, Cô, Con...">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Năm sinh:</label>
-              <input type="text" id="formBirth" placeholder="1937">
-            </div>
-            <div class="form-group">
-              <label>Năm mất:</label>
-              <input type="text" id="formDeath" placeholder="2003 (để trống nếu còn sống)">
-            </div>
-            <div class="form-group">
-              <label>Ngày giỗ (ÂL):</label>
-              <input type="text" id="formAnniversary" placeholder="14 tháng 8 ÂL">
-            </div>
-          </div>
-        </div>
-
-        <!-- KHUNG 2: PHỐI NGẪU -->
-        <div id="spouseBoxWrapper" style="background: #F0FDF4; border: 1.5px solid #A7F3D0; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <div id="spouseBoxTitle" style="font-weight: bold; color: #047857; font-size: 12px; margin-bottom: 6px;">
-            🟢 THÔNG TIN PHỐI NGẪU (VỢ / DÂU)
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label id="formSpouseNameLabel">Họ và Tên Phối Ngẫu:</label>
-              <input type="text" id="formSpouse" placeholder="Ví dụ: Nguyễn Thị ... hoặc Trần Văn ...">
-            </div>
-            <div class="form-group">
-              <label id="formSpouseHonorificLabel">Danh xưng / Hiệu:</label>
-              <input type="text" id="formSpouseHonorific" placeholder="Ví dụ: Cụ Bà, Dâu, Rể, Thím...">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Năm sinh:</label>
-              <input type="text" id="formSpouseBirth" placeholder="1938">
-            </div>
-            <div class="form-group">
-              <label>Năm mất:</label>
-              <input type="text" id="formSpouseDeath" placeholder="2011 (để trống nếu còn sống)">
-            </div>
-            <div class="form-group">
-              <label>Ngày giỗ (ÂL):</label>
-              <input type="text" id="formSpouseAnni" placeholder="20 tháng 10 ÂL">
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Mộ phần & Nơi an táng:</label>
-          <input type="text" id="formBurial" placeholder="Khu nghĩa trang dòng họ...">
-        </div>
-
-        <div class="form-group">
-          <label>Tiểu sử / Ghi chú công đức:</label>
-          <textarea id="formBio" rows="2"></textarea>
-        </div>
-
-        <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <button type="button" onclick="closeModal('editModal')" class="btn-ctrl">Hủy</button>
-          <button type="submit" class="btn-action">Lưu thông tin</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL XEM CHI TIẾT & CHỌN XEM NHÁNH -->
-  <div id="viewModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box" style="max-width: 460px; text-align: center;">
-      <div id="viewHeaderBadge" style="display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-bottom: 8px;"></div>
-      <h3 id="viewTitleName" style="font-size: 20px; font-weight: bold; margin-bottom: 2px;"></h3>
-      <p id="viewSubHonorific" style="font-size: 12px; font-style: italic; color: #6B7280; margin-bottom: 12px;"></p>
-
-      <div style="text-align: left; font-size: 12px; border-top: 1px solid #E5E7EB; padding-top: 10px; line-height: 2;">
-        <div><b>Danh xưng / Vai vế:</b> <span id="viewRole"></span></div>
-        <div><b>Năm sinh - mất:</b> <span id="viewYears"></span></div>
-        <div><b>Ngày giỗ Âm lịch:</b> <span id="viewAnni" style="color: #8B1E1E; font-weight: bold;"></span></div>
-        <div id="viewBurialRow"><b>Mộ phần / Nơi an táng:</b> <span id="viewBurial"></span></div>
-        <div id="viewBioRow" style="margin-top: 6px; background: #F9FAFB; padding: 8px; border-radius: 6px; font-style: italic;">
-          <b>Ghi chú:</b> <span id="viewBio"></span>
-        </div>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid #E5E7EB; padding-top: 12px;">
-        <button onclick="closeModal('viewModal')" class="btn-ctrl">Đóng</button>
-        <div style="display: flex; gap: 6px;">
-          <button id="viewBtnFilterBranchAction" class="btn-ctrl" style="background: #FEF3C7; border-color: #F59E0B; font-weight: bold; color: #92400E;">
-            🌿 Mở riêng cây nhánh này
-          </button>
-          <button id="viewBtnEditAction" class="btn-action admin-only">✏️ Sửa</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL SỬA CỤ CỐ / CỤ NGOẠI -->
-  <div id="editAncestorModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="ancestorFormTitle">Thông Tin Tiên Tổ</h3>
-        <button onclick="closeModal('editAncestorModal')" class="btn-close">✕</button>
-      </div>
-      <form onsubmit="saveAncestorLevel(event)">
-        <input type="hidden" id="ancBranchType">
-
-        <!-- CỤ ÔNG TIÊN TỔ -->
-        <div style="background: #FFF1F2; border: 1.5px solid #FECDD3; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <div style="font-weight: bold; color: #991B1B; font-size: 12px; margin-bottom: 6px;" id="ancLabelFather">
-            🔴 CỤ ÔNG TIÊN TỔ
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Họ và Tên (*):</label>
-              <input type="text" id="ancFatherName" required placeholder="Họ và tên...">
-            </div>
-            <div class="form-group">
-              <label>Danh xưng / Tự:</label>
-              <input type="text" id="ancFatherHonorific" placeholder="Ví dụ: Cụ Cố Ông, Thuần Hậu...">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Năm sinh - mất:</label>
-              <input type="text" id="ancFatherYears" placeholder="1868 - 1935">
-            </div>
-            <div class="form-group">
-              <label>Ngày giỗ (Âm lịch):</label>
-              <input type="text" id="ancFatherAnni" placeholder="10 tháng 2 ÂL">
-            </div>
-          </div>
-        </div>
-
-        <!-- CỤ BÀ TIÊN TỔ -->
-        <div style="background: #F0FDF4; border: 1.5px solid #A7F3D0; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
-          <div style="font-weight: bold; color: #047857; font-size: 12px; margin-bottom: 6px;" id="ancLabelMother">
-            🟢 CỤ BÀ TIÊN TỔ
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Họ và Tên (*):</label>
-              <input type="text" id="ancMotherName" required placeholder="Họ và tên...">
-            </div>
-            <div class="form-group">
-              <label>Danh xưng / Hiệu:</label>
-              <input type="text" id="ancMotherHonorific" placeholder="Ví dụ: Cụ Cố Bà, Từ Đức...">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Năm sinh - mất:</label>
-              <input type="text" id="ancMotherYears" placeholder="1872 - 1942">
-            </div>
-            <div class="form-group">
-              <label>Ngày giỗ (Âm lịch):</label>
-              <input type="text" id="ancMotherAnni" placeholder="25 tháng 8 ÂL">
-            </div>
-          </div>
-        </div>
-
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
-          <button type="button" onclick="closeModal('editAncestorModal')" class="btn-ctrl">Hủy</button>
-          <button type="submit" class="btn-action">Lưu thông tin</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const KEY_MAIN_DATA = 'giapha_unified_tree_v12';
-    const KEY_ANCESTORS = 'giapha_ancestors_info_v12';
-    const KEY_TITLE = 'giapha_title_v12';
-    const KEY_PASS = 'giapha_pass_v12';
-
-    let isAdmin = false;
-    let mainMembers = [];
-    let ancestors = {};
-    const DEFAULT_ROOT_ID = "1"; // ID của Cụ Bùi Văn Nhị (Cây chính mặc định)
-    let currentViewingRootId = DEFAULT_ROOT_ID; // Mặc định hiển thị cây từ Cụ Nhị
-
-    // Dữ liệu mẫu chuẩn: Cụ Nhị (ID 1) là cây chính, cùng với các anh/chị/em là con Cụ Cố (parentId: "ROOT_PATERNAL")
-    const defaultMainTree = [
-      // 1. CÂY CHÍNH MẶC ĐỊNH: Cụ Bùi Văn Nhị & Cụ Bùi Thị Bàn
-      {
-        id: "1",
-        name: "Bùi Văn Nhị",
-        honorific: "Cụ Ông",
-        gender: "male",
-        order: "",
-        parentId: "ROOT_PATERNAL", // Là con của Cụ Cố Bên Nội!
-        birth: "1937",
-        death: "2003",
-        anniversary: "14 tháng 8 ÂL",
-        spouse: "Bùi Thị Bàn",
-        spouseHonorific: "Cụ Bà",
-        spouseBirth: "1938",
-        spouseDeath: "2011",
-        spouseAnni: "20 tháng 10 ÂL",
-        burial: "Khu nghĩa trang dòng họ",
-        bio: "Cây chính gia đình."
-      },
-      // Các con Đời 1 của Cụ Nhị
-      {
-        id: "2",
-        name: "Bùi Văn Cư",
-        honorific: "Bác Cả",
-        gender: "male",
-        order: "Chi Trưởng (Trưởng nam)",
-        parentId: "1",
-        birth: "1960",
-        death: "",
-        anniversary: "",
-        spouse: "Xa Thị Biên",
-        spouseHonorific: "Bác Dâu",
-        spouseBirth: "1959",
-        spouseDeath: "2025",
-        spouseAnni: "15 tháng 4 ÂL",
-        burial: "Khu mộ gia tộc",
-        bio: ""
-      },
-      {
-        id: "3",
-        name: "Bùi Văn Lữ",
-        honorific: "Chú Hai",
-        gender: "male",
-        order: "Chi Thứ (Thứ nam)",
-        parentId: "1",
-        birth: "1963",
-        death: "",
-        anniversary: "",
-        spouse: "Bạch Thị Diệu",
-        spouseHonorific: "Thím",
-        spouseBirth: "1966",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-      {
-        id: "4",
-        name: "Bùi Văn Chiêu",
-        honorific: "Chú Ba",
-        gender: "male",
-        order: "Thứ 3 (Nam)",
-        parentId: "1",
-        birth: "1965",
-        death: "",
-        anniversary: "",
-        spouse: "Bùi Thị ...",
-        spouseHonorific: "Thím",
-        spouseBirth: "",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-
-      // Con cháu của Bác Cư (Đời 2 & 3 tính từ Cụ Nhị)
-      {
-        id: "6",
-        name: "Bùi Văn Khương",
-        honorific: "Con",
-        gender: "male",
-        order: "Trưởng Nam",
-        parentId: "2",
-        birth: "1984",
-        death: "",
-        anniversary: "",
-        spouse: "Lê Thị Ngọc",
-        spouseHonorific: "Dâu",
-        spouseBirth: "1988",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-      {
-        id: "7",
-        name: "Bùi Hoàng Anh",
-        honorific: "Cháu",
-        gender: "male",
-        order: "Chắt đích tôn",
-        parentId: "6",
-        birth: "2016",
-        death: "",
-        anniversary: "",
-        spouse: "",
-        spouseHonorific: "",
-        spouseBirth: "",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-      {
-        id: "8",
-        name: "Bùi Văn Khánh",
-        honorific: "Con",
-        gender: "male",
-        order: "Thứ nam",
-        parentId: "2",
-        birth: "1987",
-        death: "",
-        anniversary: "",
-        spouse: "Phùng Thị Hà",
-        spouseHonorific: "Dâu",
-        spouseBirth: "1993",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-
-      // Con cháu của Chú Lữ
-      {
-        id: "11",
-        name: "Bùi Văn Thắng",
-        honorific: "Cháu",
-        gender: "male",
-        order: "Trưởng Nam",
-        parentId: "3",
-        birth: "1987",
-        death: "",
-        anniversary: "",
-        spouse: "Bùi Thị Hiếu",
-        spouseHonorific: "Dâu",
-        spouseBirth: "1987",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-      {
-        id: "12",
-        name: "Bùi Thu Phương",
-        honorific: "Con",
-        gender: "female",
-        order: "Trưởng nữ",
-        parentId: "11",
-        birth: "2012",
-        death: "",
-        anniversary: "",
-        spouse: "",
-        spouseHonorific: "",
-        spouseBirth: "",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-
-      // 2. CÁC NGƯỜI CON KHÁC CỦA CỤ CỐ ÔNG BÀ (ANH EM RUỘT CỦA CỤ NHỊ)
-      {
-        id: "anc_child_1",
-        name: "Bùi Văn Nhất",
-        honorific: "Bác Cả Của Cụ Nhị",
-        gender: "male",
-        order: "Bác Trưởng",
-        parentId: "ROOT_PATERNAL", // Con của Cụ Cố Bên Nội!
-        birth: "1932",
-        death: "2010",
-        anniversary: "05 tháng 6 ÂL",
-        spouse: "Nguyễn Thị Đào",
-        spouseHonorific: "Bác Gái",
-        spouseBirth: "1935",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: "Nhánh của Bác Nhất (anh trai Cụ Nhị)."
-      },
-      {
-        id: "anc_subchild_1",
-        name: "Bùi Văn Hùng",
-        honorific: "Con Bác Nhất",
-        gender: "male",
-        order: "Trưởng nam",
-        parentId: "anc_child_1",
-        birth: "1962",
-        death: "",
-        anniversary: "",
-        spouse: "Trần Thị Mai",
-        spouseHonorific: "Dâu",
-        spouseBirth: "1965",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: ""
-      },
-      {
-        id: "anc_child_2",
-        name: "Bùi Thị Lan",
-        honorific: "Bà Cô",
-        gender: "female",
-        order: "Cô Ba",
-        parentId: "ROOT_PATERNAL", // Con gái của Cụ Cố Bên Nội!
-        birth: "1942",
-        death: "",
-        anniversary: "",
-        spouse: "Lê Văn Tự",
-        spouseHonorific: "Dượng",
-        spouseBirth: "1940",
-        spouseDeath: "",
-        spouseAnni: "",
-        burial: "",
-        bio: "Nhánh của Bà Cô Lan (em gái Cụ Nhị)."
-      }
-    ];
-
-    // Thông tin 2 cặp Tiên Tổ
-    const defaultAncestors = {
-      paternal: {
-        father: { name: "Bùi Phúc Nghiêm", honorific: "Thuần Hậu", years: "1868 - 1935", anniversary: "10 tháng 2 ÂL", role: "Cụ Cố Ông (Bên Nội)" },
-        mother: { name: "Nguyễn Thị Lành", honorific: "Từ Đức", years: "1872 - 1942", anniversary: "18 tháng 7 ÂL", role: "Cụ Cố Bà (Bên Nội)" }
-      },
-      maternal: {
-        father: { name: "Trần Văn Quý", honorific: "Phúc Quý", years: "1870 - 1940", anniversary: "04 tháng 5 ÂL", role: "Cụ Ông Ngoại" },
-        mother: { name: "Vũ Thị Sen", honorific: "Hiền Thục", years: "1875 - 1948", anniversary: "22 tháng 9 ÂL", role: "Cụ Bà Ngoại" }
-      }
-    };
-
-    function loadData() {
-      const savedMain = localStorage.getItem(KEY_MAIN_DATA);
-      mainMembers = savedMain ? JSON.parse(savedMain) : [...defaultMainTree];
-
-      const savedAnc = localStorage.getItem(KEY_ANCESTORS);
-      ancestors = savedAnc ? JSON.parse(savedAnc) : JSON.parse(JSON.stringify(defaultAncestors));
-
-      const title = localStorage.getItem(KEY_TITLE);
-      if (title) document.getElementById('clanTitleText').textContent = title;
-
-      updateAncestorUI();
+/* ============ GITHUB ============ */
+const GH={
+  cfg(){return LS.get('giapha.gh')||SS.get('giapha.gh')},
+  macdinh(){const m=/^([\w-]+)\.github\.io$/.exec(location.hostname),r=location.pathname.split('/')[1];
+    return m?{owner:m[1],repo:r||location.hostname,branch:'main'}:{...REPO_MAC_DINH}},
+  async goi(path,opt={},cfg=this.cfg()){
+    const hd={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};if(cfg.token)hd.Authorization='Bearer '+cfg.token;
+    let r;try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}${path}`,{cache:'no-store',...opt,headers:hd})}
+    catch{throw new Error('Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại.')}
+    if(!r.ok){const e=new Error({401:'Mã truy cập sai hoặc đã hết hạn.',403:'Mã truy cập không có quyền ghi. Hãy tạo mã mới và bật quyền Contents: Read and write.',404:'Không tìm thấy kho '+cfg.owner+'/'+cfg.repo+', hoặc mã truy cập chưa được cấp cho kho này.'}[r.status]||'GitHub báo lỗi '+r.status+'.');e.status=r.status;throw e}
+    return r.json();
+  },
+  ma(t){const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)},
+  giai(b){return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)))},
+  async doc(cfg=this.cfg(),ref){
+    try{const j=await this.goi(`/contents/${TEP}?ref=${encodeURIComponent(ref||cfg.branch)}`,{},cfg);
+      const text=j.content?this.giai(j.content):this.giai((await this.goi('/git/blobs/'+j.sha,{},cfg)).content);
+      return{sha:j.sha,data:chuan(JSON.parse(text))}}
+    catch(e){if(e.status!==404)throw e;await this.goi('',{},cfg);return null} // kho có nhưng chưa có tệp
+  },
+  ghi(path,b64,msg,sha){const c=this.cfg();return this.goi('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:c.branch,...(sha?{sha}:{})})})}
+};
+const xep=o=>'{\n'+Object.entries(o).filter(([k])=>k!=='people').map(([k,v])=>` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')+',\n "people": [\n'+o.people.map(p=>'  '+JSON.stringify(p)).join(',\n')+'\n ]\n}\n';
+let dangLuu=false;
+async function luuGitHub(){
+  if(dangLuu)return;
+  if(!GH.cfg()){ketNoi(luuGitHub);return}
+  dangLuu=true;veEditbar();
+  try{
+    const n=soThayDoi();
+    for(const p of data.people)if(p.photo&&p.photo.startsWith('data:')){
+      const path=`anh/${p.id.replace(/[^\w-]/g,'')}-${Date.now()}.jpg`;
+      await GH.ghi(path,p.photo.split(',')[1],`Thêm ảnh: ${p.name}`);p.photo=path;
     }
-
-    function saveData() {
-      localStorage.setItem(KEY_MAIN_DATA, JSON.stringify(mainMembers));
-      localStorage.setItem(KEY_ANCESTORS, JSON.stringify(ancestors));
+    for(let lan=0;;lan++){
+      const r=await GH.doc();let out=data;
+      if(r&&JSON.stringify(r.data)!==JSON.stringify(chuan(clone(base))))out=gop(base,data,r.data);
+      try{await GH.ghi(TEP,GH.ma(xep(out)),`Cập nhật gia phả (${n} thay đổi)`,r?.sha);data=out;break}
+      catch(e){if(lan>1||![409,422].includes(e.status))throw e}
     }
-
-    function getPass() { return localStorage.getItem(KEY_PASS) || 'admin123'; }
-
-    function applyRole() {
-      document.body.className = isAdmin ? 'role-admin' : 'role-viewer';
-      document.getElementById('viewerBadge').style.display = isAdmin ? 'none' : 'flex';
-      document.getElementById('adminBadge').style.display = isAdmin ? 'flex' : 'none';
-      renderMainTree();
-      renderTable();
-      renderAnniversaries();
-      updateAncestorUI();
-    }
-
-    function toggleAncestorPanel() {
-      const panel = document.getElementById('ancestorPanel');
-      const btn = document.getElementById('btnToggleAncestors');
-      panel.classList.toggle('open');
-      btn.classList.toggle('active');
-      setTimeout(() => resetZoom(), 300);
-    }
-
-    // TÍNH TOÁN ĐỜI TỰ ĐỘNG TÍNH TỪ GỐC ĐANG XEM (ROOT)
-    function getMemberGeneration(memberId, currentRootId) {
-      if (memberId === currentRootId) return 0; // Gốc đang xem là "Cụ Ông - Cụ Bà"
-      let count = 0;
-      let curr = mainMembers.find(x => x.id === memberId);
-      let visited = new Set();
-      while (curr && curr.parentId && curr.id !== currentRootId && !visited.has(curr.id)) {
-        visited.add(curr.id);
-        count++;
-        curr = mainMembers.find(x => x.id === curr.parentId);
-      }
-      return count;
-    }
-
-    // THUẬT TOÁN LỌC NHÁNH ĐỂ VẼ CÂY
-    function getSubtreeMembers(rootId) {
-      const resultIds = new Set([rootId]);
-      let addedNew = true;
-      while (addedNew) {
-        addedNew = false;
-        mainMembers.forEach(m => {
-          if (m.parentId && resultIds.has(m.parentId) && !resultIds.has(m.id)) {
-            resultIds.add(m.id);
-            addedNew = true;
-          }
-        });
-      }
-      return mainMembers.filter(m => resultIds.has(m.id)).map(m => {
-        if (m.id === rootId) {
-          return { ...m, parentId: "" }; // Biến người này thành gốc của cây đang vẽ
-        }
-        return m;
-      });
-    }
-
-    // CHUYỂN SANG XEM CÂY CỦA BẤT KỲ NGƯỜI NÀO
-    function switchToBranch(id) {
-      const target = mainMembers.find(x => x.id === id);
-      if (!target) return;
-      currentViewingRootId = id;
-
-      const tagContainer = document.getElementById('branchTagContainer');
-      const focusNameEl = document.getElementById('branchFocusName');
-      const btnShowDefaultMain = document.getElementById('btnShowDefaultMain');
-
-      if (id === DEFAULT_ROOT_ID) {
-        tagContainer.style.display = 'none';
-        btnShowDefaultMain.style.background = '#FEF3C7';
-      } else {
-        tagContainer.style.display = 'flex';
-        focusNameEl.textContent = `${target.name} (${target.honorific || 'Nhánh riêng'})`;
-        btnShowDefaultMain.style.background = 'white';
-      }
-
-      renderMainTree();
-      updateAncestorUI();
-      closeModal('viewModal');
-    }
-
-    function showDefaultMainTree() {
-      switchToBranch(DEFAULT_ROOT_ID);
-    }
-
-    // CẬP NHẬT GIAO DIỆN CỘT TIÊN TỔ & DANH SÁCH CON CỦA CỤ CỐ
-    function updateAncestorUI() {
-      document.getElementById('anc_paternal_gf_name').textContent = ancestors.paternal.father.name;
-      document.getElementById('anc_paternal_gf_info').textContent = ancestors.paternal.father.years;
-      document.getElementById('anc_paternal_gm_name').textContent = ancestors.paternal.mother.name;
-      document.getElementById('anc_paternal_gm_info').textContent = ancestors.paternal.mother.years;
-
-      document.getElementById('anc_maternal_gf_name').textContent = ancestors.maternal.father.name;
-      document.getElementById('anc_maternal_gf_info').textContent = ancestors.maternal.father.years;
-      document.getElementById('anc_maternal_gm_name').textContent = ancestors.maternal.mother.name;
-      document.getElementById('anc_maternal_gm_info').textContent = ancestors.maternal.mother.years;
-
-      // Render danh sách con của Cụ Cố Bên Nội (parentId === "ROOT_PATERNAL")
-      const pList = document.getElementById('paternalChildrenList');
-      pList.innerHTML = '';
-      const paternalChildren = mainMembers.filter(m => m.parentId === "ROOT_PATERNAL" || m.id === "1");
-      
-      paternalChildren.forEach(child => {
-        const isCurrentActive = currentViewingRootId === child.id;
-        const subCount = mainMembers.filter(c => c.parentId === child.id).length;
-        const isMain = child.id === DEFAULT_ROOT_ID;
-
-        pList.innerHTML += `
-          <div class="ancestor-child-card ${isCurrentActive ? 'is-main' : ''}" onclick="switchToBranch('${child.id}')">
-            <div>
-              <div style="font-weight: bold; font-size: 13px; color: ${child.gender === 'female' ? '#BE123C' : '#991B1B'};">
-                ${child.gender === 'female' ? '🌸' : '🔴'} ${child.name} ${isMain ? '<span style="font-size: 9px; background: #FEF08A; color: #854D0E; padding: 1px 5px; border-radius: 4px; font-weight: bold;">(Cây Chính)</span>' : ''}
-              </div>
-              <div style="font-size: 10px; color: #6B7280;">
-                ${child.honorific || 'Con cụ cố'} • ${child.spouse ? `Vợ/Chồng: ${child.spouse}` : 'Chưa rõ phối ngẫu'}
-              </div>
-            </div>
-            <div style="text-align: right;">
-              <span style="font-size: 10px; font-weight: bold; color: #D97706; background: #FEF3C7; padding: 2px 6px; border-radius: 6px;">
-                ${isCurrentActive ? '👉 Đang xem' : 'Mở cây ➜'}
-              </span>
-              <div style="font-size: 9px; color: #9CA3AF; margin-top: 2px;">${subCount} nhánh con</div>
-            </div>
-          </div>
-        `;
-      });
-
-      // Render danh sách con bên Ngoại (parentId === "ROOT_MATERNAL")
-      const mList = document.getElementById('maternalChildrenList');
-      mList.innerHTML = '';
-      const maternalChildren = mainMembers.filter(m => m.parentId === "ROOT_MATERNAL");
-      if (maternalChildren.length === 0) {
-        mList.innerHTML = `
-          <div class="ancestor-child-card is-main" onclick="switchToBranch('1')">
-            <div>
-              <div style="font-weight: bold; font-size: 13px; color: #047857;">🟢 Bùi Thị Bàn (Cụ Bà - Cây Chính)</div>
-              <div style="font-size: 10px; color: #6B7280;">Con gái Cụ Ngoại • Xuất giá về họ Bùi</div>
-            </div>
-            <span style="font-size: 10px; font-weight: bold; color: #047857; background: #DCFCE7; padding: 2px 6px; border-radius: 6px;">
-              ${currentViewingRootId === '1' ? '👉 Đang xem' : 'Mở cây ➜'}
-            </span>
-          </div>
-        `;
-      } else {
-        maternalChildren.forEach(child => {
-          const isCurrentActive = currentViewingRootId === child.id;
-          mList.innerHTML += `
-            <div class="ancestor-child-card ${isCurrentActive ? 'is-main' : ''}" onclick="switchToBranch('${child.id}')">
-              <div>
-                <div style="font-weight: bold; font-size: 13px; color: #047857;">${child.name}</div>
-                <div style="font-size: 10px; color: #6B7280;">${child.honorific || 'Con cụ ngoại'}</div>
-              </div>
-              <span style="font-size: 10px; font-weight: bold; color: #047857; background: #DCFCE7; padding: 2px 6px; border-radius: 6px;">Mở cây ➜</span>
-            </div>
-          `;
-        });
-      }
-    }
-
-    // THÊM CON TRỰC TIẾP CHO CỤ CỐ ÔNG BÀ
-    function openAddChildForAncestor(branch) {
-      if (!isAdmin) return openLoginModal();
-      openAddMemberModal();
-      const parentTag = branch === 'paternal' ? "ROOT_PATERNAL" : "ROOT_MATERNAL";
-      document.getElementById('formParentId').value = parentTag;
-      document.getElementById('editModalTitle').textContent = branch === 'paternal' ? "Thêm Người Con Của Cụ Cố (Anh/Em của Cụ Nhị)" : "Thêm Người Con Bên Ngoại (Anh/Em của Cụ Bàn)";
-      document.getElementById('formOrder').value = branch === 'paternal' ? "Bác / Chú / Cô" : "Bác / Cậu / Dì";
-      document.getElementById('formHonorific').value = branch === 'paternal' ? "Bác" : "Cậu";
-    }
-
-    // VẼ CÂY D3 TRÊN MÀN HÌNH CHÍNH
-    let d3Svg, d3Zoom, d3G;
-    function renderMainTree() {
-      const box = document.getElementById('treeContainer');
-      box.innerHTML = '';
-
-      // Luôn vẽ cây từ Root đang được chọn (Mặc định là Cụ Nhị, hoặc bất kỳ người con nào của Cụ Cố khi bấm vào)
-      const displayList = getSubtreeMembers(currentViewingRootId);
-
-      if (!displayList || displayList.length === 0) {
-        box.innerHTML = '<div style="text-align: center; margin-top: 100px;"><h3>Không có dữ liệu trong nhánh này</h3></div>';
-        return;
-      }
-
-      let root;
-      try {
-        const stratify = d3.stratify().id(d => d.id).parentId(d => d.parentId || null);
-        root = stratify(displayList);
-      } catch(err) {
-        const adapted = displayList.map(m => (!m.parentId ? { ...m, parentId: '__root__' } : m));
-        adapted.push({ id: '__root__', name: 'Gốc', parentId: '' });
-        root = d3.stratify().id(d => d.id).parentId(d => d.parentId)(adapted);
-      }
-
-      const nodeW = 300, nodeH = 122;
-      const verticalGap = 75;
-
-      const treeLayout = d3.tree()
-        .nodeSize([nodeW + 45, nodeH + verticalGap])
-        .separation((a, b) => a.parent === b.parent ? 1.05 : 1.25);
-
-      treeLayout(root);
-
-      d3Svg = d3.select(box).append("svg").attr("width", "100%").attr("height", "100%");
-      d3G = d3Svg.append("g");
-
-      d3Zoom = d3.zoom().scaleExtent([0.15, 2.5]).on("zoom", e => d3G.attr("transform", e.transform));
-      d3Svg.call(d3Zoom);
-
-      function drawOrthogonalLink(d) {
-        const sx = d.source.x;
-        const sy = d.source.y + nodeH;
-        const tx = d.target.x;
-        const ty = d.target.y;
-        const midY = sy + (ty - sy) / 2;
-
-        return `M ${sx} ${sy}
-                L ${sx} ${midY}
-                L ${tx} ${midY}
-                L ${tx} ${ty}`;
-      }
-
-      d3G.selectAll(".link-path")
-        .data(root.links().filter(l => l.source.id !== '__root__'))
-        .enter().append("path")
-        .attr("class", "link-path")
-        .attr("d", drawOrthogonalLink);
-
-      const nodes = d3G.selectAll(".node")
-        .data(root.descendants().filter(d => d.id !== '__root__'))
-        .enter().append("g").attr("transform", d => `translate(${d.x - nodeW/2},${d.y})`);
-
-      nodes.append("foreignObject").attr("width", nodeW).attr("height", nodeH + 32)
-        .html(d => {
-          const m = d.data;
-          const hasSpouse = !!m.spouse;
-          const isFemale = m.gender === 'female';
-          const isCurrentRoot = m.id === currentViewingRootId;
-
-          // Tính đời tự động so với gốc đang hiển thị
-          const genNumber = getMemberGeneration(m.id, currentViewingRootId);
-
-          const memberDefaultTitle = isFemale ? 'Con gái' : 'Con trai';
-          const memberTitle = m.honorific && m.honorific.trim() !== '' ? m.honorific : memberDefaultTitle;
-
-          const spouseDefaultTitle = isFemale ? 'Rể (Chồng)' : 'Dâu (Vợ)';
-          const spouseTitle = m.spouseHonorific && m.spouseHonorific.trim() !== '' ? m.spouseHonorific : spouseDefaultTitle;
-
-          const childrenCount = mainMembers.filter(c => c.parentId === m.id).length;
-
-          return `
-            <div class="node-card ${isCurrentRoot ? 'focused' : ''}" onclick="clickMainTreeNode('${m.id}')">
-              <div class="node-top-bar">
-                <span class="node-gen-badge">${isCurrentRoot ? "Cụ Ông - Cụ Bà" : "Đời " + genNumber + " • " + (m.order || (isFemale ? "Con gái" : "Con trai"))}</span>
-                <span style="font-size: 10px; color: #6B7280;">Mộ: ${m.burial ? 'Có' : '—'}</span>
-              </div>
-
-              <div class="couple-container">
-                <!-- THÀNH VIÊN TRONG HỌ -->
-                <div class="person-half person-member ${isFemale ? 'gender-female' : ''}" style="${!hasSpouse ? 'border-right: none;' : ''}">
-                  <div class="member-name ${isFemale ? 'gender-female' : ''}">${isFemale ? '🌸 ' : '🔴 '}${m.name}</div>
-                  <div class="member-sub ${isFemale ? 'gender-female' : ''}">${memberTitle}</div>
-                  <div class="member-years">${m.birth || '?'} - ${m.death || 'Sống'}</div>
-                </div>
-
-                <!-- PHỐI NGẪU -->
-                ${hasSpouse ? `
-                  <div class="person-half person-spouse">
-                    <div class="spouse-name">${m.spouse}</div>
-                    <div class="spouse-sub">${spouseTitle}</div>
-                    <div class="spouse-years">${m.spouseBirth || '?'} - ${m.spouseDeath || 'Sống'}</div>
-                  </div>
-                ` : `
-                  <div class="person-half" style="background: #F9FAFB; display: flex; align-items: center; justify-content: center; color: #9CA3AF; font-size: 11px; font-style: italic;">
-                    Chưa cập nhật phối ngẫu
-                  </div>
-                `}
-              </div>
-
-              <div class="node-bottom-actions" onclick="event.stopPropagation()">
-                ${childrenCount > 0 ? `
-                  <button class="btn-node btn-filter-branch" onclick="switchToBranch('${m.id}')" title="Xem riêng nhánh này">
-                    🌿 Nhánh con (${childrenCount})
-                  </button>
-                ` : `
-                  <span style="font-size: 10px; color: #9CA3AF; font-style: italic; padding-left: 4px;">Chưa có con</span>
-                `}
-
-                <div class="admin-only" style="display: flex; gap: 4px;">
-                  <button class="btn-node btn-node-add" onclick="addChild('${m.id}')" title="Thêm con">➕ Con</button>
-                  <button class="btn-node btn-node-edit" onclick="openEditMember('${m.id}')" title="Sửa">✏️</button>
-                  <button class="btn-node btn-node-del" onclick="deleteMember('${m.id}')" title="Xóa">🗑️</button>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-
-      resetZoom();
-    }
-
-    function clickMainTreeNode(id) {
-      const m = mainMembers.find(x => x.id === id);
-      if (!m) return;
-      const isFemale = m.gender === 'female';
-      const isCurrentRoot = m.id === currentViewingRootId;
-      const genNumber = getMemberGeneration(m.id, currentViewingRootId);
-
-      const hTitle = m.honorific || (isFemale ? 'Con gái' : 'Con trai');
-      const wTitle = m.spouseHonorific || (isFemale ? 'Rể (Chồng)' : 'Dâu (Vợ)');
-
-      const badge = document.getElementById('viewHeaderBadge');
-      if (isCurrentRoot) {
-        badge.textContent = "Cụ Ông - Cụ Bà";
-      } else {
-        badge.textContent = `Đời ${genNumber} • ${m.order || (isFemale ? "Con gái" : "Con trai")}`;
-      }
-      badge.style.background = isFemale ? '#FFE4E6' : '#FEF3C7';
-      badge.style.color = isFemale ? '#BE123C' : '#8B1E1E';
-
-      const title = document.getElementById('viewTitleName');
-      title.innerHTML = `<span style="color: ${isFemale ? '#BE123C' : '#991B1B'};">${m.name}</span> & <span style="color: #047857;">${m.spouse || 'Chưa rõ'}</span>`;
-
-      document.getElementById('viewSubHonorific').textContent = `${hTitle} - ${wTitle}`;
-      document.getElementById('viewRole').textContent = isCurrentRoot ? "Bậc khởi đầu cây đang xem" : `Thế hệ thứ ${genNumber}`;
-      document.getElementById('viewYears').innerHTML = `Trong họ: ${m.birth || '?'} - ${m.death || 'Sống'} | Phối ngẫu: ${m.spouseBirth || '?'} - ${m.spouseDeath || 'Sống'}`;
-      document.getElementById('viewAnni').innerHTML = `Giỗ: ${m.anniversary || '—'} | Phối ngẫu giỗ: ${m.spouseAnni || '—'}`;
-      document.getElementById('viewBurialRow').style.display = 'block';
-      document.getElementById('viewBurial').textContent = m.burial || 'Khu nghĩa trang dòng họ';
-      document.getElementById('viewBioRow').style.display = 'block';
-      document.getElementById('viewBio').textContent = m.bio || 'Chưa có thông tin thêm.';
-
-      const btnFilterBranch = document.getElementById('viewBtnFilterBranchAction');
-      const hasChildren = mainMembers.some(c => c.parentId === m.id);
-      if (hasChildren && !isCurrentRoot) {
-        btnFilterBranch.style.display = 'block';
-        btnFilterBranch.textContent = `🌿 Mở riêng cây nhánh của: ${m.name}`;
-        btnFilterBranch.onclick = () => switchToBranch(m.id);
-      } else {
-        btnFilterBranch.style.display = 'none';
-      }
-
-      document.getElementById('viewBtnEditAction').onclick = () => {
-        closeModal('viewModal');
-        openEditMember(m.id);
-      };
-
-      openModal('viewModal');
-    }
-
-    function viewSingleAncestor(branch, personType) {
-      const data = branch === 'paternal' ? ancestors.paternal : ancestors.maternal;
-      const person = personType === 'father' ? data.father : data.mother;
-      const isFather = personType === 'father';
-
-      const badge = document.getElementById('viewHeaderBadge');
-      badge.textContent = person.role;
-      badge.style.background = isFather ? '#FFE4E6' : '#DCFCE7';
-      badge.style.color = isFather ? '#991B1B' : '#047857';
-
-      const title = document.getElementById('viewTitleName');
-      title.textContent = person.name;
-      title.style.color = isFather ? '#991B1B' : '#047857';
-
-      document.getElementById('viewSubHonorific').textContent = person.honorific ? `Tự/Hiệu: ${person.honorific}` : '';
-      document.getElementById('viewRole').textContent = `${person.role} (${branch === 'paternal' ? 'Nhánh Bên Nội' : 'Nhánh Bên Ngoại'})`;
-      document.getElementById('viewYears').textContent = person.years || 'Chưa cập nhật';
-      document.getElementById('viewAnni').textContent = person.anniversary || 'Chưa rõ';
-      document.getElementById('viewBurialRow').style.display = 'block';
-      document.getElementById('viewBurial').textContent = branch === 'paternal' ? 'Khu lăng mộ Tiên Tổ Bên Nội' : 'Khu mộ Tiên Tổ Bên Ngoại';
-      document.getElementById('viewBioRow').style.display = 'block';
-      document.getElementById('viewBio').textContent = 'Bậc tiền nhân sinh thành nguồn cội dòng họ.';
-
-      document.getElementById('viewBtnFilterBranchAction').style.display = 'none';
-      document.getElementById('viewBtnEditAction').onclick = () => {
-        closeModal('viewModal');
-        openEditAncestorLevel(branch);
-      };
-
-      openModal('viewModal');
-    }
-
-    function resetZoom() {
-      if (!d3Svg || !d3Zoom) return;
-      const w = document.getElementById('treeContainer').clientWidth || 1000;
-      d3Svg.transition().duration(400).call(d3Zoom.transform, d3.zoomIdentity.translate(w/2, 60).scale(0.85));
-    }
-    function zoomIn() { d3Svg && d3Svg.transition().call(d3Zoom.scaleBy, 1.25); }
-    function zoomOut() { d3Svg && d3Svg.transition().call(d3Zoom.scaleBy, 0.8); }
-
-    function populateParentSelect(curId) {
-      const s = document.getElementById('formParentId');
-      s.innerHTML = `
-        <option value="ROOT_PATERNAL">🏛️ Là con của Cụ Cố Bên Nội (Cùng hàng Cụ Nhị)</option>
-        <option value="ROOT_MATERNAL">🌸 Là con của Cụ Ngoại (Cùng hàng Cụ Bàn)</option>
-      `;
-      mainMembers.forEach(m => {
-        if (m.id !== curId) {
-          s.innerHTML += `<option value="${m.id}">Thuộc nhánh: ${m.name} & ${m.spouse || '...'}</option>`;
-        }
-      });
-    }
-
-    function updateFormGenderUI() {
-      const isFemale = document.getElementById('genderRadioFemale').checked;
-      const memberBoxWrapper = document.getElementById('memberBoxWrapper');
-      const memberBoxTitle = document.getElementById('memberBoxTitle');
-      const spouseBoxTitle = document.getElementById('spouseBoxTitle');
-      const formHonorific = document.getElementById('formHonorific');
-      const formSpouseHonorific = document.getElementById('formSpouseHonorific');
-
-      if (isFemale) {
-        memberBoxWrapper.style.background = '#FFF1F2';
-        memberBoxWrapper.style.borderColor = '#FDA4AF';
-        memberBoxTitle.textContent = "🌸 THÀNH VIÊN TRONG HỌ (CON GÁI / CỤ BÀ)";
-        memberBoxTitle.style.color = "#BE123C";
-        spouseBoxTitle.textContent = "🟢 PHỐI NGẪU (CHỒNG / RỂ)";
-        if (formHonorific.value === 'Con trai' || formHonorific.value === 'Cụ Ông' || formHonorific.value === '') {
-          formHonorific.value = 'Con gái';
-        }
-        if (formSpouseHonorific.value === 'Dâu' || formSpouseHonorific.value === 'Cụ Bà' || formSpouseHonorific.value === '') {
-          formSpouseHonorific.value = 'Rể';
-        }
-      } else {
-        memberBoxWrapper.style.background = '#FFF8F8';
-        memberBoxWrapper.style.borderColor = '#FECDD3';
-        memberBoxTitle.textContent = "🔴 THÀNH VIÊN TRONG HỌ (CON TRAI / CỤ ÔNG)";
-        memberBoxTitle.style.color = "#991B1B";
-        spouseBoxTitle.textContent = "🟢 PHỐI NGẪU (VỢ / DÂU)";
-        if (formHonorific.value === 'Con gái' || formHonorific.value === 'Cụ Bà' || formHonorific.value === '') {
-          formHonorific.value = 'Con trai';
-        }
-        if (formSpouseHonorific.value === 'Rể' || formSpouseHonorific.value === 'Cụ Ông' || formSpouseHonorific.value === '') {
-          formSpouseHonorific.value = 'Dâu';
-        }
-      }
-    }
-
-    function openAddMemberModal() {
-      if (!isAdmin) return openLoginModal();
-      document.getElementById('editModalTitle').textContent = "Thêm Thành Viên Mới";
-      document.getElementById('formId').value = "";
-      populateParentSelect();
-
-      document.getElementById('genderRadioMale').checked = true;
-      updateFormGenderUI();
-
-      document.getElementById('formName').value = "";
-      document.getElementById('formHonorific').value = "Con trai";
-      document.getElementById('formOrder').value = "Trưởng nam";
-      document.getElementById('formBirth').value = "";
-      document.getElementById('formDeath').value = "";
-      document.getElementById('formAnniversary').value = "";
-
-      document.getElementById('formSpouse').value = "";
-      document.getElementById('formSpouseHonorific').value = "Dâu";
-      document.getElementById('formSpouseBirth').value = "";
-      document.getElementById('formSpouseDeath').value = "";
-      document.getElementById('formSpouseAnni').value = "";
-
-      document.getElementById('formBurial').value = "";
-      document.getElementById('formBio').value = "";
-      openModal('editModal');
-    }
-
-    function addChild(pId) {
-      if (!isAdmin) return openLoginModal();
-      openAddMemberModal();
-      document.getElementById('formParentId').value = pId;
-      const p = mainMembers.find(m => m.id === pId);
-      if (p) {
-        document.getElementById('editModalTitle').textContent = `Thêm Con Cho: ${p.name}`;
-      }
-    }
-
-    function openEditMember(id) {
-      if (!isAdmin) return openLoginModal();
-      const m = mainMembers.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('editModalTitle').textContent = "Chỉnh Sửa Thông Tin Thành Viên";
-      document.getElementById('formId').value = m.id;
-      populateParentSelect(m.id);
-
-      if (m.gender === 'female') {
-        document.getElementById('genderRadioFemale').checked = true;
-      } else {
-        document.getElementById('genderRadioMale').checked = true;
-      }
-      updateFormGenderUI();
-
-      document.getElementById('formParentId').value = m.parentId || 'ROOT_PATERNAL';
-      document.getElementById('formOrder').value = m.order || '';
-
-      document.getElementById('formName').value = m.name || '';
-      document.getElementById('formHonorific').value = m.honorific || '';
-      document.getElementById('formBirth').value = m.birth || '';
-      document.getElementById('formDeath').value = m.death || '';
-      document.getElementById('formAnniversary').value = m.anniversary || '';
-
-      document.getElementById('formSpouse').value = m.spouse || '';
-      document.getElementById('formSpouseHonorific').value = m.spouseHonorific || '';
-      document.getElementById('formSpouseBirth').value = m.spouseBirth || '';
-      document.getElementById('formSpouseDeath').value = m.spouseDeath || '';
-      document.getElementById('formSpouseAnni').value = m.spouseAnni || '';
-
-      document.getElementById('formBurial').value = m.burial || '';
-      document.getElementById('formBio').value = m.bio || '';
-      openModal('editModal');
-    }
-
-    function saveMember(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const id = document.getElementById('formId').value || ('id_' + Date.now());
-      const isFemale = document.getElementById('genderRadioFemale').checked;
-
-      const item = {
-        id: id,
-        name: document.getElementById('formName').value.trim(),
-        gender: isFemale ? 'female' : 'male',
-        honorific: document.getElementById('formHonorific').value.trim(),
-        order: document.getElementById('formOrder').value.trim(),
-        parentId: document.getElementById('formParentId').value,
-        birth: document.getElementById('formBirth').value.trim(),
-        death: document.getElementById('formDeath').value.trim(),
-        anniversary: document.getElementById('formAnniversary').value.trim(),
-
-        spouse: document.getElementById('formSpouse').value.trim(),
-        spouseHonorific: document.getElementById('formSpouseHonorific').value.trim(),
-        spouseBirth: document.getElementById('formSpouseBirth').value.trim(),
-        spouseDeath: document.getElementById('formSpouseDeath').value.trim(),
-        spouseAnni: document.getElementById('formSpouseAnni').value.trim(),
-
-        burial: document.getElementById('formBurial').value.trim(),
-        bio: document.getElementById('formBio').value.trim()
-      };
-
-      const idx = mainMembers.findIndex(x => x.id === id);
-      if (idx >= 0) mainMembers[idx] = item;
-      else mainMembers.push(item);
-
-      saveData();
-      closeModal('editModal');
-      renderMainTree();
-      renderTable();
-      renderAnniversaries();
-      updateAncestorUI();
-      alert('Đã lưu thông tin thành công!');
-    }
-
-    function deleteMember(id) {
-      if (!isAdmin) return openLoginModal();
-      const m = mainMembers.find(x => x.id === id);
-      if (!m) return;
-      if (confirm(`Bạn có chắc muốn xóa: ${m.name}?`)) {
-        mainMembers = mainMembers.filter(x => x.id !== id);
-        mainMembers.forEach(c => { if (c.parentId === id) c.parentId = m.parentId || 'ROOT_PATERNAL'; });
-        if (currentViewingRootId === id) currentViewingRootId = DEFAULT_ROOT_ID;
-        saveData();
-        renderMainTree();
-        renderTable();
-        renderAnniversaries();
-        updateAncestorUI();
-        alert('Đã xóa thành công!');
-      }
-    }
-
-    function confirmResetAll() {
-      if (!isAdmin) return openLoginModal();
-      const ans = prompt("Nhập 'XOA' để xóa trắng cây chính và làm lại từ đầu:");
-      if (ans && ans.trim().toUpperCase() === 'XOA') {
-        mainMembers = [];
-        currentViewingRootId = "1";
-        saveData();
-        renderMainTree();
-        renderTable();
-        renderAnniversaries();
-        alert('Đã xóa trắng! Hãy bấm "Thêm người" để tạo phả hệ mới.');
-        openAddMemberModal();
-      }
-    }
-
-    function openEditAncestorLevel(branch) {
-      if (!isAdmin) return openLoginModal();
-      document.getElementById('ancBranchType').value = branch;
-      const isPaternal = branch === 'paternal';
-      const target = isPaternal ? ancestors.paternal : ancestors.maternal;
-
-      document.getElementById('ancestorFormTitle').textContent = isPaternal ? "Sửa Thông Tin Cụ Cố Bên Nội" : "Sửa Thông Tin Cụ Ngoại";
-      document.getElementById('ancLabelFather').textContent = isPaternal ? "🔴 CỤ CỐ ÔNG (BÊN NỘI)" : "🔴 CỤ ÔNG NGOẠI";
-      document.getElementById('ancLabelMother').textContent = isPaternal ? "🟢 CỤ CỐ BÀ (BÊN NỘI)" : "🟢 CỤ BÀ NGOẠI";
-
-      document.getElementById('ancFatherName').value = target.father.name;
-      document.getElementById('ancFatherHonorific').value = target.father.honorific || '';
-      document.getElementById('ancFatherYears').value = target.father.years;
-      document.getElementById('ancFatherAnni').value = target.father.anniversary || '';
-
-      document.getElementById('ancMotherName').value = target.mother.name;
-      document.getElementById('ancMotherHonorific').value = target.mother.honorific || '';
-      document.getElementById('ancMotherYears').value = target.mother.years;
-      document.getElementById('ancMotherAnni').value = target.mother.anniversary || '';
-
-      openModal('editAncestorModal');
-    }
-
-    function saveAncestorLevel(e) {
-      e.preventDefault();
-      const branch = document.getElementById('ancBranchType').value;
-      const target = branch === 'paternal' ? ancestors.paternal : ancestors.maternal;
-
-      target.father.name = document.getElementById('ancFatherName').value.trim();
-      target.father.honorific = document.getElementById('ancFatherHonorific').value.trim();
-      target.father.years = document.getElementById('ancFatherYears').value.trim();
-      target.father.anniversary = document.getElementById('ancFatherAnni').value.trim();
-
-      target.mother.name = document.getElementById('ancMotherName').value.trim();
-      target.mother.honorific = document.getElementById('ancMotherHonorific').value.trim();
-      target.mother.years = document.getElementById('ancMotherYears').value.trim();
-      target.mother.anniversary = document.getElementById('ancMotherAnni').value.trim();
-
-      saveData();
-      closeModal('editAncestorModal');
-      updateAncestorUI();
-      renderAnniversaries();
-      alert('Đã cập nhật thông tin Tiên Tổ!');
-    }
-
-    function renderTable() {
-      const tb = document.getElementById('tableBody');
-      if (!tb) return;
-      tb.innerHTML = '';
-      mainMembers.forEach(m => {
-        const isFemale = m.gender === 'female';
-        const genNumber = getMemberGeneration(m.id, DEFAULT_ROOT_ID);
-        tb.innerHTML += `
-          <tr>
-            <td><b>${m.id === DEFAULT_ROOT_ID ? "Cụ Ông - Cụ Bà" : "Đời " + genNumber}</b></td>
-            <td>${m.order || (isFemale ? 'Con gái' : 'Con trai')}</td>
-            <td style="color: ${isFemale ? '#BE123C' : '#991B1B'}; font-weight: bold; cursor: pointer;" onclick="clickMainTreeNode('${m.id}')">
-              ${isFemale ? '🌸' : '🔴'} ${m.name} <small>(${m.honorific || (isFemale ? 'Con gái' : 'Con trai')})</small>
-            </td>
-            <td style="color: #047857; font-weight: bold; cursor: pointer;" onclick="clickMainTreeNode('${m.id}')">
-              🟢 ${m.spouse || '—'} <small>(${m.spouseHonorific || (isFemale ? 'Rể' : 'Dâu')})</small>
-            </td>
-            <td>
-              Trong họ: ${m.birth || '?'} - ${m.death || 'Sống'}<br>
-              Phối ngẫu: ${m.spouseBirth || '?'} - ${m.spouseDeath || 'Sống'}
-            </td>
-            <td>
-              ${m.anniversary ? `Giỗ: <b>${m.anniversary}</b><br>` : ''}
-              ${m.spouseAnni ? `Phối ngẫu: <b>${m.spouseAnni}</b>` : '—'}
-            </td>
-            <td style="text-align: center;">
-              <button onclick="switchToBranch('${m.id}')" class="btn-node btn-filter-branch" style="display: inline-block;">🌿 Mở cây</button>
-              <button onclick="openEditMember('${m.id}')" class="btn-node btn-node-edit admin-only">✏️ Sửa</button>
-              <button onclick="deleteMember('${m.id}')" class="btn-node btn-node-del admin-only">🗑️</button>
-            </td>
-          </tr>
-        `;
-      });
-    }
-
-    function renderAnniversaries() {
-      const box = document.getElementById('anniversaryList');
-      if (!box) return;
-      box.innerHTML = '';
-      let list = [];
-
-      [ancestors.paternal.father, ancestors.paternal.mother, ancestors.maternal.father, ancestors.maternal.mother].forEach(anc => {
-        if (anc && anc.anniversary) list.push({ name: anc.name, role: anc.role, anniversary: anc.anniversary, color: '#B45309' });
-      });
-
-      mainMembers.forEach(m => {
-        const isFemale = m.gender === 'female';
-        const roleTitle = m.id === DEFAULT_ROOT_ID ? "Cụ Ông" : (m.honorific || (isFemale ? "Con gái" : "Con trai"));
-        if (m.anniversary) list.push({ name: m.name, role: roleTitle, anniversary: m.anniversary, color: isFemale ? '#BE123C' : '#991B1B' });
-        const spouseRoleTitle = m.id === DEFAULT_ROOT_ID ? "Cụ Bà" : (m.spouseHonorific || (isFemale ? "Rể" : "Dâu"));
-        if (m.spouse && m.spouseAnni) list.push({ name: m.spouse, role: spouseRoleTitle, anniversary: m.spouseAnni, color: '#047857' });
-      });
-
-      if (list.length === 0) {
-        box.innerHTML = '<div style="grid-column: span 2; text-align: center; color: #9CA3AF;">Chưa có lịch giỗ nào.</div>';
-        return;
-      }
-
-      list.forEach(m => {
-        box.innerHTML += `
-          <div style="background: #FCFAF7; border: 1px solid #D9CBB8; border-radius: 8px; padding: 12px; display: flex; gap: 10px; align-items: center;">
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: ${m.color}; color: white; display: flex; align-items: center; justify-content: center; font-size: 16px;">🎗️</div>
-            <div>
-              <div style="font-weight: bold; color: ${m.color}; font-size: 13px;">${m.name} <span style="font-size: 10px; background: #FEF3C7; color: #78350F; padding: 1px 4px; border-radius: 4px;">${m.role}</span></div>
-              <div style="font-size: 11px; font-weight: bold; margin-top: 2px;">🔔 Ngày giỗ: ${m.anniversary}</div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function switchTab(t) {
-      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tabs button').forEach(el => el.classList.remove('active'));
-      const activePane = document.getElementById('tabContent' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (activePane) activePane.classList.add('active');
-      document.getElementById('tab-btn-' + t).classList.add('active');
-
-      const workspace = document.querySelector('.app-workspace');
-      if (t === 'tree') {
-        workspace.style.display = 'flex';
-        resetZoom();
-      } else {
-        workspace.style.display = 'none';
-        if (t === 'table') renderTable();
-        if (t === 'anniversary') renderAnniversaries();
-      }
-    }
-
-    function exportJSON() {
-      const fullBackup = { title: document.getElementById('clanTitleText').textContent, mainTree: mainMembers, ancestors: ancestors };
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup, null, 2));
-      const a = document.createElement('a');
-      a.href = dataStr;
-      a.download = `giapha_toan_dien_${Date.now()}.json`;
-      a.click();
-    }
-
-    function openLoginModal() {
-      document.getElementById('loginPassInput').value = '';
-      document.getElementById('loginError').style.display = 'none';
-      openModal('loginModal');
-    }
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      if (document.getElementById('loginPassInput').value === getPass()) {
-        isAdmin = true;
-        closeModal('loginModal');
-        applyRole();
-        alert('Đăng nhập Quản trị viên thành công!');
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    }
-    function logoutAdmin() {
-      if (confirm('Thoát quyền Quản trị?')) {
-        isAdmin = false;
-        applyRole();
-      }
-    }
-    function openChangePassModal() {
-      document.getElementById('oldPassInput').value = '';
-      document.getElementById('newPassInput').value = '';
-      document.getElementById('changePassMsg').style.display = 'none';
-      openModal('changePassModal');
-    }
-    function handleChangePass(e) {
-      e.preventDefault();
-      const oldP = document.getElementById('oldPassInput').value;
-      const newP = document.getElementById('newPassInput').value;
-      const msg = document.getElementById('changePassMsg');
-      if (oldP !== getPass()) {
-        msg.style.display = 'block'; msg.style.color = 'red'; msg.textContent = 'Mật khẩu cũ không đúng!';
-        return;
-      }
-      localStorage.setItem(KEY_PASS, newP);
-      msg.style.display = 'block'; msg.style.color = 'green'; msg.textContent = 'Đã lưu mật khẩu mới!';
-      setTimeout(() => closeModal('changePassModal'), 1000);
-    }
-
-    document.getElementById('btnEditClanTitle').onclick = () => {
-      if (!isAdmin) return openLoginModal();
-      const cur = document.getElementById('clanTitleText').textContent;
-      const v = prompt("Đổi tên gia phả:", cur);
-      if (v) {
-        document.getElementById('clanTitleText').textContent = v;
-        localStorage.setItem(KEY_TITLE, v);
-      }
-    };
-
-    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-    window.onload = () => {
-      loadData();
-      applyRole();
-    };
-  </script>
+    base=clone(data);undo=[];LS.del('giapha.nhap');
+    toast('Đã lưu lên GitHub. Người xem sẽ thấy bản mới sau khoảng 1 phút.',6000);
+  }catch(e){luuNhap();hop('Chưa lưu được',[h('p',e.message),h('p','Các thay đổi vẫn được giữ trên máy này.')],[{t:'Đổi mã truy cập',run(){setTimeout(()=>ketNoi(luuGitHub))}},{t:'Đóng',cls:'chinh'}])}
+  dangLuu=false;render();
+}
+function ketNoi(xong){
+  const c={...GH.macdinh(),...(GH.cfg()||{})};
+  const o=h('input',{value:c.owner,required:true,autocapitalize:'off'}),r=h('input',{value:c.repo,required:true,autocapitalize:'off'}),
+    t=h('input',{type:'password',required:true,autocomplete:'off',placeholder:'github_pat_…'}),nho=h('input',{type:'checkbox',checked:true});
+  const url=`https://github.com/settings/personal-access-tokens/new?name=gia-pha&description=Sua+gia+pha&target_name=${encodeURIComponent(c.owner)}&expires_in=365&contents=write`;
+  hop('Kết nối GitHub để sửa',[
+    h('p','Gia phả được lưu trong kho GitHub của bạn. Chỉ người có mã truy cập của kho mới sửa được; mọi người khác chỉ xem.'),
+    h('ol.buoc',h('li',h('a',{href:url,target:'_blank',rel:'noopener'},'Mở trang tạo mã của GitHub'),' và đăng nhập.'),
+      h('li','Repository access: chọn “Only select repositories”, chọn kho ',h('code',c.repo),'.'),
+      h('li','Permissions: thêm “Contents”, đặt “Read and write”.'),
+      h('li','Bấm “Generate token”, chép mã rồi dán xuống đây.')),
+    h('div.f',h('label.ca','Mã truy cập',t),h('label','Tài khoản GitHub',o),h('label','Tên kho',r),
+      h('div.ca.rd',h('label',nho,'Nhớ mã trên máy này (đừng bật ở máy dùng chung)')))
+  ],[{t:'Thôi'},{t:'Kết nối',cls:'chinh',submit:true,async run(){
+    const cfg={owner:o.value.trim(),repo:r.value.trim(),branch:c.branch,token:t.value.trim()};
+    const kho=await GH.goi('',{},cfg);cfg.branch=kho.default_branch||'main';
+    const d=await GH.doc(cfg);
+    SS.del('giapha.gh');LS.del('giapha.gh');(nho.checked?LS:SS).set('giapha.gh',cfg);
+    if(d){const doi=soThayDoi()>0;const cu=base;base=d.data;data=doi?gop(cu,data,d.data):clone(d.data);luuNhap()}
+    batSua();toast('Đã kết nối. Bạn có thể sửa gia phả.');if(xong)setTimeout(xong);
+  }}]);
+}
+function batSua(){editing=true;SS.set('giapha.sua',1);render()}
+function moSua(){
+  if(GH.cfg()){batSua();return}
+  hop('Sửa gia phả',[h('p','Kết nối GitHub để mọi người trong họ thấy được những gì bạn sửa. Chỉ cần làm một lần trên mỗi máy.'),
+    h('p','Nếu chỉ muốn thử, hãy sửa nháp: thay đổi nằm trên máy này cho tới khi bạn kết nối và lưu.')],
+    [{t:'Sửa nháp',run:batSua},{t:'Kết nối GitHub',cls:'chinh',run(){setTimeout(ketNoi)}}]);
+}
+async function lichSu(){
+  const cfg=GH.cfg()||GH.macdinh();
+  let L;try{L=await GH.goi(`/commits?path=${TEP}&per_page=30&sha=${encodeURIComponent(cfg.branch)}`,{},cfg)}catch(e){toast(e.message,6000);return}
+  const d=hop('Lịch sử sửa đổi',L.length?h('ul.ds',L.map((c,i)=>h('li',h('div',new Date(c.commit.author.date).toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'short'}),h('div',{style:'color:var(--muc2);font-size:14px'},c.commit.message.split('\n')[0])),
+    i?h('button.nut.nho',{type:'button',onclick:async()=>{try{const r=await GH.doc(cfg,c.sha);if(!r)return;sua(()=>{data=r.data});d.close();toast('Đã mở bản cũ. Bấm “Lưu lên GitHub” nếu muốn dùng lại bản này.',6000)}catch(e){toast(e.message,6000)}}},'Lấy lại bản này'):h('span',{style:'color:var(--muc2)'},'Bản hiện tại')))):h('p','Chưa có lần lưu nào.'),[{t:'Đóng'}]);
+}
+
+/* ============ CÂY ============ */
+const CW=200,GX=20,GY=66,RH=50,SH=44;
+const SVGCSS=`text{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;fill:#55625B;font-size:12px}
+.nm{font-family:'Alegreya',Georgia,serif;font-size:18px;font-weight:500;fill:#1D2622}
+.dam .nm{font-weight:700}
+.the{fill:#FCFDFB;stroke:#B7C4BB;stroke-width:1}
+.nen{fill:transparent}.row:hover .nen{fill:#E6ECE6}
+.ke{stroke:#D9E2DB;stroke-width:1}
+.m{fill:#2C5E63}.f{fill:#964664}
+.noi{fill:none;stroke:#8FA297;stroke-width:1.6;stroke-linejoin:round}
+.noi.tr{stroke:#2C5E63;stroke-dasharray:none}.noi.tr.ng{stroke:#964664}
+.noi.on,.noi.tr.on,.noi.tr.ng.on{stroke:#8E1D1A;stroke-width:3}
+.unit.chon .the{stroke:#8E1D1A;stroke-width:2.5}
+.row.chon .nen{fill:#FFF3D6}
+.goc .the{stroke:#C08A1E;stroke-width:2.5}
+.dai{fill:#DCE5DE}.doi{font-family:'Alegreya',Georgia,serif;font-size:22px;font-weight:700;fill:#8E1D1A}
+.cap{font-size:12.5px;font-weight:500;fill:#55625B;paint-order:stroke;stroke:#E1E9E3;stroke-width:7px;stroke-linejoin:round}
+.nutp{fill:#FCFDFB;stroke:#8FA297;stroke-width:1.4}.nutt{fill:#1D2622;font-size:12px;font-weight:600}
+.them .nutp{fill:#E9B44C;stroke:#C08A1E}.vf{fill:#A86E00;font-weight:600;font-size:14px}`;
+document.head.append(h('style',SVGCSS));
+let goc=null,tiento=true,collapsed=new Set(),sel=null,view={x:0,y:0,k:1},bbox=null,ray=[],UNITS=[],lastGoc=null;
+const ctx=document.createElement('canvas').getContext('2d');
+function vua(t,font,w){ctx.font=font;if(ctx.measureText(t).width<=w)return t;let r=t;while(r.length>1&&ctx.measureText(r+'…').width>w)r=r.slice(0,-1);return r.trimEnd()+'…'}
+function soHauDue(id,seen=new Set()){let n=0;for(const c of con(id))if(!seen.has(c)){seen.add(c);n+=1+soHauDue(c,seen)}return n}
+function down(id,seen){
+  seen.add(id);const u={id,rows:[id,...vc(id).filter(x=>!seen.has(x)||true)],kids:[],ups:[],up:false,n:con(id).length};
+  if(!collapsed.has(id))u.kids=con(id).filter(c=>!seen.has(c)).map(c=>seen.has(c)?null:down(c,seen)).filter(Boolean);
+  u.kids.forEach(k=>k.parent=u);u.h=RH+(u.rows.length-1)*SH;return u;
+}
+function upOf(pid,seen){
+  const p=P.get(pid),r=[p.father,p.mother].filter(x=>x&&P.has(x)&&!seen.has(x));if(!r.length)return null;
+  r.forEach(x=>seen.add(x));
+  const u={id:r[0],of:pid,rows:r,kids:[],up:true,h:RH+(r.length-1)*SH,n:0,khac:[...new Set(r.flatMap(con))].filter(x=>x!==pid).length};
+  u.ups=r.map(x=>upOf(x,seen)).filter(Boolean);u.ups.forEach(k=>k.parent=u);return u;
+}
+function tidy(u,key){
+  const a=u[key];if(!a.length)return{l:[-CW/2],r:[CW/2]};
+  let acc=null;
+  for(const c of a){const t=tidy(c,key);
+    if(!acc){c.dx=0;acc={l:[...t.l],r:[...t.r]};continue}
+    let sh=-Infinity;for(let d=0;d<Math.min(acc.r.length,t.l.length);d++)sh=Math.max(sh,acc.r[d]-t.l[d]+GX+(d?10:0));
+    c.dx=sh;t.l.forEach((v,d)=>{if(acc.l[d]===undefined)acc.l[d]=v+sh;acc.r[d]=t.r[d]+sh});
+  }
+  const mid=(a[0].dx+a[a.length-1].dx)/2;a.forEach(c=>c.dx-=mid);
+  return{l:[-CW/2,...acc.l.map(v=>v-mid)],r:[CW/2,...acc.r.map(v=>v-mid)]};
+}
+function dat(u,x,d,key,out){u.x=x;u.d=d;out.push(u);for(const c of u[key])dat(c,x+c.dx,d+(key==='kids'?1:-1),key,out)}
+function veCay({giu=false}={}){
+  const svg=$('#stage');svg.replaceChildren();$('#empty').hidden=true;ray=[];UNITS=[];
+  if(!P.has(goc))goc=data.root;
+  veTbar();
+  if(!goc){bbox=null;$('#rail').replaceChildren();
+    $('#empty').replaceChildren(h('h2','Gia phả chưa có ai'),editing?h('button.nut.chinh',{onclick:()=>form(null,{})},'Thêm người đầu tiên'):h('p','Bấm “Sửa gia phả” để bắt đầu.'));$('#empty').hidden=false;return}
+  const R=down(goc,new Set());
+  if(tiento){const seen=new Set(R.rows);R.ups=R.rows.map(x=>upOf(x,seen)).filter(Boolean);R.ups.forEach(k=>k.parent=R)}
+  tidy(R,'kids');const U=[];dat(R,0,0,'kids',U);
+  const upx=R.ups.length?(tidy(R,'ups'),(()=>{const o=[];dat(R,0,0,'ups',o);return o.slice(1)})()):[];
+  UNITS=[...U,...upx];
+  const H={};for(const u of UNITS)H[u.d]=Math.max(H[u.d]||0,u.h);
+  const ds=Object.keys(H).map(Number).sort((a,b)=>a-b),Y={0:0};
+  for(let d=1;H[d];d++)Y[d]=Y[d-1]+H[d-1]+GY;
+  for(let d=-1;H[d];d--)Y[d]=Y[d+1]-GY-H[d];
+  const x0=Math.min(...UNITS.map(u=>u.x))-CW/2,x1=Math.max(...UNITS.map(u=>u.x))+CW/2,dl=ds[ds.length-1];
+  bbox={x:x0,y:Y[ds[0]]-26,w:x1-x0,h:Y[dl]+H[dl]-Y[ds[0]]+50};
+  const g=s('g',{id:'world'}),bands=s('g'),links=s('g'),nodes=s('g');
+  const g0=GEN.get(goc);
+  for(const d of ds){
+    if((d%2)!==0)bands.append(s('rect.dai',{x:-30000,width:60000,y:Y[d]-GY/2,height:H[d]+GY}));
+    const t=g0!==undefined&&g0+d>0?`Đời ${g0+d}`:null;
+    if(t){ray.push({y:Y[d]+H[d]/2,t})}
+  }
+  const line=(xa,ya,xb,yb)=>{const m=Math.abs(yb-ya)>40?yb-GY/2+6:(ya+yb)/2;if(Math.abs(xa-xb)<1)return`M${xa} ${ya}V${yb}`;
+    const r=Math.min(9,Math.abs(xb-xa)/2),sx=xb>xa?1:-1;return`M${xa} ${ya}V${m-r}Q${xa} ${m} ${xa+sx*r} ${m}H${xb-sx*r}Q${xb} ${m} ${xb} ${m+r}V${yb}`};
+  for(const u of UNITS){
+    u.y=Y[u.d];
+    if(u.up)u.y=Y[u.d]+(H[u.d]-u.h);
+  }
+  for(const u of UNITS)if(u.parent){
+    if(u.up){const hai=u.parent.rows.length>1,i=u.parent.rows.indexOf(u.of),tx=u.parent.x+(hai?(i===0?-CW/4:CW/4):0);
+      u.link=s('path',{class:'noi tr'+(P.get(u.of).gender==='f'?' ng':''),d:line(u.x,u.y+u.h,tx,u.parent.y)})}
+    else u.link=s('path',{class:'noi',d:line(u.parent.x,u.parent.y+u.parent.h,u.x,u.y)});
+    links.append(u.link);
+  }
+  for(const u of UNITS)nodes.append(veUnit(u,u===R));
+  g.append(bands,links,nodes);svg.append(g);
+  $('#rail').replaceChildren(...ray.map(r=>(r.e=h('div',r.t))));
+  toSang();
+  if(!giu||lastGoc!==goc)vuaKhung();else apView();
+  lastGoc=goc;
+}
+function veUnit(u,isGoc){
+  const g=s('g',{class:'unit'+(isGoc?' goc':''),transform:`translate(${u.x-CW/2},${u.y})`});
+  g.append(s('rect.the',{width:CW,height:u.h,rx:5}));
+  if(u.up)g.append(s('text.cap',{x:CW/2,y:-8,'text-anchor':'middle'},vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
+  let y=0;
+  u.rows.forEach((id,i)=>{
+    const p=P.get(id),hh=i?SH:RH,anh=p.photo?36:0,w=CW-22-anh-(p.verify?14:0);
+    const r=s('g',{class:'row'+(!i&&!u.up?' dam':''),'data-id':id,tabindex:0,role:'button','aria-label':p.name+', '+vaiText(id),transform:`translate(0,${y})`,style:'cursor:pointer'},
+      s('title',p.name+(p.verify?' (cần xác minh)':'')),
+      s('rect.nen',{x:1,y:1,width:CW-2,height:hh-2,rx:4}),
+      s('rect',{class:p.gender==='f'?'f':'m',x:0,y:i?4:5,width:i||u.up?3:5,height:hh-(i?8:10)}));
+    if(i)r.append(s('line.ke',{x1:12,x2:CW-10,y1:0,y2:0}));
+    r.append(s('text.nm',{x:14,y:hh/2-1,style:i&&!u.up?'font-size:16.5px':null},vua(p.name,`${!i&&!u.up?700:500} ${i&&!u.up?16.5:18}px Alegreya`,w)));
+    const nt=namText(p),gt=p.gio?`giỗ ${p.gio.d}/${p.gio.m}`:'';
+    r.append(s('text',{x:14,y:hh/2+15},vua([nt,gt].filter(Boolean).join(', ')||'chưa rõ năm sinh','12px "Be Vietnam Pro"',w)));
+    if(p.photo){const cid='c'+Math.random().toString(36).slice(2);r.append(s('clipPath',{id:cid},s('circle',{cx:CW-26,cy:hh/2,r:17})),s('image',{href:p.photo,x:CW-43,y:hh/2-17,width:34,height:34,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${cid})`,onerror:e=>e.target.remove()}))}
+    if(p.verify)r.append(s('text.vf',{x:CW-16-anh,y:hh/2-2},'?'));
+    g.append(r);y+=hh;
+  });
+  const pill=(x,yy,t,cls,fn,lab)=>{const w=Math.max(22,14+t.length*7);g.append(s('g',{class:cls,role:'button',tabindex:0,'aria-label':lab,style:'cursor:pointer',onclick:e=>{e.stopPropagation();if(!keoRoi)fn()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}},s('title',lab),s('rect.nutp',{x:x-w/2,y:yy-11,width:w,height:22,rx:11}),s('text.nutt',{x,y:yy+4.3,'text-anchor':'middle'},t)))};
+  if(!u.up&&u.n){const dong=collapsed.has(u.id);pill(CW/2,u.h+13,dong?'+'+soHauDue(u.id):'−','nutg',()=>{dong?collapsed.delete(u.id):collapsed.add(u.id);veCay({giu:true})},dong?'Mở các con cháu':'Thu gọn con cháu')}
+  if(u.up&&u.khac)pill(CW,u.h,`+${u.khac}`,'nutg',()=>doiGoc(u.id),`Xem ${u.khac} anh chị em của ${ten(u.of)}`);
+  if(editing&&!u.up)pill(CW-30,u.h+13,'+ con','them',()=>themCon(u.id),'Thêm con cho '+ten(u.id));
+  return g;
+}
+function toSang(){
+  document.querySelectorAll('#stage .chon').forEach(e=>e.classList.remove('chon'));
+  for(const u of UNITS)u.link?.classList.remove('on');
+  if(!sel)return;
+  for(const e of document.querySelectorAll('#stage .row'))if(e.dataset.id===sel){e.classList.add('chon');e.parentNode.classList.add('chon')}
+  let u=UNITS.find(x=>x.rows.includes(sel));while(u){u.link?.classList.add('on');if(u.link)u.link.parentNode.append(u.link);u=u.parent}
+}
+function apView(){
+  const w=$('#world');if(!w)return;w.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
+  const day=ray.map(r=>view.y+r.y*view.k);
+  ray.forEach((r,i)=>{r.e.style.top=day[i]+'px';r.e.style.fontSize=view.k<.5?'13px':''});
+}
+function vuaKhung(){
+  if(!bbox)return;const r=$('#stage').getBoundingClientRect();if(!r.width)return;
+  const L=r.width>700?84:62,T=r.width>700?64:104,k0=Math.min((r.width-L-30)/bbox.w,(r.height-T-30)/bbox.h,1.1),nho=r.width>700?.45:.7;
+  view.k=Math.max(k0,nho);
+  if(k0>=nho){view.x=L+(r.width-L-30-bbox.w*view.k)/2-bbox.x*view.k;view.y=T+Math.max(0,(r.height-T-30-bbox.h*view.k)/3)-bbox.y*view.k}
+  else{view.x=r.width/2+(r.width<700?20:0);const trong=bbox.h*view.k<=r.height-T;view.y=trong?T-bbox.y*view.k:Math.max(T+20,r.height*.34)}
+  apView();
+}
+function phong(f,cx,cy){const r=$('#stage').getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const k=Math.min(2.5,Math.max(.12,view.k*f));f=k/view.k;view.x=cx-(cx-view.x)*f;view.y=cy-(cy-view.y)*f;view.k=k;apView()}
+let keoRoi=false;
+(()=>{
+  const st=$('#stage'),pt=new Map();let start=null;
+  st.addEventListener('pointerdown',e=>{if(e.button)return;if(pt.size===0)keoRoi=false;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});start={x:e.clientX,y:e.clientY}});
+  addEventListener('pointermove',e=>{
+    const o=pt.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};
+    if(pt.size===1){if(!keoRoi&&Math.hypot(n.x-start.x,n.y-start.y)<6)return;if(!keoRoi){keoRoi=true;st.classList.add('keo')}view.x+=n.x-o.x;view.y+=n.y-o.y;apView()}
+    else if(pt.size===2){keoRoi=true;const[a,b]=[...pt.values()],q=o===a?b:a,d0=Math.hypot(o.x-q.x,o.y-q.y),d1=Math.hypot(n.x-q.x,n.y-q.y),r=st.getBoundingClientRect();view.x+=(n.x-o.x)/2;view.y+=(n.y-o.y)/2;if(d0>0)phong(d1/d0,(n.x+q.x)/2-r.left,(n.y+q.y)/2-r.top)}
+    pt.set(e.pointerId,n);
+  });
+  const tha=e=>{pt.delete(e.pointerId);if(!pt.size)st.classList.remove('keo')};addEventListener('pointerup',tha);addEventListener('pointercancel',tha);
+  st.addEventListener('wheel',e=>{e.preventDefault();const r=st.getBoundingClientRect();phong(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  st.addEventListener('click',e=>{if(keoRoi)return;const r=e.target.closest('.row');r?chon(r.dataset.id):chon(null)});
+  st.addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chon(r.dataset.id)}});
+  $('#zoom').addEventListener('click',e=>{const z=e.target.closest('button')?.dataset.z;if(z==='in')phong(1.25);if(z==='out')phong(.8);if(z==='fit')vuaKhung()});
+  new ResizeObserver(()=>{if(tab==='tree')vuaKhung()}).observe(st);
+})();
+function doiGoc(id){goc=id;collapsed.delete(id);if(tab!=='tree')doiTab('tree');veCay()}
+function veTbar(){
+  const khac=goc&&goc!==data.root&&goc!==TOP;
+  $('#tbar').replaceChildren(
+    TOP&&TOP!==data.root?h('div.seg',h('button',{'aria-pressed':String(goc===data.root),onclick:()=>doiGoc(data.root)},'Cây chính'),h('button',{'aria-pressed':String(goc===TOP),onclick:()=>doiGoc(TOP)},'Toàn họ')):h('span'),
+    khac?h('button.nut.nho',{onclick:()=>doiGoc(data.root),title:'Về cây chính'},`Nhánh ${ten(goc)}  ×`):'',
+    h('label.tick',h('input',{type:'checkbox',checked:tiento,onchange:e=>{tiento=e.target.checked;veCay()}}),'Tiên tổ hai bên'),
+    h('button.nut.nho.chimay',{onclick:()=>{if(collapsed.size)collapsed.clear();else for(const u of UNITS)if(!u.up&&u.d>=1&&u.n)collapsed.add(u.id);veCay()}},collapsed.size?'Mở hết các nhánh':'Thu gọn các nhánh'),
+    h('button.nut.nho.chimay',{onclick:taiAnh},'Tải ảnh cây'),h('button.nut.nho.chimay',{onclick:inCay},'In'));
+}
+/* Xuất ảnh, in */
+async function svgXuat(){
+  const pad=40,L=90,top=90,w=bbox.w+pad*2+L,hh=bbox.h+pad*2+top,vx=bbox.x-pad-L,vy=bbox.y-pad-top;
+  const g=$('#world').cloneNode(true);g.removeAttribute('transform');g.querySelectorAll('.nutg,.them').forEach(e=>e.remove());g.querySelectorAll('.chon,.on').forEach(e=>e.classList.remove('chon','on'));
+  let font='';
+  try{const css=await(await fetch($('#fontcss').href)).text();font=css;for(const u of new Set(css.match(/https:\/\/[^)]+\.woff2/g)||[]))font=font.split(u).join(await b64(u))}catch{}
+  for(const im of g.querySelectorAll('image'))try{if(!im.getAttribute('href').startsWith('data:'))im.setAttribute('href',await b64(im.getAttribute('href')))}catch{im.remove()}
+  const sv=s('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:`${vx} ${vy} ${w} ${hh}`,width:w,height:hh},s('style',font+SVGCSS),s('rect',{x:vx,y:vy,width:w,height:hh,fill:'#E6ECE6'}),g,
+    ray.map(r=>s('text.doi',{x:vx+18,y:r.y+7},r.t)),s('text',{x:vx+w/2,y:vy+64,'text-anchor':'middle',style:"font:800 46px Alegreya,Georgia,serif;fill:#8E1D1A"},data.title));
+  return{xml:new XMLSerializer().serializeToString(sv),w,h:hh};
+}
+async function b64(u){const b=await(await fetch(u)).blob();return new Promise((r,x)=>{const f=new FileReader;f.onload=()=>r(f.result);f.onerror=x;f.readAsDataURL(b)})}
+async function taiAnh(){
+  toast('Đang tạo ảnh…');const{xml,w,h:hh}=await svgXuat(),im=new Image();
+  const u=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));
+  im.onload=async()=>{await new Promise(r=>setTimeout(r,150));const k=Math.min(2,12000/w,12000/hh),c=h('canvas');c.width=w*k;c.height=hh*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?taive('gia-pha.png',b):toast('Cây quá lớn để tạo ảnh. Hãy thu gọn bớt nhánh.'),'image/png')};
+  im.onerror=()=>toast('Không tạo được ảnh trên trình duyệt này.');im.src=u;
+}
+async function inCay(){
+  const{xml}=await svgXuat(),im=new Image();im.alt=data.title;$('#print').replaceChildren(im);
+  im.onload=()=>{document.body.classList.add('intree');setTimeout(()=>{print();document.body.classList.remove('intree')},200)};
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+}
+
+/* ============ Ô CHỌN NGƯỜI ============ */
+function picker({value=null,onpick,placeholder='Gõ tên để tìm',clear=false,loc=()=>true,label}){
+  let idx=0,cur=value,L=[];
+  const inp=h('input',{type:'search',value:value?ten(value):'',placeholder,autocomplete:'off',role:'combobox','aria-expanded':'false','aria-label':label||placeholder});
+  const ul=h('ul',{role:'listbox',hidden:true});const box=h('div.picker',inp,ul);
+  const dong=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false')};
+  const lay=id=>{cur=id;inp.value=clear?'':(id?ten(id):'');dong();onpick(id);if(clear)inp.blur()};
+  const ve=()=>{const q=bodau(inp.value.trim());L=ORDER.filter(id=>loc(id)&&(!q||bodau(ten(id)+' '+(P.get(id).alias||'')).includes(q))).slice(0,30);
+    idx=Math.min(idx,Math.max(0,L.length-1));
+    ul.replaceChildren(...(L.length?L.map((id,i)=>h('li',{role:'option','aria-selected':String(i===idx),onpointerdown:e=>{e.preventDefault();lay(id)}},ten(id),h('small',[GEN.has(id)?'Đời '+GEN.get(id):'Ngoài họ',namText(P.get(id)),P.get(id).father?'con '+ten(P.get(id).father):INLAW.has(id)?(P.get(id).gender==='f'?'vợ ':'chồng ')+ten(vc(id)[0]):''].filter(Boolean).join(', ')))):[h('li',{'aria-disabled':'true'},'Không tìm thấy ai')]));
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+  inp.addEventListener('focus',()=>{inp.select();idx=0;const v=inp.value;inp.value='';ve();inp.value=v;inp.select()});
+  inp.addEventListener('input',()=>{idx=0;ve()});
+  inp.addEventListener('blur',()=>{dong();if(!clear){if(!inp.value.trim()&&cur){cur=null;onpick(null)}inp.value=cur?ten(cur):''}else inp.value=''});
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ul.hidden)return ve();idx=Math.max(0,Math.min(L.length-1,idx+(e.key==='ArrowDown'?1:-1)));[...ul.children].forEach((c,i)=>{c.setAttribute('aria-selected',String(i===idx));if(i===idx)c.scrollIntoView({block:'nearest'})})}
+    else if(e.key==='Enter'&&!ul.hidden){e.preventDefault();if(L[idx])lay(L[idx])}
+    else if(e.key==='Escape'&&!ul.hidden){e.preventDefault();e.stopPropagation();dong()}});
+  return box;
+}
+
+/* ============ BẢNG THÔNG TIN ============ */
+let toi=LS.get('giapha.toi');
+function chon(id,{den=false}={}){
+  sel=id&&P.has(id)?id:null;
+  if(sel&&den){if(tab!=='tree')doiTab('tree');if(!UNITS.some(u=>u.rows.includes(sel))){collapsed.clear();veCay();if(!UNITS.some(u=>u.rows.includes(sel)))doiGoc(GEN.has(sel)?TOP:sel)}
+    const u=UNITS.find(x=>x.rows.includes(sel));if(u){const r=$('#stage').getBoundingClientRect(),m=r.width<=700;view.k=Math.max(view.k,.8);view.x=(m?r.width/2:(r.width-390)/2)-u.x*view.k;view.y=r.height*(m?.16:.42)-u.y*view.k;apView()}}
+  toSang();vePanel();if(sel&&!den&&tab==='tree')neNgoai();
+  try{history.replaceState(null,'',sel?'#nguoi='+encodeURIComponent(sel):location.pathname+location.search)}catch{}
+}
+function neNgoai(){ // đẩy cây sang để bảng thông tin không che người đang chọn
+  const u=UNITS.find(x=>x.rows.includes(sel)),r=$('#stage').getBoundingClientRect();if(!u)return;
+  if(r.width>700){const m=view.x+(u.x+CW/2)*view.k-(r.width-410);if(m>0)view.x-=m}
+  else{const m=view.y+(u.y+u.h)*view.k-r.height*.3;if(m>0)view.y-=m}
+  apView();
+}
+function vePanel(){
+  const el=$('#panel');if(!sel||!P.has(sel)){el.hidden=true;return}
+  const id=sel,p=P.get(id),link=x=>h('button.chu',{onclick:()=>tab==='tree'?chon(x,{den:true}):chon(x)},ten(x));
+  const ul=a=>h('ul',a.map(x=>h('li',link(x),namText(P.get(x))?h('span',{style:'color:var(--muc2);font-size:14px'},'  '+namText(P.get(x))):'')));
+  const dong=[],row=(t,v,c)=>{if(v&&(!Array.isArray(v)||v.length))dong.push(h('dt',t),h('dd'+(c?'.'+c:''),v))};
+  row('Tên khác',p.alias);row('Sinh',p.birth);
+  if(p.dead||p.death)row('Mất',p.death||'đã mất, chưa rõ năm');
+  if(p.gio){const k=AL.ke(p.gio);row('Ngày giỗ',[gioText(p.gio),h('div',{style:'color:var(--muc2);font-size:14px'},`${duong(k)}, ${conText(k.con).toLowerCase()}`)])}
+  row('Bố',P.has(p.father)?link(p.father):null);row('Mẹ',P.has(p.mother)?link(p.mother):null);
+  row(p.gender==='f'?'Chồng':'Vợ',vc(id).length?ul(vc(id)):null);row('Các con',con(id).length?ul(con(id)):null);
+  const ae=anhem(id);row('Anh chị em',ae.length?ul(ae):null);
+  row('Nơi ở',p.home);row('Mộ phần',p.burial);row('Ghi chép',p.bio,'pre');
+  let goi='';
+  if(toi&&P.has(toi)&&toi!==id){const x=XH(toi,id);if(x)goi=h('p.goi',`${ten(toi)} gọi là `,h('b',x.t))}
+  el.replaceChildren(h('button.dong',{'aria-label':'Đóng',onclick:()=>chon(null)},'×'),
+    p.photo?h('img.anh',{src:p.photo,alt:'Ảnh '+p.name,onerror:e=>e.target.remove()}):'',
+    h('h2',p.name),h('p.vai',vaiText(id)),goi,
+    p.verify?h('div.canh','Thông tin này chưa được xác minh. Ai biết chính xác xin báo lại cho người quản lý gia phả.'):'',
+    h('dl',dong),
+    h('div.hd',con(id).length&&id!==goc?h('button.nut.nho',{onclick:()=>doiGoc(id)},'Xem cây từ người này'):'',
+      !con(id).length&&!vc(id).some(x=>con(x).length)&&(p.father||p.mother)?h('button.nut.nho',{onclick:()=>doiGoc(id)},'Xem tiên tổ'):'',
+      toi===id?h('button.nut.nho',{onclick:()=>{toi=null;LS.del('giapha.toi');vePanel()}},'Bỏ chọn “đây là tôi”'):h('button.nut.nho',{onclick:()=>{toi=id;LS.set('giapha.toi',id);vePanel();toast('Đã nhớ. Bấm vào người khác để xem bạn gọi họ là gì.')}},'Đây là tôi'),
+      h('button.nut.nho',{onclick:async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã chép liên kết.')}catch{toast(location.href,8000)}}},'Chép liên kết')),
+    editing?h('div.sua',h('div.hd',{style:'margin-top:0'},h('button.nut.chinh',{onclick:()=>form(id)},'Sửa thông tin'),h('button.nut',{onclick:()=>themCon(id)},'Thêm con'),
+      h('button.nut',{onclick:()=>form(null,{gender:p.gender==='f'?'m':'f',spouses:[id]})},p.gender==='f'?'Thêm chồng':'Thêm vợ'),
+      p.father||p.mother?h('button.nut',{onclick:()=>form(null,{father:p.father,mother:p.mother})},'Thêm anh chị em'):'',
+      !P.has(p.father)?h('button.nut',{onclick:()=>form(null,{gender:'m',laCha:id})},'Thêm bố'):'',!P.has(p.mother)?h('button.nut',{onclick:()=>form(null,{gender:'f',laMe:id})},'Thêm mẹ'):'',
+      h('button.nut.xoa',{onclick:()=>xoa(id)},'Xóa'))):'');
+  el.hidden=false;el.scrollTop=0;
+}
+function themCon(id){const p=P.get(id),x=vc(id)[0];form(null,p.gender==='f'?{mother:id,father:x}:{father:id,mother:x})}
+async function xoa(id){
+  const p=P.get(id),n=con(id).length;
+  if(!await hoi('Xóa '+p.name+'?',n?`Người này có ${n} con. Các con vẫn được giữ nhưng sẽ mất liên kết với ${p.name}.`:'Bạn có thể bấm “Hoàn tác” nếu xóa nhầm.','Xóa','xoa'))return;
+  sel=null;sua(d=>{d.people=d.people.filter(x=>x.id!==id);for(const x of d.people){if(x.father===id)delete x.father;if(x.mother===id)delete x.mother;if(x.spouses){x.spouses=x.spouses.filter(y=>y!==id);if(!x.spouses.length)delete x.spouses}}
+    if(d.root===id)d.root=p.father||con(id)[0]||d.people[0]?.id||''});
+}
+
+/* ============ PHIẾU NHẬP ============ */
+function form(id,mau={}){
+  const cu=id?P.get(id):null,p=cu?clone(cu):{gender:'m',...mau};
+  let cha=p.father||null,me=p.mother||null,vcs=id?[...vc(id)]:[...(mau.spouses||[])],anh=p.photo||'';
+  const I=(k,pl)=>h('input',{value:p[k]||'',placeholder:pl||''});
+  const name=I('name','Bùi Văn …');name.required=true;name.maxLength=80;
+  const alias=I('alias','Tự, hiệu, tên thường gọi'),birth=I('birth','1960 hoặc 12/3/1960'),death=I('death','Năm mất'),home=I('home'),burial=I('burial'),
+    order=h('input',{type:'number',min:1,max:30,value:p.order||'',placeholder:'1 là con cả'}),bio=h('textarea',{rows:4,value:p.bio||''});
+  const rN=h('input',{type:'radio',name:'gt',checked:p.gender!=='f'}),rF=h('input',{type:'radio',name:'gt',checked:p.gender==='f'});
+  const dead=h('input',{type:'checkbox',checked:!!(p.dead||p.death),onchange:()=>md.hidden=!dead.checked}),vf=h('input',{type:'checkbox',checked:!!p.verify});
+  const op=(n,v,t)=>h('select',{'aria-label':t},h('option',{value:''},t),Array.from({length:n},(_,i)=>h('option',{value:i+1,selected:v===i+1},t+' '+(i+1))));
+  const gd=op(30,p.gio?.d,'Ngày'),gm=op(12,p.gio?.m,'Tháng');
+  const md=h('div.ca.f',{hidden:!dead.checked},h('label','Năm mất',death),h('div.lb','Ngày giỗ (âm lịch)',h('div.h',gd,gm)),h('label.ca','Mộ phần',burial));
+  const cam=new Set(id?[id]:[]);if(id){const q=[id];while(q.length)for(const c of con(q.pop()))if(!cam.has(c)){cam.add(c);q.push(c)}}
+  const vcBox=h('div.h');
+  const veVc=()=>vcBox.replaceChildren(...vcs.map(x=>h('span.tick',ten(x),h('button.chu',{type:'button','aria-label':'Bỏ '+ten(x),onclick:()=>{vcs=vcs.filter(y=>y!==x);veVc()}},'Bỏ'))),
+    h('div',{style:'flex:1;min-width:190px'},picker({placeholder:'Chọn người đã có',clear:true,loc:x=>x!==id&&!vcs.includes(x),onpick:x=>{if(x){vcs.push(x);veVc()}}})));
+  veVc();
+  const aBox=h('div.h'),veAnh=()=>aBox.replaceChildren(...[anh?h('img',{src:anh,alt:'',style:'width:56px;height:70px;object-fit:cover;border-radius:4px'}):'',h('label.nut.nho',{style:'display:inline-flex;align-items:center;cursor:pointer'},anh?'Đổi ảnh':'Chọn ảnh',h('input',{type:'file',accept:'image/*',style:'position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{anh=await nenAnh(f);veAnh()}catch{toast('Không đọc được ảnh này.')}}})),anh?h('button.chu',{type:'button',onclick:()=>{anh='';veAnh()}},'Bỏ ảnh'):''].filter(Boolean));veAnh();
+  const laQH=mau.laCha||mau.laMe;
+  const doc=()=>{
+    if(!name.value.trim()){name.focus();name.reportValidity();return false}
+    const q=cu?clone(cu):{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)};
+    const dat=(k,v)=>{if(v)q[k]=v;else delete q[k]};
+    q.name=name.value.trim();q.gender=rF.checked?'f':'m';
+    dat('alias',alias.value.trim());dat('birth',birth.value.trim());dat('dead',dead.checked);dat('death',dead.checked&&death.value.trim());
+    const g1=dead.checked&&gd.value&&gm.value?{d:+gd.value,m:+gm.value}:null;if(g1)q.gio=g1;else delete q.gio;
+    dat('father',cha);dat('mother',me);dat('order',+order.value);dat('home',home.value.trim());dat('burial',dead.checked&&burial.value.trim());dat('bio',bio.value.trim());dat('photo',anh);dat('verify',vf.checked);
+    dat('spouses',vcs.length?vcs:null);
+    sua(d=>{
+      const i=d.people.findIndex(x=>x.id===q.id);if(i<0)d.people.push(q);else d.people[i]=q;
+      for(const x of d.people)if(x.id!==q.id&&x.spouses?.includes(q.id)&&!vcs.includes(x.id)){x.spouses=x.spouses.filter(y=>y!==q.id);if(!x.spouses.length)delete x.spouses}
+      if(mau.laCha){const c=d.people.find(x=>x.id===mau.laCha);c.father=q.id}
+      if(mau.laMe){const c=d.people.find(x=>x.id===mau.laMe);c.mother=q.id}
+      if(!d.root)d.root=q.id;
+    });
+    sel=q.id;if(!GEN.has(goc)&&!P.has(goc))goc=data.root;veCay({giu:true});vePanel();return true;
+  };
+  const conMoi=!id&&(mau.father||mau.mother)&&!laQH;
+  hop(id?'Sửa thông tin':mau.laCha?'Thêm bố của '+ten(mau.laCha):mau.laMe?'Thêm mẹ của '+ten(mau.laMe):mau.spouses?(p.gender==='f'?'Thêm vợ của ':'Thêm chồng của ')+ten(mau.spouses[0]):conMoi?'Thêm con của '+ten(mau.father||mau.mother):'Thêm người',
+    h('div.f',h('label.ca','Họ và tên',name),
+      h('div.ca.rd',h('label',rN,'Nam'),h('label',rF,'Nữ'),h('label',dead,'Đã mất')),
+      h('label','Năm sinh',birth),h('label','Là con thứ mấy',order),md,
+      laQH?'':h('div.lb','Bố',picker({value:cha,placeholder:'Chưa rõ',label:'Bố',loc:x=>!cam.has(x)&&P.get(x).gender==='m',onpick:x=>cha=x})),
+      laQH?'':h('div.lb','Mẹ',picker({value:me,placeholder:'Chưa rõ',label:'Mẹ',loc:x=>!cam.has(x)&&P.get(x).gender==='f',onpick:x=>me=x})),
+      laQH?'':h('div.lb.ca','Vợ hoặc chồng',vcBox),
+      h('label','Tên khác',alias),h('label','Nơi ở',home),
+      h('label.ca','Ghi chép về người này',bio),h('div.lb.ca','Ảnh',aBox),
+      h('div.ca.rd',h('label',vf,'Thông tin cần xác minh lại'))),
+    [{t:'Thôi'},conMoi?{t:'Xong, thêm con nữa',run(){if(!doc())return false;setTimeout(()=>form(null,mau))}}:null,{t:'Xong',cls:'chinh',submit:true,run:doc}].filter(Boolean));
+  name.focus();
+}
+async function nenAnh(f){const im=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,560/Math.max(im.width,im.height)),c=h('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+function caiDat(){
+  const t=h('input',{value:data.title,required:true}),sb=h('input',{value:data.subtitle||'',placeholder:'Ví dụ: Chi 2, xã …, huyện …'}),g=h('input',{type:'number',min:1,max:99,value:data.genStart||1});let root=data.root;
+  hop('Cài đặt gia phả',h('div.f',h('label.ca','Tên gia phả',t),h('label.ca','Dòng chữ dưới tên',sb),
+    h('div.lb.ca','Cây chính bắt đầu từ',picker({value:root,label:'Cây chính bắt đầu từ',onpick:x=>{if(x)root=x}})),
+    h('label.ca',`${ten(TOP)||'Cụ cao nhất'} là đời thứ`,g,h('span.nhe','Các đời sau được tự tính từ số này.'))),
+    [{t:'Thôi'},{t:'Xong',cls:'chinh',submit:true,run(){goc=root;sua(d=>{d.title=t.value.trim()||'Gia phả';d.subtitle=sb.value.trim();d.genStart=+g.value||1;d.root=root})}}]);
+}
+function saoLuu(){
+  const f=h('input',{type:'file',accept:'.json,application/json'});
+  f.addEventListener('change',async()=>{try{
+    const j=JSON.parse(await f.files[0].text()),m=j.mainTree?tuBanCu(j.mainTree,j.ancestors,j.title):chuan(j);
+    d.close();if(await hoi('Thay bằng tệp này?',`Tệp có ${m.people.length} người. Dữ liệu đang xem sẽ được thay, bạn vẫn có thể hoàn tác.`,'Thay'))sua(()=>{data=m;goc=m.root;sel=null});
+  }catch(e){toast('Không đọc được tệp: '+e.message,6000)}});
+  const d=hop('Sao lưu',[h('p','Tải toàn bộ gia phả về máy, hoặc mở lại một tệp đã tải (kể cả tệp từ trang cũ).'),
+    h('p',h('button.nut',{type:'button',onclick:()=>taive(`gia-pha-${new Date().toISOString().slice(0,10)}.json`,new Blob([xep(data)],{type:'application/json'}))},'Tải về máy')),h('label','Mở tệp đã tải',f)],[{t:'Đóng'}]);
+}
+function moKiemTra(){
+  const L=kiemTra();
+  const d=hop('Kiểm tra dữ liệu',L.length?[h('p',`Có ${L.length} điểm nên xem lại:`),h('ul.ds',L.map(x=>h('li',h('div',h('b',ten(x.id)),': ',x.t),h('button.nut.nho',{type:'button',onclick:()=>{d.close();chon(x.id,{den:true})}},'Xem'))))]:h('p','Không thấy điểm nào mâu thuẫn.'),[{t:'Đóng'}]);
+}
+function veEditbar(){
+  const e=$('#editbar');e.hidden=!editing;$('#btnEdit').hidden=editing;if(!editing)return;
+  const n=soThayDoi();
+  e.replaceChildren(h('span.tt',dangLuu?'Đang lưu lên GitHub…':n?`${n} thay đổi chưa lưu lên GitHub`:GH.cfg()?'Đang sửa. Bấm vào một người để sửa.':'Đang sửa nháp trên máy này'),
+    h('button.nut.nho',{onclick:()=>form(null,{})},'Thêm người'),h('button.nut.nho',{disabled:!undo.length,onclick:hoanTac},'Hoàn tác'),
+    h('button.nut.nho',{onclick:moKiemTra},'Kiểm tra'),h('button.nut.nho',{onclick:lichSu},'Lịch sử'),h('button.nut.nho',{onclick:saoLuu},'Sao lưu'),h('button.nut.nho',{onclick:caiDat},'Cài đặt'),
+    h('button.nut.nho',{onclick:thoat},'Thoát sửa'),h('button.nut.nho.chinh',{disabled:!n||dangLuu,onclick:luuGitHub},'Lưu lên GitHub'));
+}
+function hoanTac(){if(!undo.length)return;data=JSON.parse(undo.pop());luuNhap();render()}
+function thoat(){
+  const n=soThayDoi();
+  const ra=quen=>{editing=false;SS.del('giapha.sua');if(quen){LS.del('giapha.gh');SS.del('giapha.gh')}render()};
+  hop('Thoát sửa',[n?h('p',`Còn ${n} thay đổi chưa lưu lên GitHub. Chúng vẫn được giữ trên máy này.`):'',GH.cfg()?h('p','Nếu đây là máy dùng chung, hãy xóa mã truy cập khỏi máy.'):''],
+    [{t:'Thôi'},n?{t:'Bỏ hết thay đổi',cls:'xoa',run(){data=clone(base);undo=[];LS.del('giapha.nhap');ra()}}:null,GH.cfg()?{t:'Thoát và xóa mã',run(){ra(true)}}:null,{t:'Thoát',cls:'chinh',run(){ra()}}].filter(Boolean));
+}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&editing&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('dialog')){e.preventDefault();hoanTac()}if(e.key==='Escape'&&sel&&!$('dialog'))chon(null)});
+
+/* ============ DANH SÁCH ============ */
+let loc={q:'',doi:'',tt:''};
+function veList(){
+  const doi=[...new Set(GEN.values())].sort((a,b)=>a-b),tb=h('tbody'),dem=h('p.mo');
+  const ve=()=>{
+    const q=bodau(loc.q.trim()),L=ORDER.filter(id=>{const p=P.get(id),mat=p.dead||p.death;return(!q||bodau(p.name+' '+(p.alias||'')).includes(q))&&(!loc.doi||(loc.doi==='x'?!GEN.has(id):GEN.get(id)===+loc.doi))&&(!loc.tt||(loc.tt==='song'?!mat:loc.tt==='mat'?mat:p.verify))});
+    dem.textContent=`${L.length} người. Bấm vào tên để xem chi tiết.`;
+    const cmp=(a,b)=>(GEN.get(a)??999)-(GEN.get(b)??999);
+    tb.replaceChildren(...L.sort(cmp).map(id=>{const p=P.get(id);return h('tr',{onclick:()=>chon(id)},h('td.so',GEN.get(id)??'—'),h('td.tn',h('button',{onclick:e=>{e.stopPropagation();chon(id)}},p.name),INLAW.has(id)?h('small',p.gender==='f'?'dâu':'rể'):p.alias?h('small',p.alias):''),h('td.so',namText(p)),h('td',[ten(p.father),ten(p.mother)].filter(Boolean).join(' và ')),h('td',vc(id).map(ten).join(', ')),h('td.so',p.gio?`${p.gio.d}/${p.gio.m}`:''))}));
+  };
+  const sel2=(k,ops,l)=>h('select',{'aria-label':l,onchange:e=>{loc[k]=e.target.value;ve()}},ops.map(([v,t])=>h('option',{value:v,selected:loc[k]===String(v)},t)));
+  $('#v-list').replaceChildren(h('div.trang',h('h2','Danh sách'),dem,h('div.loc',h('input',{type:'search',placeholder:'Tìm theo tên','aria-label':'Tìm theo tên',value:loc.q,oninput:e=>{loc.q=e.target.value;ve()}}),
+    sel2('doi',[['','Mọi đời'],...doi.map(d=>[d,'Đời '+d]),['x','Bên ngoại']],'Lọc theo đời'),sel2('tt',[['','Tất cả'],['song','Còn sống'],['mat','Đã mất'],['vf','Cần xác minh']],'Lọc theo tình trạng')),
+    h('div.bang',h('table',h('thead',h('tr',['Đời','Họ tên','Năm sinh, năm mất','Bố mẹ','Vợ hoặc chồng','Giỗ (âm)'].map(t=>h('th',t)))),tb))));ve();
+}
+/* ============ NGÀY GIỖ ============ */
+const dsGio=()=>data.people.filter(p=>p.gio).map(p=>({p,k:AL.ke(p.gio)})).sort((a,b)=>a.k.jd-b.k.jd);
+function veGio(){
+  const L=dsGio(),a=AL.sangAm(AL.nay()),thieu=data.people.filter(p=>(p.dead||p.death)&&!p.gio).length;
+  $('#v-gio').replaceChildren(h('div.trang',h('div.tren',h('div',h('h2','Ngày giỗ'),h('p.mo',`Hôm nay là ngày ${a.d} tháng ${a.m}${a.leap?' nhuận':''} âm lịch.${thieu?` Còn ${thieu} người đã mất chưa ghi ngày giỗ.`:''}`)),L.length?h('button.nut',{onclick:()=>taiLich(L)},'Thêm vào lịch điện thoại'):''),
+    L.length?h('ul.gio',L.map(({p,k})=>h('li',{class:k.con<=30?'gan':null},h('div.am',`${p.gio.d}/${p.gio.m}`,h('small','âm lịch')),h('div',h('button.chu.nt',{style:'text-decoration:none;color:inherit',onclick:()=>chon(p.id)},p.name),h('div',[vaiText(p.id).replace(/, con.*/,''),p.burial].filter(Boolean).join(', '))),h('div.con',conText(k.con),h('small',duong(k)))))):h('p','Chưa có ngày giỗ nào.')));
+}
+function taiLich(L){
+  const z=n=>String(n).padStart(2,'0'),f=j=>{const x=AL.tu(j);return`${x.y}${z(x.m)}${z(x.d)}`},ly=AL.sangAm(AL.nay()).y,out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gia pha//VI','CALSCALE:GREGORIAN'];
+  const tx=t=>t.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  for(const{p}of L)for(let y=ly;y<ly+6;y++){const j=AL.sangDuong(p.gio.d,p.gio.m,y);if(j<AL.nay())continue;out.push('BEGIN:VEVENT',`UID:${p.id}-${y}@giapha`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${f(j)}`,`DTEND;VALUE=DATE:${f(j+1)}`,`SUMMARY:${tx('Giỗ '+p.name)}`,`DESCRIPTION:${tx(gioText(p.gio)+(p.burial?'. Mộ phần: '+p.burial:''))}`,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P3D',`DESCRIPTION:${tx('Còn 3 ngày: giỗ '+p.name)}`,'END:VALARM','END:VEVENT')}
+  out.push('END:VCALENDAR');taive('ngay-gio.ics',new Blob([out.join('\r\n')],{type:'text/calendar'}));toast('Mở tệp vừa tải để thêm ngày giỗ 5 năm tới vào lịch.');
+}
+/* ============ XƯNG HÔ ============ */
+let xa=null,xb=null;
+function veKin(){
+  if(!P.has(xa))xa=P.has(toi)?toi:null;if(!P.has(xb))xb=null;
+  const dap=h('div.dap',{'aria-live':'polite'});
+  const ve=()=>{
+    if(!xa||!xb){dap.replaceChildren(h('p',xa||xb?'Chọn thêm một người nữa.':'Chọn hai người để xem họ gọi nhau là gì.'));return}
+    const a=XH(xa,xb),b=XH(xb,xa);
+    if(!a||!b){dap.replaceChildren(h('p','Chưa tìm thấy mối liên hệ giữa hai người trong gia phả.'));return}
+    if(xa===xb){dap.replaceChildren(h('p','Đây là cùng một người.'));return}
+    dap.replaceChildren(h('p',`${ten(xa)} gọi ${ten(xb)} là`,h('b',a.t)),h('p',`${ten(xb)} gọi ${ten(xa)} là`,h('b',b.t)),a.ro&&b.ro?'':h('div.canh','Chưa rõ ai là anh, ai là em trong hai nhánh này, nên kết quả có thể sai. Hãy bổ sung năm sinh hoặc thứ tự con.'));
+  };
+  $('#v-kin').replaceChildren(h('div.trang',h('h2','Xưng hô'),h('p.mo','Hai người trong họ gọi nhau thế nào, theo lối gọi miền Bắc.'),h('div.hoi',h('div',h('label','Người thứ nhất'),picker({value:xa,label:'Người thứ nhất',onpick:x=>{xa=x;ve()}})),h('div',h('label','Người thứ hai'),picker({value:xb,label:'Người thứ hai',onpick:x=>{xb=x;ve()}}))),dap));ve();
+}
+
+/* ============ KHUNG ============ */
+let tab='tree';
+const TABS=[['tree','Cây gia phả'],['list','Danh sách'],['gio','Ngày giỗ'],['kin','Xưng hô']];
+function doiTab(t){tab=t;for(const[k]of TABS)$('#v-'+k).hidden=k!==t;sel=null;vePanel();veDau();veTab();if(t==='tree')requestAnimationFrame(vuaKhung)}
+function veTab(giu){if(tab==='tree')veCay({giu});if(tab==='list')veList();if(tab==='gio')veGio();if(tab==='kin')veKin()}
+function veDau(){
+  document.title=data.title;$('#title').textContent=data.title;
+  const g=[...GEN.values()],n=g.length?Math.max(...g)-Math.min(...g)+1:0;
+  $('#sub').textContent=data.subtitle||`${data.people.length} người, ${n} đời`;
+  const k=dsGio()[0]?.k;
+  $('nav').replaceChildren(...TABS.map(([id,t])=>h('button',{'aria-current':id===tab?'page':null,onclick:()=>doiTab(id)},window.innerWidth<=700&&id==='tree'?'Cây':t,id==='gio'&&k&&k.con<=30?h('small',k.con===0?'hôm nay':k.con+' ngày'):'')));
+  $('#find').replaceChildren(picker({placeholder:'Tìm người',clear:true,onpick:x=>{if(x)chon(x,{den:true})}}));
+}
+function render(){index();if(!P.has(goc))goc=data.root;if(sel&&!P.has(sel))sel=null;veDau();veEditbar();veTab(true);vePanel()}
+function xetBanCu(){
+  let k=null;try{k=Object.keys(localStorage).filter(x=>/^giapha_unified_tree_v\d+$/.test(x)).sort((a,b)=>b.match(/\d+$/)-a.match(/\d+$/))[0]}catch{}
+  if(!k||LS.get('giapha.cu_xong'))return;
+  const v=k.match(/v\d+$/)[0],mem=LS.get(k);if(!Array.isArray(mem)||!mem.length)return;
+  let title='';try{title=localStorage.getItem('giapha_title_'+v)||''}catch{}
+  const m=tuBanCu(mem,LS.get('giapha_ancestors_info_'+v),title),bar=$('#oldbar');
+  const xong=()=>{LS.set('giapha.cu_xong',1);bar.hidden=true};
+  bar.replaceChildren(h('span',`Trên máy này còn dữ liệu bạn đã nhập ở trang cũ (${m.people.length} người).`),h('button.nut.nho',{onclick:xong},'Bỏ qua'),
+    h('button.nut.nho.chinh',{onclick:()=>{xong();editing=true;SS.set('giapha.sua',1);sua(()=>{data=m;goc=m.root;sel=null});veCay();toast('Đã nhập dữ liệu cũ. Xem lại rồi bấm “Lưu lên GitHub”.',6000)}},'Dùng dữ liệu đó'));
+  bar.hidden=false;
+}
+async function tai(){
+  let r=null;
+  if(location.protocol==='file:')r=chuan(JSON.parse($('#seed').textContent));
+  if(!r&&GH.cfg())try{r=(await GH.doc())?.data}catch(e){toast(e.message,6000)}
+  if(!r)try{const x=await fetch(TEP+'?t='+Date.now(),{cache:'no-store'});if(x.ok)r=chuan(await x.json())}catch{}
+  if(!r){$('#empty').replaceChildren(h('h2','Không tải được gia phả'),h('p',`Kiểm tra mạng, hoặc xem kho đã có tệp ${TEP} chưa.`),h('button.nut.chinh',{onclick:()=>location.reload()},'Thử lại'));$('#empty').hidden=false;$('#btnEdit').hidden=true;return}
+  base=r;data=clone(r);
+  const n=LS.get('giapha.nhap');
+  if(n?.data?.people&&n?.base?.people){base=n.base;data=n.data;editing=true}
+  if(SS.get('giapha.sua'))editing=true;
+  goc=data.root;
+  $('#btnEdit').onclick=moSua;
+  render();vuaKhung();xetBanCu();
+  const m=/^#nguoi=(.+)$/.exec(location.hash);if(m)chon(decodeURIComponent(m[1]),{den:true});
+  document.fonts?.ready.then(()=>{if(tab==='tree')veCay({giu:true})});
+}
+addEventListener('beforeunload',e=>{if(dangLuu)e.preventDefault()});
+tai();
+</script>
 </body>
 </html>
