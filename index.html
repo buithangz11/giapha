@@ -392,10 +392,13 @@ function thuTu(a,b){
   return data.people.indexOf(x)-data.people.indexOf(y);
 }
 const roThuTu=(a,b)=>{const x=P.get(a),y=P.get(b);return!!((x.order&&y.order&&x.order!==y.order)||(nam(x.birth)&&nam(y.birth)&&nam(x.birth)!==nam(y.birth)))};
-const ONG_BA='Ông bà bên nội';
+const TO_NOI='Tổ nội';
+// người mà id là bố hoặc mẹ: cụ Nhị (bên nội) hoặc cụ Bàn (bên ngoại)
+const sinhRa=id=>[data.root,...vc(data.root)].find(x=>P.has(x)&&(P.get(x).father===id||P.get(x).mother===id));
+const thanSinh=x=>`thân sinh ra ${P.get(x).gender==='f'?'bà':'ông'} ${ten(x)}`;
 const doiDau=()=>+data.doiCon||1;
 const bac=id=>GEN.get(id)??TOG.get(id);
-const doiText=id=>TO.get(id)||(GEN.has(id)?(GEN.get(id)>=doiDau()?'Đời '+GEN.get(id):GEN.get(id)===doiDau()-1?'Hàng ông bà':'Hàng cụ tổ'):'');
+const doiText=id=>TO.get(id)||(GEN.has(id)?(GEN.get(id)>=doiDau()?'Đời '+GEN.get(id):GEN.get(id)===doiDau()-1?'Hàng tổ nội':'Hàng cụ tổ'):'');
 function index(){
   P=new Map(data.people.map(p=>[p.id,p]));K=new Map();SP=new Map();GEN=new Map();INLAW=new Set();ORDER=[];
   const push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);const a=m.get(k);if(!a.includes(v))a.push(v)};
@@ -415,7 +418,7 @@ function index(){
   // người bắt đầu cây chính và các bậc trên đều là cụ tổ; con của người đó là đời đầu
   TO=new Map();TOG=new Map();
   const tren=(id,nhan,g)=>{const p=P.get(id);for(const a of[p.father,p.mother])if(a&&P.has(a)&&!TO.has(a)){TO.set(a,nhan);if(!GEN.has(a))TOG.set(a,g-1);tren(a,nhan,g-1)}};
-  if(data.root){const g=doiDau()-1,v=SP.get(data.root)||[];for(const x of[data.root,...v])TO.set(x,ONG_BA);tren(data.root,'Cụ tổ nội',g);for(const x of v)tren(x,'Cụ tổ ngoại',g)}
+  if(data.root){const g=doiDau()-1,v=SP.get(data.root)||[];for(const x of[data.root,...v])TO.set(x,TO_NOI);tren(data.root,'Cụ tổ nội',g);for(const x of v)tren(x,'Cụ tổ ngoại',g)}
   ORDER=[...new Set(ORDER)];
   for(const p of data.people)if(!GEN.has(p.id))ORDER.push(p.id);
 }
@@ -429,7 +432,9 @@ function namText(p){const dead=p.dead||p.death;
 function vaiText(id){
   const p=P.get(id),out=[];
   if(doiText(id))out.push(doiText(id));
-  if(INLAW.has(id)){const x=vc(id)[0];out.push(`${p.gender==='f'?'vợ':'chồng'} của ${ten(x)}`)}
+  const sr=TO.get(id)!==TO_NOI&&sinhRa(id);
+  if(sr)out.push(thanSinh(sr));
+  else if(INLAW.has(id)){const x=vc(id)[0];out.push(`${p.gender==='f'?'vợ':'chồng'} của ${ten(x)}`)}
   else if(p.father||p.mother){
     const ae=[...con(p.father||p.mother)].sort(thuTu),i=ae.indexOf(id)+1;
     out.push(`con ${p.gender==='f'?'gái':'trai'}${ae.length>1?`, thứ ${i} trong ${ae.length} anh chị em`:''}`);
@@ -679,6 +684,7 @@ const SVGCSS=`text{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5562
 .goc .the{stroke:#C08A1E;stroke-width:2.5}
 .dai{fill:#E7EEE9}.doi{font-family:'Alegreya',Georgia,serif;font-size:22px;font-weight:700;fill:#8E1D1A}
 .cap{font-size:12.5px;font-weight:500;fill:#55625B;paint-order:stroke;stroke:#ECF2EE;stroke-width:7px;stroke-linejoin:round}
+.cap.to{font-family:'Alegreya',Georgia,serif;font-size:18px;font-weight:700;fill:#8E1D1A}
 .nutp{fill:#FCFDFB;stroke:#8FA297;stroke-width:1.4}.nutt{fill:#1D2622;font-size:12px;font-weight:600}
 .them .nutp{fill:#E9B44C;stroke:#C08A1E}.vf{fill:#A86E00;font-weight:600;font-size:14px}`;
 document.head.append(h('style',SVGCSS));
@@ -725,12 +731,12 @@ function veCay({giu=false}={}){
   for(let d=1;H[d];d++)Y[d]=Y[d-1]+H[d-1]+GY;
   for(let d=-1;H[d];d--)Y[d]=Y[d+1]-GY-H[d];
   const x0=Math.min(...UNITS.map(u=>u.x))-CW/2,x1=Math.max(...UNITS.map(u=>u.x))+CW/2,dl=ds[ds.length-1];
-  bbox={x:x0,y:Y[ds[0]]-26,w:x1-x0,h:Y[dl]+H[dl]-Y[ds[0]]+50};
+  bbox={x:x0,y:Y[ds[0]]-48,w:x1-x0,h:Y[dl]+H[dl]-Y[ds[0]]+72};
   const g=s('g',{id:'world'},s('defs',s('clipPath',{id:'av'},s('circle',{r:20})))),bands=s('g'),links=s('g'),nodes=s('g');
   const g0=bac(goc);
   for(const d of ds){
     if((d%2)!==0)bands.append(s('rect.dai',{x:-30000,width:60000,y:Y[d]-GY/2,height:H[d]+GY}));
-    const t=g0===undefined?null:g0+d>=doiDau()?`Đời ${g0+d}`:g0+d===doiDau()-1?ONG_BA:'Cụ tổ';
+    const t=g0===undefined?null:g0+d>=doiDau()?`Đời ${g0+d}`:g0+d===doiDau()-1?TO_NOI:'Cụ tổ';
     if(t){ray.push({y:Y[d]+H[d]/2,t})}
   }
   const line=(xa,ya,xb,yb)=>{const m=Math.abs(yb-ya)>40?yb-GY/2+6:(ya+yb)/2;if(Math.abs(xa-xb)<1)return`M${xa} ${ya}V${yb}`;
@@ -764,7 +770,9 @@ function hinh(p,x,y,k){ // ảnh, hoặc hình người vẽ sẵn
 function veUnit(u,isGoc){
   const g=s('g',{class:'unit'+(isGoc?' goc':''),transform:`translate(${u.x-CW/2},${u.y})`});
   g.append(s('rect.bong',{x:1,y:3,width:CW-2,height:u.h,rx:12}),s('rect.the',{width:CW,height:u.h,rx:11}));
-  if(u.up)g.append(s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},u.of===data.root?'Cụ tổ nội':vc(data.root).includes(u.of)?'Cụ tổ ngoại':vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
+  const sr=u.rows.map(x=>TO.get(x)===TO_NOI?null:sinhRa(x)).find(Boolean);
+  if(sr)g.append(s('text.cap.to',{x:CW/2,y:-27,'text-anchor':'middle'},sr===data.root?'Cụ tổ nội':'Cụ tổ ngoại'),s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},vua(thanSinh(sr),'500 12.5px "Be Vietnam Pro"',CW+16)));
+  else if(u.up)g.append(s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
   let y=0;
   u.rows.forEach((id,i)=>{
     const p=P.get(id),hh=i?SH:RH,chinh=!i&&!u.up,w=CW-76-(p.verify?14:0);
@@ -988,7 +996,7 @@ function caiDat(){
   const t=h('input',{value:data.title,required:true}),sb=h('input',{value:data.subtitle||'',placeholder:'Ví dụ: Chi 2, xã …, huyện …'}),g=h('input',{type:'number',min:1,max:99,value:doiDau()});let root=data.root;
   hop('Cài đặt gia phả',h('div.f',h('label.ca','Tên gia phả',t),h('label.ca','Dòng chữ dưới tên',sb),
     h('div.lb.ca','Cây chính bắt đầu từ',picker({value:root,label:'Cây chính bắt đầu từ',onpick:x=>{if(x)root=x}})),
-    h('label.ca',`Con của ${ten(data.root)||'người đó'} là đời thứ`,g,h('span.nhe','Người bắt đầu cây chính là ông bà bên nội, các bậc trên là cụ tổ.'))),
+    h('label.ca',`Con của ${ten(data.root)||'người đó'} là đời thứ`,g,h('span.nhe','Người bắt đầu cây chính là tổ nội, các bậc trên là cụ tổ.'))),
     [{t:'Thôi'},{t:'Xong',cls:'chinh',submit:true,run(){goc=root;sua(d=>{d.title=t.value.trim()||'Gia phả';d.subtitle=sb.value.trim();if(+g.value!==doiDau())d.doiCon=+g.value||1;d.root=root})}}]);
 }
 function saoLuu(){
@@ -1040,7 +1048,7 @@ function veList(){
   };
   const sel2=(k,ops,l)=>h('select',{'aria-label':l,onchange:e=>{loc[k]=e.target.value;ve()}},ops.map(([v,t])=>h('option',{value:v,selected:loc[k]===String(v)},t)));
   $('#v-list').replaceChildren(h('div.trang',h('h2','Danh sách'),dem,h('div.loc',h('input',{type:'search',placeholder:'Tìm theo tên','aria-label':'Tìm theo tên',value:loc.q,oninput:e=>{loc.q=e.target.value;ve()}}),
-    sel2('doi',[['','Mọi đời'],['to','Cụ tổ, ông bà'],...doi.map(d=>[d,'Đời '+d]),['x','Ngoài họ']],'Lọc theo đời'),sel2('tt',[['','Tất cả'],['song','Còn sống'],['mat','Đã mất'],['vf','Cần xác minh']],'Lọc theo tình trạng')),
+    sel2('doi',[['','Mọi đời'],['to','Cụ tổ, tổ nội'],...doi.map(d=>[d,'Đời '+d]),['x','Ngoài họ']],'Lọc theo đời'),sel2('tt',[['','Tất cả'],['song','Còn sống'],['mat','Đã mất'],['vf','Cần xác minh']],'Lọc theo tình trạng')),
     h('div.bang',h('table',h('thead',h('tr',['Đời','Họ tên','Năm sinh, năm mất','Bố mẹ','Vợ hoặc chồng','Giỗ (âm)'].map(t=>h('th',t)))),tb))));ve();
 }
 /* ============ NGÀY GIỖ ============ */
