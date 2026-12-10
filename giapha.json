@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796907555997,
+ "updated": 1796907567719,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -63,6 +63,7 @@
   {"id":"pmxhkbp4z4ef","name":"Bùi Thị Huế","gender":"f","birth":"1984","dead":true,"father":"1","mother":"1s","order":8},
   {"id":"pmxhkc0qjun3","name":"Bùi Thị Nhạn","gender":"f","birth":"1987","father":"1","mother":"1s","order":9},
   {"id":"pmxhkcfkbgx9","name":"Bùi Văn Nhẫn","gender":"m","birth":"1986","spouses":["pmxhkc0qjun3"]},
-  {"id":"pmxhkcx6z1sf","name":"Bùi Hòa Bình","gender":"m","birth":"2006","father":"pmxhkcfkbgx9","mother":"pmxhkc0qjun3","order":1}
+  {"id":"pmxhkcx6z1sf","name":"Bùi Hòa Bình","gender":"m","birth":"2006","father":"pmxhkcfkbgx9","mother":"pmxhkc0qjun3","order":1},
+  {"id":"pmxhkd68rm1m","name":"Bùi Thị Phương","gender":"f","birth":"2012","father":"pmxhkcfkbgx9","mother":"pmxhkc0qjun3","order":2}
  ]
 }
