@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796907310070,
+ "updated": 1796907331751,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -51,6 +51,7 @@
   {"id":"pmxhk4vubpv2","name":"Bùi An Phúc","gender":"m","birth":"2023","father":"8","mother":"8s"},
   {"id":"pmxhk5f772ik","name":"Bùi Thanh Hằng","gender":"f","birth":"15/11/2026","father":"11","mother":"11s","order":2},
   {"id":"pmxhk77nfthx","name":"Bùi Văn Tính","gender":"m","birth":"1971","father":"1","mother":"1s","order":5},
-  {"id":"pmxhk7ne3gvb","name":"Bùi Thị Khương","gender":"f","birth":"1970","spouses":["pmxhk77nfthx"]}
+  {"id":"pmxhk7ne3gvb","name":"Bùi Thị Khương","gender":"f","birth":"1970","spouses":["pmxhk77nfthx"]},
+  {"id":"pmxhk845vjeg","name":"Bùi Thị Quỳnh","gender":"f","birth":"1998","father":"pmxhk77nfthx","mother":"pmxhk7ne3gvb","order":1}
  ]
 }
