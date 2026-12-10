@@ -12,7 +12,7 @@
 <link id="fontcss" rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 :root{
-  --men:#E6ECE6; --men2:#D9E2DB; --giay:#FCFDFB; --muc:#1D2622; --muc2:#55625B; --vien:#B7C4BB;
+  --men:#F2F6F3; --men2:#E1E9E3; --giay:#FFFFFF; --muc:#1D2622; --muc2:#55625B; --vien:#B7C4BB;
   --son:#8E1D1A; --son2:#6F1412; --vang:#E9B44C; --vang2:#FFF3D6; --nam:#2C5E63; --nu:#964664;
   --ten:'Alegreya',Georgia,serif; --chu:'Be Vietnam Pro',system-ui,'Segoe UI',sans-serif;
   --nav:0px; color-scheme:light;
@@ -175,6 +175,65 @@ code{background:var(--men);padding:1px 6px;border-radius:4px;font-size:.92em}
 #toast.hien{opacity:1}
 #print{display:none}
 
+/* ---- dáng chung ---- */
+header{background:linear-gradient(#98211D,#861A17);border-bottom:3px solid #D3A045;gap:18px}
+#seal{flex:none;width:48px;height:48px;display:grid;place-items:center;border:2px solid #EBC06A;border-radius:7px;box-shadow:inset 0 0 0 3px #8E1D1A,inset 0 0 0 4px #EBC06A88;color:#F6D48E;font:800 19px/1 var(--ten)}
+nav{margin-left:8px}
+.nut{border-radius:9px}
+.nut.chinh{box-shadow:0 1px 2px #5a0f0d55}
+a.nut{display:inline-flex;align-items:center;text-decoration:none}
+.seg,.tick{border-radius:9px}
+#tbar .nut,#tbar .seg,#tbar .tick,#zoom .nut{box-shadow:0 1px 4px #1d262216;border-color:#D5DED8}
+#rail div{border-radius:0 9px 9px 0;box-shadow:0 2px 6px #1d262226}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.bang,.gio,.dap p,.picker ul{border-radius:9px}
+.bang,.gio,.dap p{border-color:#DBE4DE;box-shadow:0 2px 10px #1d26220d}
+#panel img.anh{border-radius:10px}
+/* thanh sửa */
+#editbar .tt{display:flex;gap:9px;align-items:center}
+#editbar .tt::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#3E9160}
+#editbar .tt.cho::before{background:var(--vang)}
+#editbar .tt.loi::before{background:#C0392B}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--vien);border-radius:10px;box-shadow:0 12px 30px #1d262233;padding:6px;min-width:210px;z-index:40}
+.menu>div button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:6px}
+.menu>div button:hover{background:var(--men)}
+/* hộp thoại */
+dialog{border-radius:16px}
+dialog h2{font-size:27px;padding:24px 28px 8px}
+dialog .than{padding:4px 28px 20px}
+dialog .than:focus-visible{outline:none}
+dialog .cuoi{padding:14px 28px;border-color:var(--men2)}
+.hailua{display:grid;gap:12px;padding-top:8px}
+.hailua button{text-align:left;border:1px solid var(--vien);background:#fff;border-radius:12px;padding:16px 18px}
+.hailua button:hover{border-color:var(--son);background:#FDF8F6}
+.hailua b{display:block;font:700 20px/1.3 var(--ten);color:var(--son)}
+.hailua span{color:var(--muc2);font-size:15px}
+.noi-gh{width:min(540px,calc(100vw - 24px))}
+.noi-gh .dan{color:var(--muc2);margin-bottom:20px!important}
+.cacbuoc{list-style:none;margin:0;padding:0;counter-reset:b}
+.cacbuoc li{counter-increment:b;position:relative;padding:0 0 24px 50px}
+.cacbuoc li:last-child{padding-bottom:14px}
+.cacbuoc li::before{content:counter(b);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;background:var(--son);color:#FFF1D6;display:grid;place-items:center;font:700 18px/1 var(--ten)}
+.cacbuoc li:not(:last-child)::after{content:'';position:absolute;left:16px;top:37px;bottom:9px;width:2px;background:var(--men2)}
+.cacbuoc h3{font-size:20px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.cacbuoc p{color:var(--muc2);font-size:15px;margin:0 0 10px!important}
+.cacbuoc .mau{background:var(--men);border-radius:11px;padding:4px 16px;font-size:15px;margin-top:8px}
+.cacbuoc .mau div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;flex-wrap:wrap}
+.cacbuoc .mau div+div{border-top:1px solid var(--men2)}
+.cacbuoc .mau span{color:var(--muc2)}
+.cacbuoc .mau b{font-weight:600}
+.cacbuoc .ma{margin-top:6px;min-height:50px}
+.cacbuoc .loi{color:#A3231F;margin:8px 0 0!important}
+.nhomay{display:flex;gap:11px;align-items:flex-start;padding-left:50px;font-weight:500}
+.nhomay input{margin-top:3px;flex:none}
+.nhomay small{display:block;font-weight:400;color:var(--muc2);font-size:14px}
+.khac{padding:12px 0 0 50px;font-size:15px;color:var(--muc2)}
+.khac summary{cursor:pointer;width:max-content}
+.khac .f{padding-top:10px;color:var(--muc)}
+
 @media (max-width:1080px){
   header{flex-wrap:wrap;gap:0 14px;padding:8px 14px 0}
   header .ten{max-width:none;flex:1}
@@ -182,6 +241,10 @@ code{background:var(--men);padding:1px 6px;border-radius:4px;font-size:.92em}
 }
 @media (max-width:700px){
   header h1{font-size:22px}
+  #seal{width:38px;height:38px;font-size:15px}
+  nav{margin-left:0}
+  dialog h2{padding:20px 20px 8px}dialog .than{padding:4px 20px 16px}dialog .cuoi{padding:12px 20px}
+  .cacbuoc li{padding-left:44px}.nhomay,.khac{padding-left:0}
   header .picker{display:none}
   header .phai .nut{min-height:38px;padding:4px 11px;font-size:14px}
   nav{justify-content:space-between}
@@ -212,6 +275,7 @@ code{background:var(--men);padding:1px 6px;border-radius:4px;font-size:.92em}
 </head>
 <body>
 <header>
+  <div id="seal" aria-hidden="true"></div>
   <div class="ten"><h1 id="title">Gia phả</h1><p id="sub"></p></div>
   <nav aria-label="Mục chính"></nav>
   <div class="phai"><div id="find"></div><button class="nut vang" id="btnEdit">Sửa gia phả</button></div>
@@ -271,8 +335,8 @@ let toastT;function toast(t,ms=3500){const e=$('#toast');e.textContent=t;try{e.h
 function taive(ten,blob){const a=h('a',{href:URL.createObjectURL(blob),download:ten});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
 /* Hộp thoại: nuts=[{t,cls,run}] ; run trả về false thì giữ hộp thoại mở */
-function hop(tieude,than,nuts,{submit}={}){
-  const d=h('dialog');
+function hop(tieude,than,nuts,{submit,cls}={}){
+  const d=h('dialog'+(cls?'.'+cls:''));
   const f=h('form',{onsubmit:e=>{e.preventDefault();submit&&submit()}},h('h2',tieude),h('div.than',than),
     h('div.cuoi',nuts.map(n=>h('button.nut'+(n.cls?'.'+n.cls:''),{type:n.submit?'submit':'button',onclick:async ev=>{
       if(n.submit&&!f.reportValidity()){ev.preventDefault();return}
@@ -365,7 +429,7 @@ function vaiText(id){
   return out.join(', ');
 }
 /* Sửa dữ liệu */
-function sua(fn){undo.push(JSON.stringify(data));if(undo.length>60)undo.shift();fn(data);luuNhap();render()}
+function sua(fn){undo.push(JSON.stringify(data));if(undo.length>60)undo.shift();fn(data);luuNhap();henGio();render()}
 function luuNhap(){
   if(soThayDoi()===0)LS.del('giapha.nhap');
   else if(!LS.set('giapha.nhap',{base,data}))toast('Trình duyệt hết chỗ lưu nháp. Hãy lưu lên GitHub ngay.',7000);
@@ -500,56 +564,87 @@ const GH={
   ghi(path,b64,msg,sha){const c=this.cfg();return this.goi('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:c.branch,...(sha?{sha}:{})})})}
 };
 const xep=o=>'{\n'+Object.entries(o).filter(([k])=>k!=='people').map(([k,v])=>` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')+',\n "people": [\n'+o.people.map(p=>'  '+JSON.stringify(p)).join(',\n')+'\n ]\n}\n';
-let dangLuu=false;
-async function luuGitHub(){
+let dangLuu=false,henLuu=0,loiLuu='';
+const anhTam=new Map();
+const RAW=()=>{const c=GH.macdinh();return`https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/`};
+const anhSrc=p=>anhTam.get(p.photo)||p.photo;
+// ảnh vừa tải lên cần khoảng 1 phút mới có trên trang, trong lúc đó lấy thẳng từ kho
+const anhLoi=(p,k)=>e=>{const x=e.target;if(x.dataset.thu||/^data:/.test(p.photo))return x.remove();x.dataset.thu=1;x.setAttribute(k,RAW()+p.photo)};
+function henGio(ms=8000){clearTimeout(henLuu);henLuu=0;if(GH.cfg()&&soThayDoi())henLuu=setTimeout(()=>{henLuu=0;luuGitHub(true)},ms)}
+async function luuGitHub(tuDong=false){
   if(dangLuu)return;
-  if(!GH.cfg()){ketNoi(luuGitHub);return}
+  if(!GH.cfg()){ketNoi(()=>luuGitHub());return}
+  clearTimeout(henLuu);henLuu=0;
+  const n=soThayDoi();if(!n){loiLuu='';veEditbar();return}
   dangLuu=true;veEditbar();
+  const chup=clone(data),gui=clone(data);let veLai=false;
   try{
-    const n=soThayDoi();
-    for(const p of data.people)if(p.photo&&p.photo.startsWith('data:')){
+    for(const p of gui.people)if(p.photo&&p.photo.startsWith('data:')){
       const path=`anh/${p.id.replace(/[^\w-]/g,'')}-${Date.now()}.jpg`;
-      await GH.ghi(path,p.photo.split(',')[1],`Thêm ảnh: ${p.name}`);p.photo=path;
+      await GH.ghi(path,p.photo.split(',')[1],`Thêm ảnh: ${p.name}`);anhTam.set(path,p.photo);p.photo=path;
     }
+    let out,tron;
     for(let lan=0;;lan++){
-      const r=await GH.doc();let out=data;
-      if(r&&JSON.stringify(r.data)!==JSON.stringify(chuan(clone(base))))out=gop(base,data,r.data);
-      try{await GH.ghi(TEP,GH.ma(xep(out)),`Cập nhật gia phả (${n} thay đổi)`,r?.sha);data=out;break}
+      const r=await GH.doc();out=gui;tron=false;
+      if(r&&xep(r.data)!==xep(chuan(clone(base)))){out=gop(base,gui,r.data);tron=true}
+      out={...out,updated:Date.now()};
+      try{await GH.ghi(TEP,GH.ma(xep(out)),`Cập nhật gia phả (${n} thay đổi)`,r?.sha);break}
       catch(e){if(lan>1||![409,422].includes(e.status))throw e}
     }
-    base=clone(data);undo=[];LS.del('giapha.nhap');
-    toast('Đã lưu lên GitHub. Người xem sẽ thấy bản mới sau khoảng 1 phút.',6000);
-  }catch(e){luuNhap();hop('Chưa lưu được',[h('p',e.message),h('p','Các thay đổi vẫn được giữ trên máy này.')],[{t:'Đổi mã truy cập',run(){setTimeout(()=>ketNoi(luuGitHub))}},{t:'Đóng',cls:'chinh'}])}
-  dangLuu=false;render();
+    const suaThem=JSON.stringify(data)!==JSON.stringify(chup);
+    base=clone(out);data=suaThem?gop(chup,data,out):out;
+    if(tron){undo=[];veLai=true}
+    loiLuu='';luuNhap();
+    if(!tuDong)toast('Đã lưu. Cả họ sẽ thấy bản mới sau khoảng 1 phút.',5000);
+  }catch(e){
+    loiLuu=e.message;luuNhap();
+    if(!$('dialog')&&(!tuDong||[401,403,404].includes(e.status)))hop('Chưa lưu được',[h('p',e.message),h('p','Các thay đổi vẫn được giữ trên máy này.')],[{t:'Đóng'},{t:'Kết nối lại',cls:'chinh',run(){setTimeout(()=>ketNoi(()=>luuGitHub()))}}]);
+    else henGio(30000);
+  }
+  dangLuu=false;
+  if(veLai)render();else{index();veEditbar()}
+  if(!loiLuu&&soThayDoi())henGio();
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&henLuu)luuGitHub(true)});
 function ketNoi(xong){
   const c={...GH.macdinh(),...(GH.cfg()||{})};
   const o=h('input',{value:c.owner,required:true,autocapitalize:'off'}),r=h('input',{value:c.repo,required:true,autocapitalize:'off'}),
-    t=h('input',{type:'password',required:true,autocomplete:'off',placeholder:'github_pat_…'}),nho=h('input',{type:'checkbox',checked:true});
+    t=h('input.ma',{type:'password',required:true,autocomplete:'off',placeholder:'Dán mã bắt đầu bằng github_pat_','aria-label':'Mã truy cập'}),
+    nho=h('input',{type:'checkbox',checked:true}),loi=h('p.loi',{hidden:true,role:'alert'});
   const url=`https://github.com/settings/personal-access-tokens/new?name=gia-pha&description=Sua+gia+pha&target_name=${encodeURIComponent(c.owner)}&expires_in=365&contents=write`;
-  hop('Kết nối GitHub để sửa',[
-    h('p','Gia phả được lưu trong kho GitHub của bạn. Chỉ người có mã truy cập của kho mới sửa được; mọi người khác chỉ xem.'),
-    h('ol.buoc',h('li',h('a',{href:url,target:'_blank',rel:'noopener'},'Mở trang tạo mã của GitHub'),' và đăng nhập.'),
-      h('li','Repository access: chọn “Only select repositories”, chọn kho ',h('code',c.repo),'.'),
-      h('li','Permissions: thêm “Contents”, đặt “Read and write”.'),
-      h('li','Bấm “Generate token”, chép mã rồi dán xuống đây.')),
-    h('div.f',h('label.ca','Mã truy cập',t),h('label','Tài khoản GitHub',o),h('label','Tên kho',r),
-      h('div.ca.rd',h('label',nho,'Nhớ mã trên máy này (đừng bật ở máy dùng chung)')))
-  ],[{t:'Thôi'},{t:'Kết nối',cls:'chinh',submit:true,async run(){
-    const cfg={owner:o.value.trim(),repo:r.value.trim(),branch:c.branch,token:t.value.trim()};
-    const kho=await GH.goi('',{},cfg);cfg.branch=kho.default_branch||'main';
-    const d=await GH.doc(cfg);
-    SS.del('giapha.gh');LS.del('giapha.gh');(nho.checked?LS:SS).set('giapha.gh',cfg);
-    if(d){const doi=soThayDoi()>0;const cu=base;base=d.data;data=doi?gop(cu,data,d.data):clone(d.data);luuNhap()}
-    batSua();toast('Đã kết nối. Bạn có thể sửa gia phả.');if(xong)setTimeout(xong);
-  }}]);
+  const noi=async()=>{
+    loi.hidden=true;
+    try{
+      const cfg={owner:o.value.trim(),repo:r.value.trim(),branch:c.branch,token:t.value.trim()};
+      if(!/^(github_pat_|ghp_)\w+$/.test(cfg.token))throw new Error('Đây chưa phải mã truy cập. Mã đúng bắt đầu bằng github_pat_, chép từ trang GitHub sau khi bấm Generate token.');
+      const kho=await GH.goi('',{},cfg);cfg.branch=kho.default_branch||'main';
+      try{await GH.goi('/git/blobs',{method:'POST',body:JSON.stringify({content:'ok',encoding:'utf-8'})},cfg)}
+      catch(e){if([403,404].includes(e.status))throw new Error('Mã này xem được nhưng không ghi được. Tạo mã mới, nhớ chọn Only select repositories rồi chọn kho '+cfg.repo+'.');throw e}
+      const d=await GH.doc(cfg);
+      SS.del('giapha.gh');LS.del('giapha.gh');(nho.checked?LS:SS).set('giapha.gh',cfg);loiLuu='';
+      if(d){const doi=soThayDoi()>0,cu=base;base=d.data;data=doi?gop(cu,data,d.data):clone(d.data);luuNhap()}
+      batSua();toast('Đã kết nối. Từ giờ bạn sửa gì, gia phả tự lưu.',5000);
+      if(xong)setTimeout(xong);else henGio(500);
+    }catch(e){loi.textContent=e.message;loi.hidden=false;return false}
+  };
+  const dong=(a,b)=>h('div',h('span',a),h('b',b));
+  const d=hop('Kết nối để tự lưu',[
+    h('p.dan','Chỉ làm một lần trên máy này. Sau đó bạn sửa gì, gia phả tự lưu và cả họ đều thấy.'),
+    h('ol.cacbuoc',
+      h('li',h('h3','Mở trang tạo mã của GitHub'),h('p','Đăng nhập tài khoản ',h('b',c.owner),' nếu được hỏi. Trang đã điền sẵn gần hết.'),h('a.nut.chinh',{href:url,target:'_blank',rel:'noopener'},'Mở GitHub')),
+      h('li',h('h3','Chọn kho rồi tạo mã'),h('div.mau',dong('Repository access','Only select repositories'),dong('Select repositories',c.repo),dong('Cuối trang','Generate token'))),
+      h('li',h('h3','Chép mã, dán vào đây'),t,loi)),
+    h('label.nhomay',nho,h('span','Nhớ trên máy này',h('small','Bỏ chọn nếu đây là máy dùng chung.'))),
+    h('details.khac',h('summary','Đổi tài khoản hoặc kho'),h('div.f',h('label','Tài khoản GitHub',o),h('label','Tên kho',r)))
+  ],[{t:'Để sau'},{t:'Kết nối',cls:'chinh',submit:true,run:noi}],{cls:'noi-gh'});
+  t.addEventListener('input',()=>{if(/^(github_pat_\w{60,}|ghp_\w{36,})$/.test(t.value.trim()))d.querySelector('.cuoi .chinh').click()});
 }
 function batSua(){editing=true;SS.set('giapha.sua',1);render()}
 function moSua(){
   if(GH.cfg()){batSua();return}
-  hop('Sửa gia phả',[h('p','Kết nối GitHub để mọi người trong họ thấy được những gì bạn sửa. Chỉ cần làm một lần trên mỗi máy.'),
-    h('p','Nếu chỉ muốn thử, hãy sửa nháp: thay đổi nằm trên máy này cho tới khi bạn kết nối và lưu.')],
-    [{t:'Sửa nháp',run:batSua},{t:'Kết nối GitHub',cls:'chinh',run(){setTimeout(ketNoi)}}]);
+  hop('Sửa gia phả',h('div.hailua',
+    h('button',{type:'button',onclick:e=>{e.target.closest('dialog').close();ketNoi()}},h('b','Sửa và tự lưu'),h('span','Cả họ đều thấy thay đổi. Cần kết nối GitHub một lần.')),
+    h('button',{type:'button',onclick:e=>{e.target.closest('dialog').close();batSua()}},h('b','Sửa thử'),h('span','Chỉ mình bạn thấy, lưu tạm trên máy này.'))),[{t:'Đóng'}]);
 }
 async function lichSu(){
   const cfg=GH.cfg()||GH.macdinh();
@@ -559,22 +654,23 @@ async function lichSu(){
 }
 
 /* ============ CÂY ============ */
-const CW=200,GX=20,GY=66,RH=50,SH=44;
+const CW=236,GX=22,GY=72,RH=60,SH=52;
 const SVGCSS=`text{font-family:'Be Vietnam Pro','Segoe UI',sans-serif;fill:#55625B;font-size:12px}
 .nm{font-family:'Alegreya',Georgia,serif;font-size:18px;font-weight:500;fill:#1D2622}
 .dam .nm{font-weight:700}
-.the{fill:#FCFDFB;stroke:#B7C4BB;stroke-width:1}
-.nen{fill:transparent}.row:hover .nen{fill:#E6ECE6}
+.the{fill:#fff;stroke:#CFDAD2;stroke-width:1}
+.bong{fill:#1D2622;opacity:.09}
+.nen{fill:transparent}.dam.nam .nen{fill:#EEF5F4}.dam.nu .nen{fill:#FBF1F4}.row:hover .nen{fill:#E3ECE6}
 .ke{stroke:#D9E2DB;stroke-width:1}
 .m{fill:#2C5E63}.f{fill:#964664}
-.noi{fill:none;stroke:#8FA297;stroke-width:1.6;stroke-linejoin:round}
+.noi{fill:none;stroke:#A3B5AA;stroke-width:2;stroke-linejoin:round}
 .noi.tr{stroke:#2C5E63;stroke-dasharray:none}.noi.tr.ng{stroke:#964664}
 .noi.on,.noi.tr.on,.noi.tr.ng.on{stroke:#8E1D1A;stroke-width:3}
 .unit.chon .the{stroke:#8E1D1A;stroke-width:2.5}
 .row.chon .nen{fill:#FFF3D6}
 .goc .the{stroke:#C08A1E;stroke-width:2.5}
-.dai{fill:#DCE5DE}.doi{font-family:'Alegreya',Georgia,serif;font-size:22px;font-weight:700;fill:#8E1D1A}
-.cap{font-size:12.5px;font-weight:500;fill:#55625B;paint-order:stroke;stroke:#E1E9E3;stroke-width:7px;stroke-linejoin:round}
+.dai{fill:#E7EEE9}.doi{font-family:'Alegreya',Georgia,serif;font-size:22px;font-weight:700;fill:#8E1D1A}
+.cap{font-size:12.5px;font-weight:500;fill:#55625B;paint-order:stroke;stroke:#ECF2EE;stroke-width:7px;stroke-linejoin:round}
 .nutp{fill:#FCFDFB;stroke:#8FA297;stroke-width:1.4}.nutt{fill:#1D2622;font-size:12px;font-weight:600}
 .them .nutp{fill:#E9B44C;stroke:#C08A1E}.vf{fill:#A86E00;font-weight:600;font-size:14px}`;
 document.head.append(h('style',SVGCSS));
@@ -622,7 +718,7 @@ function veCay({giu=false}={}){
   for(let d=-1;H[d];d--)Y[d]=Y[d+1]-GY-H[d];
   const x0=Math.min(...UNITS.map(u=>u.x))-CW/2,x1=Math.max(...UNITS.map(u=>u.x))+CW/2,dl=ds[ds.length-1];
   bbox={x:x0,y:Y[ds[0]]-26,w:x1-x0,h:Y[dl]+H[dl]-Y[ds[0]]+50};
-  const g=s('g',{id:'world'}),bands=s('g'),links=s('g'),nodes=s('g');
+  const g=s('g',{id:'world'},s('defs',s('clipPath',{id:'av'},s('circle',{r:20})))),bands=s('g'),links=s('g'),nodes=s('g');
   const g0=GEN.get(goc);
   for(const d of ds){
     if((d%2)!==0)bands.append(s('rect.dai',{x:-30000,width:60000,y:Y[d]-GY/2,height:H[d]+GY}));
@@ -630,7 +726,7 @@ function veCay({giu=false}={}){
     if(t){ray.push({y:Y[d]+H[d]/2,t})}
   }
   const line=(xa,ya,xb,yb)=>{const m=Math.abs(yb-ya)>40?yb-GY/2+6:(ya+yb)/2;if(Math.abs(xa-xb)<1)return`M${xa} ${ya}V${yb}`;
-    const r=Math.min(9,Math.abs(xb-xa)/2),sx=xb>xa?1:-1;return`M${xa} ${ya}V${m-r}Q${xa} ${m} ${xa+sx*r} ${m}H${xb-sx*r}Q${xb} ${m} ${xb} ${m+r}V${yb}`};
+    const r=Math.min(13,Math.abs(xb-xa)/2),sx=xb>xa?1:-1;return`M${xa} ${ya}V${m-r}Q${xa} ${m} ${xa+sx*r} ${m}H${xb-sx*r}Q${xb} ${m} ${xb} ${m+r}V${yb}`};
   for(const u of UNITS){
     u.y=Y[u.d];
     if(u.up)u.y=Y[u.d]+(H[u.d]-u.h);
@@ -648,23 +744,32 @@ function veCay({giu=false}={}){
   if(!giu||lastGoc!==goc)vuaKhung();else apView();
   lastGoc=goc;
 }
+function hinh(p,x,y,k){ // ảnh, hoặc hình người vẽ sẵn
+  const mat=p.dead||p.death,nu=p.gender==='f',g=s('g',{transform:`translate(${x},${y}) scale(${k})`});
+  const nen=mat?'#E4E7E1':nu?'#F4DDE5':'#D6E7E6',mau=mat?'#A3ABA3':nu?'#BB7490':'#5A8F92';
+  const c=s('g',{'clip-path':'url(#av)'},s('rect',{x:-20,y:-20,width:40,height:40,fill:nen}));
+  if(nu)c.append(s('path',{d:'M-9 8C-13-16 13-16 9 8Z',fill:mau,opacity:.55}));
+  c.append(s('ellipse',{cx:0,cy:20,rx:14,ry:12,fill:mau}),s('circle',{cx:0,cy:-3,r:7.5,fill:mau,stroke:nen,'stroke-width':1.5}));
+  if(p.photo)c.append(s('image',{href:anhSrc(p),x:-20,y:-20,width:40,height:40,preserveAspectRatio:'xMidYMid slice',onerror:anhLoi(p,'href')}));
+  g.append(c,s('circle',{r:20,fill:'none',stroke:mau,'stroke-width':1.2,opacity:.6}));return g;
+}
 function veUnit(u,isGoc){
   const g=s('g',{class:'unit'+(isGoc?' goc':''),transform:`translate(${u.x-CW/2},${u.y})`});
-  g.append(s('rect.the',{width:CW,height:u.h,rx:5}));
-  if(u.up)g.append(s('text.cap',{x:CW/2,y:-8,'text-anchor':'middle'},vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
+  g.append(s('rect.bong',{x:1,y:3,width:CW-2,height:u.h,rx:12}),s('rect.the',{width:CW,height:u.h,rx:11}));
+  if(u.up)g.append(s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
   let y=0;
   u.rows.forEach((id,i)=>{
-    const p=P.get(id),hh=i?SH:RH,anh=p.photo?36:0,w=CW-22-anh-(p.verify?14:0);
-    const r=s('g',{class:'row'+(!i&&!u.up?' dam':''),'data-id':id,tabindex:0,role:'button','aria-label':p.name+', '+vaiText(id),transform:`translate(0,${y})`,style:'cursor:pointer'},
-      s('title',p.name+(p.verify?' (cần xác minh)':'')),
-      s('rect.nen',{x:1,y:1,width:CW-2,height:hh-2,rx:4}),
-      s('rect',{class:p.gender==='f'?'f':'m',x:0,y:i?4:5,width:i||u.up?3:5,height:hh-(i?8:10)}));
-    if(i)r.append(s('line.ke',{x1:12,x2:CW-10,y1:0,y2:0}));
-    r.append(s('text.nm',{x:14,y:hh/2-1,style:i&&!u.up?'font-size:16.5px':null},vua(p.name,`${!i&&!u.up?700:500} ${i&&!u.up?16.5:18}px Alegreya`,w)));
+    const p=P.get(id),hh=i?SH:RH,chinh=!i&&!u.up,w=CW-76-(p.verify?14:0);
+    const r=s('g',{class:'row '+(p.gender==='f'?'nu':'nam')+(chinh?' dam':''),'data-id':id,tabindex:0,role:'button','aria-label':p.name+', '+vaiText(id),transform:`translate(0,${y})`,style:'cursor:pointer'},
+      s('title',p.name+(p.verify?' (cần xác minh)':'')),s('rect.nen',{x:3,y:3,width:CW-6,height:hh-6,rx:8}));
+    if(i)r.append(s('line.ke',{x1:62,x2:CW-14,y1:0,y2:0}));
+    r.append(hinh(p,34,hh/2,i?.9:1));
+    let co=i&&!u.up?17:18.5;const dam=chinh?700:500;
+    while(co>15){ctx.font=`${dam} ${co}px Alegreya`;if(ctx.measureText(p.name).width<=w)break;co-=.5}
+    r.append(s('text.nm',{x:64,y:hh/2-1,style:`font-size:${co}px`},vua(p.name,`${dam} ${co}px Alegreya`,w)));
     const nt=namText(p),gt=p.gio?`giỗ ${p.gio.d}/${p.gio.m}`:'';
-    r.append(s('text',{x:14,y:hh/2+15},vua([nt,gt].filter(Boolean).join(', ')||'chưa rõ năm sinh','12px "Be Vietnam Pro"',w)));
-    if(p.photo){const cid='c'+Math.random().toString(36).slice(2);r.append(s('clipPath',{id:cid},s('circle',{cx:CW-26,cy:hh/2,r:17})),s('image',{href:p.photo,x:CW-43,y:hh/2-17,width:34,height:34,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${cid})`,onerror:e=>e.target.remove()}))}
-    if(p.verify)r.append(s('text.vf',{x:CW-16-anh,y:hh/2-2},'?'));
+    r.append(s('text',{x:64,y:hh/2+16},vua([nt,gt].filter(Boolean).join(', ')||'chưa rõ năm sinh','12px "Be Vietnam Pro"',w)));
+    if(p.verify)r.append(s('text.vf',{x:CW-20,y:hh/2-2},'?'));
     g.append(r);y+=hh;
   });
   const pill=(x,yy,t,cls,fn,lab)=>{const w=Math.max(22,14+t.length*7);g.append(s('g',{class:cls,role:'button',tabindex:0,'aria-label':lab,style:'cursor:pointer',onclick:e=>{e.stopPropagation();if(!keoRoi)fn()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}}},s('title',lab),s('rect.nutp',{x:x-w/2,y:yy-11,width:w,height:22,rx:11}),s('text.nutt',{x,y:yy+4.3,'text-anchor':'middle'},t)))};
@@ -728,7 +833,7 @@ async function svgXuat(){
   let font='';
   try{const css=await(await fetch($('#fontcss').href)).text();font=css;for(const u of new Set(css.match(/https:\/\/[^)]+\.woff2/g)||[]))font=font.split(u).join(await b64(u))}catch{}
   for(const im of g.querySelectorAll('image'))try{if(!im.getAttribute('href').startsWith('data:'))im.setAttribute('href',await b64(im.getAttribute('href')))}catch{im.remove()}
-  const sv=s('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:`${vx} ${vy} ${w} ${hh}`,width:w,height:hh},s('style',font+SVGCSS),s('rect',{x:vx,y:vy,width:w,height:hh,fill:'#E6ECE6'}),g,
+  const sv=s('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:`${vx} ${vy} ${w} ${hh}`,width:w,height:hh},s('style',font+SVGCSS),s('rect',{x:vx,y:vy,width:w,height:hh,fill:'#F2F6F3'}),g,
     ray.map(r=>s('text.doi',{x:vx+18,y:r.y+7},r.t)),s('text',{x:vx+w/2,y:vy+64,'text-anchor':'middle',style:"font:800 46px Alegreya,Georgia,serif;fill:#8E1D1A"},data.title));
   return{xml:new XMLSerializer().serializeToString(sv),w,h:hh};
 }
@@ -795,7 +900,7 @@ function vePanel(){
   let goi='';
   if(toi&&P.has(toi)&&toi!==id){const x=XH(toi,id);if(x)goi=h('p.goi',`${ten(toi)} gọi là `,h('b',x.t))}
   el.replaceChildren(h('button.dong',{'aria-label':'Đóng',onclick:()=>chon(null)},'×'),
-    p.photo?h('img.anh',{src:p.photo,alt:'Ảnh '+p.name,onerror:e=>e.target.remove()}):'',
+    p.photo?h('img.anh',{src:anhSrc(p),alt:'Ảnh '+p.name,onerror:anhLoi(p,'src')}):'',
     h('h2',p.name),h('p.vai',vaiText(id)),goi,
     p.verify?h('div.canh','Thông tin này chưa được xác minh. Ai biết chính xác xin báo lại cho người quản lý gia phả.'):'',
     h('dl',dong),
@@ -893,18 +998,25 @@ function moKiemTra(){
 }
 function veEditbar(){
   const e=$('#editbar');e.hidden=!editing;$('#btnEdit').hidden=editing;if(!editing)return;
-  const n=soThayDoi();
-  e.replaceChildren(h('span.tt',dangLuu?'Đang lưu lên GitHub…':n?`${n} thay đổi chưa lưu lên GitHub`:GH.cfg()?'Đang sửa. Bấm vào một người để sửa.':'Đang sửa nháp trên máy này'),
+  const n=soThayDoi(),g=GH.cfg();
+  const[kieu,chuTT,nutTT]=dangLuu?['cho','Đang lưu…']:loiLuu?['loi','Chưa lưu được: '+loiLuu,['Thử lại',()=>luuGitHub()]]:!g?['loi',n?`${n} thay đổi mới chỉ nằm trên máy này`:'Đang sửa thử trên máy này',['Kết nối để tự lưu',()=>ketNoi()]]:n?['cho',`${n} thay đổi, sắp tự lưu…`,['Lưu ngay',()=>luuGitHub()]]:['xong',base.updated?'Đã lưu. Sửa gì cũng tự lưu.':'Đang sửa. Sửa gì cũng tự lưu.'];
+  const muc=(t,fn)=>h('button',{onclick:ev=>{ev.target.closest('details').open=false;fn()}},t);
+  e.replaceChildren(h('span.tt.'+kieu,chuTT),nutTT?h('button.nut.nho.chinh',{onclick:nutTT[1]},nutTT[0]):'',
     h('button.nut.nho',{onclick:()=>form(null,{})},'Thêm người'),h('button.nut.nho',{disabled:!undo.length,onclick:hoanTac},'Hoàn tác'),
-    h('button.nut.nho',{onclick:moKiemTra},'Kiểm tra'),h('button.nut.nho',{onclick:lichSu},'Lịch sử'),h('button.nut.nho',{onclick:saoLuu},'Sao lưu'),h('button.nut.nho',{onclick:caiDat},'Cài đặt'),
-    h('button.nut.nho',{onclick:thoat},'Thoát sửa'),h('button.nut.nho.chinh',{disabled:!n||dangLuu,onclick:luuGitHub},'Lưu lên GitHub'));
+    h('details.menu',h('summary.nut.nho','Công cụ'),h('div',muc('Kiểm tra dữ liệu',moKiemTra),muc('Lịch sử sửa đổi',lichSu),muc('Sao lưu',saoLuu),muc('Cài đặt',caiDat),g?muc('Ngắt kết nối GitHub',ngat):'')),
+    h('button.nut.nho',{onclick:thoat},'Xong'));
 }
-function hoanTac(){if(!undo.length)return;data=JSON.parse(undo.pop());luuNhap();render()}
+addEventListener('click',e=>{const m=$('#editbar .menu[open]');if(m&&!m.contains(e.target))m.open=false});
+async function ngat(){
+  if(!await hoi('Ngắt kết nối GitHub?','Mã truy cập sẽ được xóa khỏi máy này. Muốn sửa và lưu tiếp thì phải kết nối lại.','Ngắt kết nối','xoa'))return;
+  clearTimeout(henLuu);henLuu=0;LS.del('giapha.gh');SS.del('giapha.gh');loiLuu='';render();
+}
+function hoanTac(){if(!undo.length)return;data=JSON.parse(undo.pop());luuNhap();henGio();render()}
 function thoat(){
-  const n=soThayDoi();
-  const ra=quen=>{editing=false;SS.del('giapha.sua');if(quen){LS.del('giapha.gh');SS.del('giapha.gh')}render()};
-  hop('Thoát sửa',[n?h('p',`Còn ${n} thay đổi chưa lưu lên GitHub. Chúng vẫn được giữ trên máy này.`):'',GH.cfg()?h('p','Nếu đây là máy dùng chung, hãy xóa mã truy cập khỏi máy.'):''],
-    [{t:'Thôi'},n?{t:'Bỏ hết thay đổi',cls:'xoa',run(){data=clone(base);undo=[];LS.del('giapha.nhap');ra()}}:null,GH.cfg()?{t:'Thoát và xóa mã',run(){ra(true)}}:null,{t:'Thoát',cls:'chinh',run(){ra()}}].filter(Boolean));
+  const n=soThayDoi(),ra=()=>{editing=false;SS.del('giapha.sua');render()};
+  if(!n||GH.cfg()){if(n)luuGitHub(true);ra();return}
+  hop('Xong rồi?',h('p',`Còn ${n} thay đổi mới chỉ nằm trên máy này, người khác chưa thấy.`),
+    [{t:'Bỏ hết thay đổi',cls:'xoa',run(){data=clone(base);undo=[];LS.del('giapha.nhap');ra()}},{t:'Để đó',run:ra},{t:'Kết nối để lưu',cls:'chinh',run(){setTimeout(()=>ketNoi(()=>luuGitHub()))}}]);
 }
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&editing&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('dialog')){e.preventDefault();hoanTac()}if(e.key==='Escape'&&sel&&!$('dialog'))chon(null)});
 
@@ -957,7 +1069,7 @@ const TABS=[['tree','Cây gia phả'],['list','Danh sách'],['gio','Ngày giỗ'
 function doiTab(t){tab=t;for(const[k]of TABS)$('#v-'+k).hidden=k!==t;sel=null;vePanel();veDau();veTab();if(t==='tree')requestAnimationFrame(vuaKhung)}
 function veTab(giu){if(tab==='tree')veCay({giu});if(tab==='list')veList();if(tab==='gio')veGio();if(tab==='kin')veKin()}
 function veDau(){
-  document.title=data.title;$('#title').textContent=data.title;
+  document.title=data.title;$('#title').textContent=data.title;const ho=data.title.trim().split(/\s+/).pop();$('#seal').textContent=ho;$('#seal').hidden=ho.length>5;
   const g=[...GEN.values()],n=g.length?Math.max(...g)-Math.min(...g)+1:0;
   $('#sub').textContent=data.subtitle||`${data.people.length} người, ${n} đời`;
   const k=dsGio()[0]?.k;
@@ -980,7 +1092,10 @@ async function tai(){
   let r=null;
   if(location.protocol==='file:')r=chuan(JSON.parse($('#seed').textContent));
   if(!r&&GH.cfg())try{r=(await GH.doc())?.data}catch(e){toast(e.message,6000)}
-  if(!r)try{const x=await fetch(TEP+'?t='+Date.now(),{cache:'no-store'});if(x.ok)r=chuan(await x.json())}catch{}
+  if(!r){ // lấy bản mới hơn giữa trang và kho
+    const lay=async(u,o)=>{const x=await fetch(u+TEP+'?t='+Date.now(),{cache:'no-store',...o});if(!x.ok)throw 0;return chuan(await x.json())};
+    r=(await Promise.allSettled([lay(''),lay(RAW(),{signal:AbortSignal.timeout(4000)})])).filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  }
   if(!r){$('#empty').replaceChildren(h('h2','Không tải được gia phả'),h('p',`Kiểm tra mạng, hoặc xem kho đã có tệp ${TEP} chưa.`),h('button.nut.chinh',{onclick:()=>location.reload()},'Thử lại'));$('#empty').hidden=false;$('#btnEdit').hidden=true;return}
   base=r;data=clone(r);
   const n=LS.get('giapha.nhap');
@@ -988,11 +1103,11 @@ async function tai(){
   if(SS.get('giapha.sua'))editing=true;
   goc=data.root;
   $('#btnEdit').onclick=moSua;
-  render();vuaKhung();xetBanCu();
+  render();vuaKhung();xetBanCu();if(editing)henGio(2000);
   const m=/^#nguoi=(.+)$/.exec(location.hash);if(m)chon(decodeURIComponent(m[1]),{den:true});
   document.fonts?.ready.then(()=>{if(tab==='tree')veCay({giu:true})});
 }
-addEventListener('beforeunload',e=>{if(dangLuu)e.preventDefault()});
+addEventListener('beforeunload',e=>{if(dangLuu||henLuu)e.preventDefault()});
 tai();
 </script>
 </body>
