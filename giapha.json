@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796910193071,
+ "updated": 1796910205467,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -70,6 +70,7 @@
   {"id":"pmxhkeqor42l","name":"Bùi Văn Đạt","gender":"m","birth":"1997","spouses":["pmxhkaq9f5qx"]},
   {"id":"pmxhkfeijd05","name":"Bùi Văn","gender":"m","birth":"2021","father":"6","mother":"6s","order":2},
   {"id":"pmxhlwp9hy9g","name":"Bùi Văn Thành","gender":"m","birth":"1995","dead":true,"death":"2019","father":"4","mother":"4s","order":2},
-  {"id":"pmxhlxfutqx0","name":"Bùi Văn Đạt","gender":"m","birth":"2015","father":"id_1791273747578","mother":"id_1791273747578s","order":1}
+  {"id":"pmxhlxfutqx0","name":"Bùi Văn Đạt","gender":"m","birth":"2015","father":"id_1791273747578","mother":"id_1791273747578s","order":1},
+  {"id":"pmxhlxp5h0iq","name":"Bùi Thị","gender":"m","birth":"2020","father":"id_1791273747578","mother":"id_1791273747578s","order":2}
  ]
 }
