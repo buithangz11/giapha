@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796907218738,
+ "updated": 1796907251666,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -34,7 +34,7 @@
   {"id":"anc_child_2s","name":"Lê Văn Tự","gender":"m","birth":"1940","spouses":["anc_child_2"]},
   {"id":"id_1791269565412","name":"Bùi Văn Dũng","gender":"m","birth":"1990","bio":"Cả 2 con là giáo viên","father":"3","mother":"3s"},
   {"id":"id_1791269565412s","name":"Bạch Thị Diệu Hanh","gender":"f","birth":"1990","spouses":["id_1791269565412"]},
-  {"id":"id_1791269585350","name":"Bùi Thảo Hiền","gender":"f","birth":"2013","father":"id_1791269565412","mother":"id_1791269565412s"},
+  {"id":"id_1791269585350","name":"Bùi Thảo Hiền","gender":"f","birth":"19/5/2013","father":"id_1791269565412","mother":"id_1791269565412s"},
   {"id":"id_1791269597517","name":"Bùi Gia Huy","gender":"m","birth":"2019","father":"id_1791269565412","mother":"id_1791269565412s"},
   {"id":"id_1791273747578","name":"Bùi Văn Tiến","gender":"m","birth":"1989","father":"4","mother":"4s"},
   {"id":"id_1791273747578s","name":"Bạch Thị Mừng","gender":"f","spouses":["id_1791273747578"]},
