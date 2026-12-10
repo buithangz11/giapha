@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796907498897,
+ "updated": 1796907514061,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -60,6 +60,7 @@
   {"id":"pmxhkai7vstu","name":"Bùi Bảo Nam","gender":"m","birth":"2003","father":"pmxhk9i3vw2b"},
   {"id":"pmxhkaq9f5qx","name":"Bùi Thị Minh","gender":"m","birth":"1998","father":"pmxhk9xhfsrr","mother":"pmxhka7tftki"},
   {"id":"pmxhkb40rjkk","name":"Bùi Anh Thư","gender":"f","birth":"2003","father":"pmxhk9xhfsrr","mother":"pmxhka7tftki","order":2},
-  {"id":"pmxhkbp4z4ef","name":"Bùi Thị Huế","gender":"f","birth":"1984","dead":true,"father":"1","mother":"1s","order":8}
+  {"id":"pmxhkbp4z4ef","name":"Bùi Thị Huế","gender":"f","birth":"1984","dead":true,"father":"1","mother":"1s","order":8},
+  {"id":"pmxhkc0qjun3","name":"Bùi Thị Nhạn","gender":"f","birth":"1987","father":"1","mother":"1s","order":9}
  ]
 }
