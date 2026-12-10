@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796907636570,
+ "updated": 1796907668622,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -67,6 +67,7 @@
   {"id":"pmxhkd68rm1m","name":"Bùi Thị Phương","gender":"f","birth":"2012","father":"pmxhkcfkbgx9","mother":"pmxhkc0qjun3","order":2},
   {"id":"pmxhkdnd8xcx","name":"Bùi Thị","gender":"m","birth":"2020","father":"pmxhkcfkbgx9","mother":"pmxhkc0qjun3"},
   {"id":"pmxhkecwrjir","name":"Bùi Văn Ân","gender":"m","birth":"2020","father":"pmxhkaq9f5qx","order":1},
-  {"id":"pmxhkeqor42l","name":"Bùi Văn Đạt","gender":"m","birth":"1997","spouses":["pmxhkaq9f5qx"]}
+  {"id":"pmxhkeqor42l","name":"Bùi Văn Đạt","gender":"m","birth":"1997","spouses":["pmxhkaq9f5qx"]},
+  {"id":"pmxhkfeijd05","name":"Bùi Văn","gender":"m","birth":"2021","father":"6","mother":"6s","order":2}
  ]
 }
