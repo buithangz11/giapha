@@ -383,7 +383,7 @@ const conText=n=>n===0?'Hôm nay':n===1?'Ngày mai':`Còn ${n} ngày`;
 
 /* ============ DỮ LIỆU ============ */
 let base=null,data=null,undo=[],editing=false;
-let P=new Map(),K=new Map(),SP=new Map(),GEN=new Map(),INLAW=new Set(),TOP=null,ORDER=[];
+let P=new Map(),K=new Map(),SP=new Map(),GEN=new Map(),INLAW=new Set(),TOP=null,ORDER=[],TO=new Map(),TOG=new Map();
 function thuTu(a,b){
   const x=P.get(a),y=P.get(b);
   if(x.order&&y.order&&x.order!==y.order)return x.order-y.order;
@@ -392,6 +392,9 @@ function thuTu(a,b){
   return data.people.indexOf(x)-data.people.indexOf(y);
 }
 const roThuTu=(a,b)=>{const x=P.get(a),y=P.get(b);return!!((x.order&&y.order&&x.order!==y.order)||(nam(x.birth)&&nam(y.birth)&&nam(x.birth)!==nam(y.birth)))};
+const doiDau=()=>+data.doiCon||1;
+const bac=id=>GEN.get(id)??TOG.get(id);
+const doiText=id=>TO.get(id)||(GEN.has(id)?(GEN.get(id)>=doiDau()?'Đời '+GEN.get(id):'Hàng cụ tổ'):'');
 function index(){
   P=new Map(data.people.map(p=>[p.id,p]));K=new Map();SP=new Map();GEN=new Map();INLAW=new Set();ORDER=[];
   const push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);const a=m.get(k);if(!a.includes(v))a.push(v)};
@@ -403,11 +406,15 @@ function index(){
   for(const a of K.values())a.sort(thuTu);
   if(!P.has(data.root))data.root=data.people[0]?.id||'';
   TOP=data.root||null;
-  const seen=new Set();while(TOP&&!seen.has(TOP)){seen.add(TOP);const f=P.get(TOP).father;if(f&&P.has(f))TOP=f;else break}
+  let len=0;const seen=new Set();while(TOP&&!seen.has(TOP)){seen.add(TOP);const f=P.get(TOP).father;if(f&&P.has(f)&&!seen.has(f)){TOP=f;len++}else break}
   const di=(id,g)=>{if(GEN.has(id)&&!INLAW.has(id))return;INLAW.delete(id);GEN.set(id,g);ORDER.push(id);
     for(const x of SP.get(id)||[])if(!GEN.has(x)){GEN.set(x,g);INLAW.add(x);ORDER.push(x)}
     for(const c of K.get(id)||[])di(c,g+1)};
-  if(TOP)di(TOP,+data.genStart||1);
+  if(TOP)di(TOP,doiDau()-1-len);
+  // người bắt đầu cây chính và các bậc trên đều là cụ tổ; con của người đó là đời đầu
+  TO=new Map();TOG=new Map();
+  const tren=(id,nhan,g)=>{const p=P.get(id);for(const a of[p.father,p.mother])if(a&&P.has(a)&&!TO.has(a)){TO.set(a,nhan);if(!GEN.has(a))TOG.set(a,g-1);tren(a,nhan,g-1)}};
+  if(data.root){const g=doiDau()-1,v=SP.get(data.root)||[];for(const x of[data.root,...v])TO.set(x,'Cụ tổ');tren(data.root,'Cụ tổ nội',g);for(const x of v)tren(x,'Cụ tổ ngoại',g)}
   ORDER=[...new Set(ORDER)];
   for(const p of data.people)if(!GEN.has(p.id))ORDER.push(p.id);
 }
@@ -420,7 +427,7 @@ function namText(p){const dead=p.dead||p.death;
   return p.birth?`sinh ${p.birth}`:''}
 function vaiText(id){
   const p=P.get(id),out=[];
-  if(GEN.has(id))out.push(`Đời ${GEN.get(id)}`);
+  if(doiText(id))out.push(doiText(id));
   if(INLAW.has(id)){const x=vc(id)[0];out.push(`${p.gender==='f'?'vợ':'chồng'} của ${ten(x)}`)}
   else if(p.father||p.mother){
     const ae=[...con(p.father||p.mother)].sort(thuTu),i=ae.indexOf(id)+1;
@@ -437,13 +444,13 @@ function luuNhap(){
 function soThayDoi(){
   const B=new Map(base.people.map(p=>[p.id,JSON.stringify(p)]));let n=0;
   for(const p of data.people){if(B.get(p.id)!==JSON.stringify(p))n++;B.delete(p.id)}
-  n+=B.size;for(const k of['title','subtitle','root','genStart'])if(base[k]!==data[k])n++;return n;
+  n+=B.size;for(const k of['title','subtitle','root','doiCon'])if(base[k]!==data[k])n++;return n;
 }
 function gop(b,m,t){ // gộp 3 bên khi có người khác vừa lưu
   const mk=o=>new Map(o.people.map(p=>[p.id,p])),B=mk(b),M=mk(m),T=mk(t),out=[];
   const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
   for(const id of new Set([...T.keys(),...M.keys()])){const v=eq(M.get(id),B.get(id))?T.get(id):M.get(id);if(v)out.push(v)}
-  const r={...t,people:out};for(const k of['title','subtitle','root','genStart'])if(m[k]!==b[k])r[k]=m[k];return r;
+  const r={...t,people:out};for(const k of['title','subtitle','root','doiCon'])if(m[k]!==b[k])r[k]=m[k];return r;
 }
 function chuan(o){ // kiểm tra tệp đọc vào
   if(!o||!Array.isArray(o.people))throw new Error('Tệp này không phải dữ liệu gia phả.');
@@ -719,10 +726,10 @@ function veCay({giu=false}={}){
   const x0=Math.min(...UNITS.map(u=>u.x))-CW/2,x1=Math.max(...UNITS.map(u=>u.x))+CW/2,dl=ds[ds.length-1];
   bbox={x:x0,y:Y[ds[0]]-26,w:x1-x0,h:Y[dl]+H[dl]-Y[ds[0]]+50};
   const g=s('g',{id:'world'},s('defs',s('clipPath',{id:'av'},s('circle',{r:20})))),bands=s('g'),links=s('g'),nodes=s('g');
-  const g0=GEN.get(goc);
+  const g0=bac(goc);
   for(const d of ds){
     if((d%2)!==0)bands.append(s('rect.dai',{x:-30000,width:60000,y:Y[d]-GY/2,height:H[d]+GY}));
-    const t=g0!==undefined&&g0+d>0?`Đời ${g0+d}`:null;
+    const t=g0===undefined?null:g0+d>=doiDau()?`Đời ${g0+d}`:'Cụ tổ';
     if(t){ray.push({y:Y[d]+H[d]/2,t})}
   }
   const line=(xa,ya,xb,yb)=>{const m=Math.abs(yb-ya)>40?yb-GY/2+6:(ya+yb)/2;if(Math.abs(xa-xb)<1)return`M${xa} ${ya}V${yb}`;
@@ -756,7 +763,7 @@ function hinh(p,x,y,k){ // ảnh, hoặc hình người vẽ sẵn
 function veUnit(u,isGoc){
   const g=s('g',{class:'unit'+(isGoc?' goc':''),transform:`translate(${u.x-CW/2},${u.y})`});
   g.append(s('rect.bong',{x:1,y:3,width:CW-2,height:u.h,rx:12}),s('rect.the',{width:CW,height:u.h,rx:11}));
-  if(u.up)g.append(s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
+  if(u.up)g.append(s('text.cap',{x:CW/2,y:-9,'text-anchor':'middle'},u.of===data.root?'Cụ tổ nội':vc(data.root).includes(u.of)?'Cụ tổ ngoại':vua('Bố mẹ của '+ten(u.of),'500 12.5px "Be Vietnam Pro"',CW+16)));
   let y=0;
   u.rows.forEach((id,i)=>{
     const p=P.get(id),hh=i?SH:RH,chinh=!i&&!u.up,w=CW-76-(p.verify?14:0);
@@ -859,7 +866,7 @@ function picker({value=null,onpick,placeholder='Gõ tên để tìm',clear=false
   const lay=id=>{cur=id;inp.value=clear?'':(id?ten(id):'');dong();onpick(id);if(clear)inp.blur()};
   const ve=()=>{const q=bodau(inp.value.trim());L=ORDER.filter(id=>loc(id)&&(!q||bodau(ten(id)+' '+(P.get(id).alias||'')).includes(q))).slice(0,30);
     idx=Math.min(idx,Math.max(0,L.length-1));
-    ul.replaceChildren(...(L.length?L.map((id,i)=>h('li',{role:'option','aria-selected':String(i===idx),onpointerdown:e=>{e.preventDefault();lay(id)}},ten(id),h('small',[GEN.has(id)?'Đời '+GEN.get(id):'Ngoài họ',namText(P.get(id)),P.get(id).father?'con '+ten(P.get(id).father):INLAW.has(id)?(P.get(id).gender==='f'?'vợ ':'chồng ')+ten(vc(id)[0]):''].filter(Boolean).join(', ')))):[h('li',{'aria-disabled':'true'},'Không tìm thấy ai')]));
+    ul.replaceChildren(...(L.length?L.map((id,i)=>h('li',{role:'option','aria-selected':String(i===idx),onpointerdown:e=>{e.preventDefault();lay(id)}},ten(id),h('small',[doiText(id)||'Ngoài họ',namText(P.get(id)),P.get(id).father?'con '+ten(P.get(id).father):INLAW.has(id)?(P.get(id).gender==='f'?'vợ ':'chồng ')+ten(vc(id)[0]):''].filter(Boolean).join(', ')))):[h('li',{'aria-disabled':'true'},'Không tìm thấy ai')]));
     ul.hidden=false;inp.setAttribute('aria-expanded','true')};
   inp.addEventListener('focus',()=>{inp.select();idx=0;const v=inp.value;inp.value='';ve();inp.value=v;inp.select()});
   inp.addEventListener('input',()=>{idx=0;ve()});
@@ -977,11 +984,11 @@ function form(id,mau={}){
 }
 async function nenAnh(f){const im=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,560/Math.max(im.width,im.height)),c=h('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
 function caiDat(){
-  const t=h('input',{value:data.title,required:true}),sb=h('input',{value:data.subtitle||'',placeholder:'Ví dụ: Chi 2, xã …, huyện …'}),g=h('input',{type:'number',min:1,max:99,value:data.genStart||1});let root=data.root;
+  const t=h('input',{value:data.title,required:true}),sb=h('input',{value:data.subtitle||'',placeholder:'Ví dụ: Chi 2, xã …, huyện …'}),g=h('input',{type:'number',min:1,max:99,value:doiDau()});let root=data.root;
   hop('Cài đặt gia phả',h('div.f',h('label.ca','Tên gia phả',t),h('label.ca','Dòng chữ dưới tên',sb),
     h('div.lb.ca','Cây chính bắt đầu từ',picker({value:root,label:'Cây chính bắt đầu từ',onpick:x=>{if(x)root=x}})),
-    h('label.ca',`${ten(TOP)||'Cụ cao nhất'} là đời thứ`,g,h('span.nhe','Các đời sau được tự tính từ số này.'))),
-    [{t:'Thôi'},{t:'Xong',cls:'chinh',submit:true,run(){goc=root;sua(d=>{d.title=t.value.trim()||'Gia phả';d.subtitle=sb.value.trim();d.genStart=+g.value||1;d.root=root})}}]);
+    h('label.ca',`Con của ${ten(data.root)||'người đó'} là đời thứ`,g,h('span.nhe','Từ người bắt đầu cây chính trở lên gọi là cụ tổ.'))),
+    [{t:'Thôi'},{t:'Xong',cls:'chinh',submit:true,run(){goc=root;sua(d=>{d.title=t.value.trim()||'Gia phả';d.subtitle=sb.value.trim();if(+g.value!==doiDau())d.doiCon=+g.value||1;d.root=root})}}]);
 }
 function saoLuu(){
   const f=h('input',{type:'file',accept:'.json,application/json'});
@@ -1023,16 +1030,16 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&editing&&
 /* ============ DANH SÁCH ============ */
 let loc={q:'',doi:'',tt:''};
 function veList(){
-  const doi=[...new Set(GEN.values())].sort((a,b)=>a-b),tb=h('tbody'),dem=h('p.mo');
+  const doi=[...new Set(GEN.values())].filter(x=>x>=doiDau()).sort((a,b)=>a-b),tb=h('tbody'),dem=h('p.mo');
   const ve=()=>{
-    const q=bodau(loc.q.trim()),L=ORDER.filter(id=>{const p=P.get(id),mat=p.dead||p.death;return(!q||bodau(p.name+' '+(p.alias||'')).includes(q))&&(!loc.doi||(loc.doi==='x'?!GEN.has(id):GEN.get(id)===+loc.doi))&&(!loc.tt||(loc.tt==='song'?!mat:loc.tt==='mat'?mat:p.verify))});
+    const q=bodau(loc.q.trim()),L=ORDER.filter(id=>{const p=P.get(id),mat=p.dead||p.death;return(!q||bodau(p.name+' '+(p.alias||'')).includes(q))&&(!loc.doi||(loc.doi==='x'?!doiText(id):loc.doi==='to'?bac(id)<doiDau():GEN.get(id)===+loc.doi))&&(!loc.tt||(loc.tt==='song'?!mat:loc.tt==='mat'?mat:p.verify))});
     dem.textContent=`${L.length} người. Bấm vào tên để xem chi tiết.`;
-    const cmp=(a,b)=>(GEN.get(a)??999)-(GEN.get(b)??999);
-    tb.replaceChildren(...L.sort(cmp).map(id=>{const p=P.get(id);return h('tr',{onclick:()=>chon(id)},h('td.so',GEN.get(id)??'—'),h('td.tn',h('button',{onclick:e=>{e.stopPropagation();chon(id)}},p.name),INLAW.has(id)?h('small',p.gender==='f'?'dâu':'rể'):p.alias?h('small',p.alias):''),h('td.so',namText(p)),h('td',[ten(p.father),ten(p.mother)].filter(Boolean).join(' và ')),h('td',vc(id).map(ten).join(', ')),h('td.so',p.gio?`${p.gio.d}/${p.gio.m}`:''))}));
+    const cmp=(a,b)=>(bac(a)??999)-(bac(b)??999);
+    tb.replaceChildren(...L.sort(cmp).map(id=>{const p=P.get(id);return h('tr',{onclick:()=>chon(id)},h('td.so',GEN.get(id)>=doiDau()?GEN.get(id):doiText(id)||'—'),h('td.tn',h('button',{onclick:e=>{e.stopPropagation();chon(id)}},p.name),INLAW.has(id)?h('small',p.gender==='f'?'dâu':'rể'):p.alias?h('small',p.alias):''),h('td.so',namText(p)),h('td',[ten(p.father),ten(p.mother)].filter(Boolean).join(' và ')),h('td',vc(id).map(ten).join(', ')),h('td.so',p.gio?`${p.gio.d}/${p.gio.m}`:''))}));
   };
   const sel2=(k,ops,l)=>h('select',{'aria-label':l,onchange:e=>{loc[k]=e.target.value;ve()}},ops.map(([v,t])=>h('option',{value:v,selected:loc[k]===String(v)},t)));
   $('#v-list').replaceChildren(h('div.trang',h('h2','Danh sách'),dem,h('div.loc',h('input',{type:'search',placeholder:'Tìm theo tên','aria-label':'Tìm theo tên',value:loc.q,oninput:e=>{loc.q=e.target.value;ve()}}),
-    sel2('doi',[['','Mọi đời'],...doi.map(d=>[d,'Đời '+d]),['x','Bên ngoại']],'Lọc theo đời'),sel2('tt',[['','Tất cả'],['song','Còn sống'],['mat','Đã mất'],['vf','Cần xác minh']],'Lọc theo tình trạng')),
+    sel2('doi',[['','Mọi đời'],['to','Cụ tổ'],...doi.map(d=>[d,'Đời '+d]),['x','Ngoài họ']],'Lọc theo đời'),sel2('tt',[['','Tất cả'],['song','Còn sống'],['mat','Đã mất'],['vf','Cần xác minh']],'Lọc theo tình trạng')),
     h('div.bang',h('table',h('thead',h('tr',['Đời','Họ tên','Năm sinh, năm mất','Bố mẹ','Vợ hoặc chồng','Giỗ (âm)'].map(t=>h('th',t)))),tb))));ve();
 }
 /* ============ NGÀY GIỖ ============ */
@@ -1070,7 +1077,7 @@ function doiTab(t){tab=t;for(const[k]of TABS)$('#v-'+k).hidden=k!==t;sel=null;ve
 function veTab(giu){if(tab==='tree')veCay({giu});if(tab==='list')veList();if(tab==='gio')veGio();if(tab==='kin')veKin()}
 function veDau(){
   document.title=data.title;$('#title').textContent=data.title;const ho=data.title.trim().split(/\s+/).pop();$('#seal').textContent=ho;$('#seal').hidden=ho.length>5;
-  const g=[...GEN.values()],n=g.length?Math.max(...g)-Math.min(...g)+1:0;
+  const g=[...GEN.values()].filter(x=>x>=doiDau()),n=g.length?Math.max(...g)-Math.min(...g)+1:0;
   $('#sub').textContent=data.subtitle||`${data.people.length} người, ${n} đời`;
   const k=dsGio()[0]?.k;
   $('nav').replaceChildren(...TABS.map(([id,t])=>h('button',{'aria-current':id===tab?'page':null,onclick:()=>doiTab(id)},window.innerWidth<=700&&id==='tree'?'Cây':t,id==='gio'&&k&&k.con<=30?h('small',k.con===0?'hôm nay':k.con+' ngày'):'')));
