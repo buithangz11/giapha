@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796908243305,
+ "updated": 1796908419227,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -13,7 +13,7 @@
   {"id":"1","name":"Bùi Văn Nhị","gender":"m","birth":"1937","death":"2003","dead":true,"gio":{"d":14,"m":8},"burial":"Khu nghĩa trang dòng họ","bio":"Cây chính gia đình.","father":"pf","mother":"pm"},
   {"id":"1s","name":"Bùi Thị Bàn","gender":"f","birth":"1938","death":"2011","dead":true,"gio":{"d":20,"m":10},"spouses":["1"],"father":"mf","mother":"mm"},
   {"id":"2","name":"Bùi Văn Cừ","gender":"m","alias":"Bác Cả","birth":"1960","burial":"Khu mộ gia tộc","father":"1","mother":"1s"},
-  {"id":"2s","name":"Xa Thị Biên","gender":"f","birth":"1959","death":"2025","dead":true,"gio":{"d":15,"m":4},"spouses":["2"]},
+  {"id":"2s","name":"Xa Thị Biên","gender":"f","birth":"1959","death":"2024","dead":true,"gio":{"d":19,"m":3},"spouses":["2"],"burial":"Nghĩa trang số 1 Thôn Củ","bio":"Mất ngày 27/4/2024 tức ngày 19/3 Âm lịch"},
   {"id":"3","name":"Bùi Văn Lừ","gender":"m","alias":"Chú Hai","birth":"1963","father":"1","mother":"1s"},
   {"id":"3s","name":"Bạch Thị Diệu","gender":"f","birth":"1966","spouses":["3"]},
   {"id":"4","name":"Bùi Văn Chiểu","gender":"m","alias":"Chú Ba","birth":"1965","father":"1","mother":"1s"},
