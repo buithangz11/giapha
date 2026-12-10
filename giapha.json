@@ -4,11 +4,11 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796910205467,
+ "updated": 1796910377025,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
-  {"id":"mf","name":"Trần Văn Quý","gender":"m","alias":"Phúc Quý","birth":"1870","death":"1940","dead":true,"gio":{"d":4,"m":5}},
+  {"id":"mf","name":"Bùi Văn","gender":"m","alias":"Phúc Quý","birth":"1870","death":"1940","dead":true,"gio":{"d":4,"m":5},"spouses":["mm"]},
   {"id":"mm","name":"Vũ Thị Sen","gender":"f","alias":"Hiền Thục","birth":"1875","death":"1948","dead":true,"gio":{"d":22,"m":9},"spouses":["mf"]},
   {"id":"1","name":"Bùi Văn Nhị","gender":"m","birth":"1937","death":"2003","dead":true,"gio":{"d":14,"m":8},"burial":"Khu nghĩa trang dòng họ","bio":"Cây chính gia đình.","father":"pf","mother":"pm"},
   {"id":"1s","name":"Bùi Thị Bàn","gender":"f","birth":"1938","death":"2011","dead":true,"gio":{"d":20,"m":10},"spouses":["1"],"father":"mf","mother":"mm"},
