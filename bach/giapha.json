@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796978447862,
+ "updated": 1796978466057,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -152,6 +152,8 @@
   {"id":"pmxiqbkz7vfo","name":"Bạch Công Quyết","gender":"m","father":"pmxiqbeojd80","mother":"pmxiq7gz58qy","order":1},
   {"id":"pmxiqbprgl3x","name":"Bạch Công Q","gender":"m","father":"pmxiqbeojd80","mother":"pmxiq7gz58qy"},
   {"id":"pmxiqk3sa1zo","name":"Bạch Mai Tịnh","gender":"m","dead":true,"father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":5},
-  {"id":"pmxiqkdpn4ir","name":"Bùi Thị Diên","gender":"f","dead":true,"spouses":["pmxiqk3sa1zo"]}
+  {"id":"pmxiqkdpn4ir","name":"Bùi Thị Diên","gender":"f","dead":true,"spouses":["pmxiqk3sa1zo"]},
+  {"id":"pmxiqkko3cn5","name":"Bạch Thị Quý","gender":"m","father":"pmxiqk3sa1zo","mother":"pmxiqkdpn4ir","order":1},
+  {"id":"pmxiqkrksjv3","name":"Bạch Thị Quy","gender":"m","father":"pmxiqk3sa1zo","mother":"pmxiqkdpn4ir","order":2}
  ]
 }
