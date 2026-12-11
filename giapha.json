@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796950203216,
+ "updated": 1796954018528,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -21,7 +21,7 @@
   {"id":"6","name":"Bùi Văn Khương","gender":"m","birth":"1984","father":"2","mother":"2s","order":1,"home":"Bình Dương , thành phố HCM","photo":"anh/6-1796908221670.jpg","spouses":["6s"]},
   {"id":"6s","name":"Trần Thị Mỹ Linh","gender":"f","birth":"1983","spouses":["6"],"home":"Bình Dương, Thành phố HCM","photo":"anh/6s-1796908240334.jpg"},
   {"id":"7","name":"Bùi Hoàng Anh","gender":"m","birth":"2016","father":"6","mother":"6s"},
-  {"id":"8","name":"Bùi Văn Khánh","gender":"m","birth":"1987","father":"2","mother":"2s"},
+  {"id":"8","name":"Bùi Văn Khánh","gender":"m","birth":"10/7/1987","father":"2","mother":"2s","order":2,"spouses":["8s"]},
   {"id":"8s","name":"Phùng Thị Hà","gender":"f","birth":"1993","spouses":["8"]},
   {"id":"11","name":"Bùi Văn Thắng","gender":"m","birth":"12/6/1987","father":"3","mother":"3s","alias":"Dược","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["11s"]},
   {"id":"11s","name":"Bùi Thị Hiếu","gender":"f","birth":"12/01/1987","spouses":["11"],"order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"- Nơi sinh: Đồng Nang, Đông Bắc, Hòa Bình (Thôn Dạnh, xã Mường Động, tỉnh Phú Thọ)","father":"pmxi9qzfr618f","mother":"pmxi9qzfrpjgo"},
