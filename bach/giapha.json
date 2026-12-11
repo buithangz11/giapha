@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796975678526,
+ "updated": 1796975688874,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"]},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -77,6 +77,7 @@
   {"id":"pmxiovc3b4ni","name":"Lê Thị Liễu","gender":"f","home":"Quảng Ninh","spouses":["pmxiou9r1zf8"]},
   {"id":"pmxiovq0phwh","name":"Bạch Thị Hảo","gender":"f","birth":"1980","father":"pmxiou9r1zf8","mother":"pmxiov0wnw34","order":1},
   {"id":"pmxiowb8itau","name":"Đinh Thanh Thế","gender":"m","spouses":["pmxiovq0phwh"]},
-  {"id":"pmxiowswkccw","name":"Đinh Thế Hưng","gender":"m","father":"pmxiowb8itau","mother":"pmxiovq0phwh"}
+  {"id":"pmxiowswkccw","name":"Đinh Thế Hưng","gender":"m","father":"pmxiowb8itau","mother":"pmxiovq0phwh"},
+  {"id":"pmxiox7zhet7","name":"Đinh Thế Khánh","gender":"m","father":"pmxiowb8itau","mother":"pmxiovq0phwh"}
  ]
 }
