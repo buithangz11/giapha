@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796971524143,
+ "updated": 1796971603106,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -18,6 +18,6 @@
   {"id":"b1791269585350","name":"Bùi Thảo Hiền","gender":"f","birth":"19/5/2013","father":"b1791269565412","mother":"b1791269565412s"},
   {"id":"b1791269597517","name":"Bùi Gia Huy","gender":"m","birth":"2019","father":"b1791269565412","mother":"b1791269565412s"},
   {"id":"bpmxhk5f772ik","name":"Bùi Thanh Hằng","gender":"f","birth":"15/11/2026","father":"b11","mother":"b11s","order":2},
-  {"id":"pmximfz9q8ui","name":"Bùi Thị Thịnh","gender":"f","birth":"1935","dead":true,"death":"2026","spouses":["bach1"]}
+  {"id":"pmximfz9q8ui","name":"Bùi Thị Thịnh","gender":"f","birth":"10/10/1935","dead":true,"death":"2025","spouses":["bach1"],"bio":"Từ trần hồi 21h10"}
  ]
 }
