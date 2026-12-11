@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796977936192,
+ "updated": 1796977963039,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -130,7 +130,7 @@
   {"id":"pmxipvvrms23","name":"Bạch Thị Phau","gender":"f","spouses":["pmxipvfy0rp1"]},
   {"id":"pmxipw5225r7","name":"Bạch Thị Thương","gender":"f","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":2},
   {"id":"pmxipwdzfrgc","name":"Bạch Công Thượng","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":3},
-  {"id":"pmxipwvphrp7","name":"Bạch Thị Xon","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":4},
+  {"id":"pmxipwvphrp7","name":"Bạch Thị Xon","gender":"f","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":4},
   {"id":"pmxiq73br8mt","name":"Bạch Công Soạn","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":5},
   {"id":"pmxiq7ajkbn5","name":"Bạch Công Gọn","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":6},
   {"id":"pmxiq7gz58qy","name":"Bạch Thị Mai","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":7},
@@ -141,6 +141,8 @@
   {"id":"pmxiq8g97408","name":"Bùi Văn Hồng","gender":"m","spouses":["pmxipw5225r7"]},
   {"id":"pmxiq8svgl8r","name":"Bùi Văn Hải","gender":"m","father":"pmxiq8g97408","mother":"pmxipw5225r7","order":1},
   {"id":"pmxiq9a0u6dz","name":"Bạch Công Hanh","gender":"m","father":"pmxipwdzfrgc","order":1},
-  {"id":"pmxiq9ew6f4y","name":"Bùi Thị Liển","gender":"f","spouses":["pmxipwdzfrgc"]}
+  {"id":"pmxiq9ew6f4y","name":"Bùi Thị Liển","gender":"f","spouses":["pmxipwdzfrgc"]},
+  {"id":"pmxiq9lhyg8p","name":"Bùi Văn Tuân","gender":"m","father":"pmxipwvphrp7"},
+  {"id":"pmxiq9zhbqb4","name":"Bùi Văn Thân","gender":"m","dead":true,"spouses":["pmxipwvphrp7"]}
  ]
 }
