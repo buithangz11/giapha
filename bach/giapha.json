@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796978012103,
+ "updated": 1796978029426,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -133,7 +133,7 @@
   {"id":"pmxipwvphrp7","name":"Bạch Thị Xon","gender":"f","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":4},
   {"id":"pmxiq73br8mt","name":"Bạch Công Soạn","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":5},
   {"id":"pmxiq7ajkbn5","name":"Bạch Công Gọn","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":6},
-  {"id":"pmxiq7gz58qy","name":"Bạch Thị Mai","gender":"m","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":7},
+  {"id":"pmxiq7gz58qy","name":"Bạch Thị Mai","gender":"f","father":"pmxipvfy0rp1","mother":"pmxipvvrms23","order":7},
   {"id":"pmxiq7okxym1","name":"Bùi Thị Thoa","gender":"f","spouses":["pmxipvo0xw88"]},
   {"id":"pmxiq7u2ij6z","name":"Bạch Công Thành","gender":"m","father":"pmxipvo0xw88","mother":"pmxiq7okxym1","order":1},
   {"id":"pmxiq80maq0z","name":"Bạch Công Tâm","gender":"m","father":"pmxipvo0xw88","mother":"pmxiq7okxym1","order":2},
@@ -147,6 +147,7 @@
   {"id":"pmxiqa8ncckz","name":"Bùi Thị Sen","gender":"f","spouses":["pmxiq73br8mt"]},
   {"id":"pmxiqafvs2ri","name":"Bạch Thị Phương","gender":"m","father":"pmxiq73br8mt","mother":"pmxiqa8ncckz"},
   {"id":"pmxiqasy1zvz","name":"Bùi Thị Nậu","gender":"f","spouses":["pmxiq7ajkbn5"]},
-  {"id":"pmxiqazptdst","name":"Bạch Thị Nhung","gender":"m","father":"pmxiq7ajkbn5","mother":"pmxiqasy1zvz"}
+  {"id":"pmxiqazptdst","name":"Bạch Thị Nhung","gender":"m","father":"pmxiq7ajkbn5","mother":"pmxiqasy1zvz"},
+  {"id":"pmxiqbeojd80","name":"Bạch Công Hiếu","gender":"m","spouses":["pmxiq7gz58qy"]}
  ]
 }
