@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796978629455,
+ "updated": 1796978645289,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -168,6 +168,8 @@
   {"id":"pmxiqniur0zs","name":"Bùi Thị Quỳnh","gender":"f","spouses":["pmxiql05h8f1"]},
   {"id":"pmxiqnp8j3xn","name":"Bạch Công Lộc","gender":"m","father":"pmxiql05h8f1","mother":"pmxiqniur0zs","order":2},
   {"id":"pmxiqnzng1gh","name":"Bùi Văn Huy","gender":"m","spouses":["pmxiql6utzwv"]},
-  {"id":"pmxiqo9t132a","name":"Bùi Thị Linh","gender":"f","father":"pmxiqnzng1gh","mother":"pmxiql6utzwv"}
+  {"id":"pmxiqo9t132a","name":"Bùi Thị Linh","gender":"f","father":"pmxiqnzng1gh","mother":"pmxiql6utzwv"},
+  {"id":"pmxiqogwec75","name":"Bùi Thị Thoa","gender":"f","spouses":["pmxiqllpi32p"]},
+  {"id":"pmxiqom1q4bl","name":"Bạch Công Long","gender":"m","father":"pmxiqllpi32p","mother":"pmxiqogwec75","order":1}
  ]
 }
