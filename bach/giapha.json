@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796976460156,
+ "updated": 1796977210394,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -112,7 +112,7 @@
   {"id":"pmxip830xzx8","name":"Bạch Thị Chiên","gender":"f","father":"pmxip7gm0qgy","mother":"pmxiozpjfli4","order":3},
   {"id":"pmxip8kazr5r","name":"Bạch Công Bích","gender":"m","father":"pmxip7gm0qgy","mother":"pmxiozpjfli4","order":4},
   {"id":"pmxipaxgamyw","name":"Bạch Thị Lon","gender":"f","father":"pmxip7gm0qgy","mother":"pmxiozpjfli4","order":5},
-  {"id":"pmxipb80aqzm","name":"Bạch Công Minh","gender":"m","father":"pmxip7gm0qgy","mother":"pmxiozpjfli4","order":6},
+  {"id":"pmxipb80aqzm","name":"Bạch Công Mịnh","gender":"m","father":"pmxip7gm0qgy","mother":"pmxiozpjfli4","order":6},
   {"id":"pmxipbnpnihd","name":"Bạch Công Đình","gender":"m","spouses":["pmxip72yffm0"]},
   {"id":"pmxipbvakm6v","name":"Bạch Thị Danh","gender":"m","father":"pmxipbnpnihd","mother":"pmxip72yffm0","order":1},
   {"id":"pmxipc1s58hm","name":"Bạch Thị Diệu","gender":"m","father":"pmxipbnpnihd","mother":"pmxip72yffm0","order":2},
@@ -120,6 +120,7 @@
   {"id":"pmxipck7yikv","name":"Bùi Thị Năm","gender":"f","spouses":["pmxip7tkhn01"]},
   {"id":"pmxipcvynqi5","name":"Bạch Thị Nguyệt","gender":"m","birth":"1988","father":"pmxip7tkhn01","mother":"pmxipck7yikv","order":1},
   {"id":"pmxipd2f3se8","name":"Bùi Thị N","gender":"m","father":"pmxip7tkhn01","mother":"pmxipck7yikv"},
-  {"id":"pmxipdruh4zi","name":"Bạch Công Chung","gender":"m","father":"pmxip8kazr5r"}
+  {"id":"pmxipdruh4zi","name":"Bạch Công Chung","gender":"m","father":"pmxip8kazr5r"},
+  {"id":"pmxiptot1mbl","name":"Bùi Văn Đại","gender":"m","mother":"pmxipaxgamyw"}
  ]
 }
