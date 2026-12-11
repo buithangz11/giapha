@@ -335,6 +335,10 @@ function h(tag,...a){const[t,...c]=tag.split('.');const e=document.createElement
 function s(tag,...a){const[t,...c]=tag.split('.');const e=document.createElementNS('http://www.w3.org/2000/svg',t);if(c.length)e.setAttribute('class',c.join(' '));return fill(e,a)}
 const bodau=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const nam=t=>{const m=/\d{4}/.exec(t||'');return m?+m[0]:null};
+// ngày sinh dạng 1987, 6/1987, 12/6/1987 -> [năm, tháng, ngày]
+const ngay=t=>{t=t||'';let m;if(m=/(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})/.exec(t))return[+m[3],+m[2],+m[1]];if(m=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t))return[+m[1],+m[2],+m[3]];if(m=/(\d{1,2})[\/.\- ](\d{4})/.exec(t))return[+m[2],+m[1]];return nam(t)?[nam(t)]:[]};
+// âm: x sinh trước; dương: x sinh sau; 0: chưa đủ ngày tháng để biết
+const soSinh=(x,y)=>{const a=ngay(x.birth),b=ngay(y.birth);for(let i=0;i<3;i++){if(!a[i]||!b[i])return 0;if(a[i]!==b[i])return a[i]-b[i]}return 0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let toastT;function toast(t,ms=3500){const e=$('#toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}e.classList.add('hien');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('hien'),ms)}
 function taive(ten,blob){const a=h('a',{href:URL.createObjectURL(blob),download:ten});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -392,11 +396,10 @@ let P=new Map(),K=new Map(),SP=new Map(),GEN=new Map(),INLAW=new Set(),TOP=null,
 function thuTu(a,b){
   const x=P.get(a),y=P.get(b);
   if(x.order&&y.order&&x.order!==y.order)return x.order-y.order;
-  const nx=nam(x.birth),ny=nam(y.birth);
-  if(nx&&ny&&nx!==ny)return nx-ny;
+  const ss=soSinh(x,y);if(ss)return ss;
   return data.people.indexOf(x)-data.people.indexOf(y);
 }
-const roThuTu=(a,b)=>{const x=P.get(a),y=P.get(b);return!!((x.order&&y.order&&x.order!==y.order)||(nam(x.birth)&&nam(y.birth)&&nam(x.birth)!==nam(y.birth)))};
+
 const TO_NOI='Tổ nội';
 // người mà id là bố hoặc mẹ: cụ Nhị (bên nội) hoặc cụ Bàn (bên ngoại)
 const sinhRa=id=>[data.root,...vc(data.root)].find(x=>P.has(x)&&(P.get(x).father===id||P.get(x).mother===id));
@@ -432,8 +435,8 @@ const vc=id=>SP.get(id)||[];
 const con=id=>K.get(id)||[];
 const anhem=id=>{const p=P.get(id);return[...new Set([...con(p.father),...con(p.mother)])].filter(x=>x!==id).sort(thuTu)};
 function namText(p){const dead=p.dead||p.death;
-  if(dead)return p.birth||p.death?`${p.birth||'?'} – ${p.death||'?'}`:'đã mất';
-  return p.birth?`sinh ${p.birth}`:''}
+  if(dead)return p.birth||p.death?`${nam(p.birth)||p.birth||'?'} – ${nam(p.death)||p.death||'?'}`:'đã mất';
+  return p.birth?`sinh ${nam(p.birth)||p.birth}`:''}
 function vaiText(id){
   const p=P.get(id),out=[];
   if(doiText(id))out.push(doiText(id));
@@ -504,10 +507,15 @@ function kiemTra(){
   return L;
 }
 
-/* ============ XƯNG HÔ (theo lối miền Bắc) ============ */
+/* ============ XƯNG HÔ (theo phong tục người Mường: cùng hàng thì ai sinh trước là anh, chị, không kể con nhà anh hay con nhà em) ============ */
 const XH=(()=>{
   function len(id){const m=new Map([[id,[id]]]),q=[id];while(q.length){const c=q.shift(),p=P.get(c);for(const a of[p.father,p.mother])if(a&&P.has(a)&&!m.has(a)){m.set(a,[...m.get(c),a]);q.push(a)}}return m}
-  let ro=true;
+  let thieu=null,doan=true,ghi='';
+  function truoc(x,y){ // x sinh trước y?
+    const p=P.get(x),q=P.get(y),ruot=(p.father&&p.father===q.father)||(p.mother&&p.mother===q.mother);
+    if(ruot&&p.order&&q.order&&p.order!==q.order)return p.order<q.order;
+    const c=soSinh(p,q);if(c)return c<0;
+    thieu=[x,y];return doan}
   function mau(a,b){const A=len(a),B=len(b);let best=null;
     for(const[k,pa]of A){const pb=B.get(k);if(pb&&(!best||pa.length+pb.length<best.n))best={n:pa.length+pb.length,pa,pb}}
     return best?goi(best.pa,best.pb):null}
@@ -521,12 +529,14 @@ const XH=(()=>{
     if(da===0){
       if(db===1)return m?'con trai':'con gái';
       return db===2?'cháu'+(gt(pb[1])==='m'?' nội':' ngoại'):db===3?'chắt':db===4?'chút':`hậu duệ cách ${db} đời`}
-    const sa=pa[da-1],sb=pb[db-1],tren=thuTu(sb,sa)<0,df=da-db;
-    if(df>-1&&df<3&&!roThuTu(sa,sb))ro=false;
-    if(df===0){if(da===1)return tren?(m?'anh trai':'chị gái'):(m?'em trai':'em gái');return(tren?(m?'anh':'chị'):'em')+' họ'}
-    const xa=db>1?' họ':'';
-    if(df===1){if(tren)return'bác'+xa;return(gt(pa[1])==='m'?(m?'chú':'cô'):(m?'cậu':'dì'))+xa}
-    if(df===2){if(tren)return(m?'ông bác':'bà bác')+xa;return(gt(pa[2])==='m'?(m?'ông chú':'bà cô'):(m?'ông cậu':'bà dì'))+xa}
+    const df=da-db,xa=db>1?' họ':'';
+    if(df===0){
+      const tren=truoc(B,pa[0]);
+      if(da===1)return tren?(m?'anh trai':'chị gái'):(m?'em trai':'em gái');
+      ghi=tren?'sinh trước nên là vai trên':'sinh sau nên là vai em';
+      return(tren?(m?'anh':'chị'):(m?'chú':'cô'))+' họ'}
+    if(df===1){if(truoc(B,pa[1]))return'bác'+xa;return(gt(pa[1])==='m'?(m?'chú':'cô'):(m?'cậu':'dì'))+xa}
+    if(df===2){if(truoc(B,pa[2]))return(m?'ông bác':'bà bác')+xa;return(gt(pa[2])==='m'?(m?'ông chú':'bà cô'):(m?'ông cậu':'bà dì'))+xa}
     if(df===3)return(m?'cụ ông':'cụ bà')+xa;
     if(df>3)return(m?'kỵ ông':'kỵ bà')+xa;
     const xb=da>1?' họ':'';
@@ -534,7 +544,7 @@ const XH=(()=>{
   }
   function vcCua(t,g){ // vợ/chồng của người mà A gọi là t ; g = giới của người đó
     const ho=/ họ$/.test(t)?' họ':'',c=t.replace(/ họ$/,''),f=g==='f';
-    const m={'bố':'mẹ kế','mẹ':'bố dượng','bác':'bác','chú':'thím','cô':'chú (chồng cô)','cậu':'mợ','dì':'chú (chồng dì)','anh trai':'chị dâu','anh':'chị dâu','chị gái':'anh rể','chị':'anh rể','em trai':'em dâu','em gái':'em rể','em':f?'em dâu':'em rể','con trai':'con dâu','con gái':'con rể','ông bác':'bà bác','bà bác':'ông bác','ông chú':'bà thím','bà cô':'ông dượng','ông cậu':'bà mợ','bà dì':'ông dượng'};
+    const m={'bố':'mẹ kế','mẹ':'bố dượng','bác':'bác','chú':'thím','cô':'dượng','cậu':'mợ','dì':'cậu','anh trai':'chị dâu','anh':'chị dâu','chị gái':'anh rể','chị':'anh rể','em trai':'em dâu','em gái':'em rể','em':f?'em dâu':'em rể','con trai':'con dâu','con gái':'con rể','ông bác':'bà bác','bà bác':'ông bác','ông chú':'bà thím','bà cô':'ông dượng','ông cậu':'bà mợ','bà dì':'ông cậu'};
     if(m[c])return m[c]+ho;
     if(c.startsWith('cụ ông'))return'cụ bà'+c.slice(6)+ho;if(c.startsWith('cụ bà'))return'cụ ông'+c.slice(5)+ho;
     if(c.startsWith('kỵ ông'))return'kỵ bà'+ho;if(c.startsWith('kỵ bà'))return'kỵ ông'+ho;
@@ -556,7 +566,11 @@ const XH=(()=>{
     for(const x of vc(a))for(const y of vc(b)){if(x===y)continue;t=mau(x,y);if(t)return ben(vcCua(t,gt(b)),gt(x))}
     return null;
   }
-  return(a,b)=>{ro=true;const t=tim(a,b);return t?{t,ro}:null};
+  return(a,b)=>{
+    thieu=null;ghi='';doan=true;const t=tim(a,b);if(!t)return null;
+    const th=thieu,gh=mau(a,b)&&ghi;
+    if(th){doan=false;const t2=tim(a,b);if(t2!==t)return{t:t+' hoặc '+t2,thieu:th,ghi:''}}
+    return{t,thieu:null,ghi:gh||''}};
 })();
 
 /* ============ GITHUB ============ */
@@ -1032,6 +1046,7 @@ function neNgoai(){ // đẩy cây sang để bảng thông tin không che ngư�
   else{const m=view.y+(u.y+u.h)*view.k-r.height*.3;if(m>0)view.y-=m}
   apView();
 }
+const chuaRo=([a,b])=>`Chưa biết ${ten(a)} hay ${ten(b)} sinh trước. Ghi thêm ngày tháng sinh của hai người để biết chắc.`;
 function vePanel(){
   const el=$('#panel');if(!sel||!P.has(sel)){el.hidden=true;return}
   const id=sel,p=P.get(id),link=x=>h('button.chu',{onclick:()=>tab==='tree'?chon(x,{den:true}):chon(x)},ten(x));
@@ -1045,7 +1060,7 @@ function vePanel(){
   const ae=anhem(id);row('Anh chị em',ae.length?ul(ae):null);
   row('Nơi ở',p.home);row('Mộ phần',p.burial);row('Ghi chép',p.bio,'pre');
   let goi='';
-  if(toi&&P.has(toi)&&toi!==id){const x=XH(toi,id);if(x)goi=h('p.goi',`${ten(toi)} gọi là `,h('b',x.t))}
+  if(toi&&P.has(toi)&&toi!==id){const x=XH(toi,id);if(x)goi=h('p.goi',`${ten(toi)} gọi là `,h('b',x.t),x.ghi?h('span',{style:'color:var(--muc2)'},` (${x.ghi})`):'',x.thieu?h('div',{style:'font-size:14px;color:var(--muc2)'},chuaRo(x.thieu)):'')}
   el.replaceChildren(h('button.dong',{'aria-label':'Đóng',onclick:()=>chon(null)},'×'),
     p.photo?h('img.anh',{src:anhSrc(p),alt:'Ảnh '+p.name,onerror:anhLoi(p,'src')}):'',
     h('h2',p.name),h('p.vai',vaiText(id)),goi,
@@ -1076,7 +1091,7 @@ function form(id,mau={}){
   let cha=p.father||null,me=p.mother||null,vcs=id?[...vc(id)]:[...(mau.spouses||[])],anh=p.photo||'';
   const I=(k,pl)=>h('input',{value:p[k]||'',placeholder:pl||''});
   const name=I('name','Bùi Văn …');name.required=true;name.maxLength=80;
-  const alias=I('alias','Tự, hiệu, tên thường gọi'),birth=I('birth','1960 hoặc 12/3/1960'),death=I('death','Năm mất'),home=I('home'),burial=I('burial'),
+  const alias=I('alias','Tự, hiệu, tên thường gọi'),birth=I('birth','12/3/1960 hoặc 1960'),death=I('death','Năm mất'),home=I('home'),burial=I('burial'),
     order=h('input',{type:'number',min:1,max:30,value:p.order||'',placeholder:'1 là con cả'}),bio=h('textarea',{rows:4,value:p.bio||''});
   const rN=h('input',{type:'radio',name:'gt',checked:p.gender!=='f'}),rF=h('input',{type:'radio',name:'gt',checked:p.gender==='f'});
   const dead=h('input',{type:'checkbox',checked:!!(p.dead||p.death),onchange:()=>md.hidden=!dead.checked}),vf=h('input',{type:'checkbox',checked:!!p.verify});
@@ -1119,7 +1134,7 @@ function form(id,mau={}){
   hop(id?'Sửa thông tin':mau.laCha?'Thêm bố của '+ten(mau.laCha):mau.laMe?'Thêm mẹ của '+ten(mau.laMe):mau.spouses?(p.gender==='f'?'Thêm vợ của ':'Thêm chồng của ')+ten(mau.spouses[0]):conMoi?'Thêm con của '+ten(mau.father||mau.mother):'Thêm người',
     h('div.f',h('label.ca','Họ và tên',name),
       h('div.ca.rd',h('label',rN,'Nam'),h('label',rF,'Nữ'),h('label',dead,'Đã mất')),
-      h('label','Năm sinh',birth),h('label','Là con thứ mấy',order),md,
+      h('label','Ngày sinh hoặc năm sinh',birth),h('label','Là con thứ mấy',order),md,
       laQH?'':h('div.lb','Bố',picker({value:cha,placeholder:'Gõ họ tên bố',label:'Bố',moi:true,loc:x=>!cam.has(x)&&P.get(x).gender==='m',onpick:x=>cha=x})),
       laQH?'':h('div.lb','Mẹ',picker({value:me,placeholder:'Gõ họ tên mẹ',label:'Mẹ',moi:true,loc:x=>!cam.has(x)&&P.get(x).gender==='f',onpick:x=>me=x})),
       laQH?'':h('div.lb.ca','Vợ hoặc chồng',vcBox),
@@ -1216,9 +1231,10 @@ function veKin(){
     const a=XH(xa,xb),b=XH(xb,xa);
     if(!a||!b){dap.replaceChildren(h('p','Chưa tìm thấy mối liên hệ giữa hai người trong gia phả.'));return}
     if(xa===xb){dap.replaceChildren(h('p','Đây là cùng một người.'));return}
-    dap.replaceChildren(h('p',`${ten(xa)} gọi ${ten(xb)} là`,h('b',a.t)),h('p',`${ten(xb)} gọi ${ten(xa)} là`,h('b',b.t)),a.ro&&b.ro?'':h('div.canh','Chưa rõ ai là anh, ai là em trong hai nhánh này, nên kết quả có thể sai. Hãy bổ sung năm sinh hoặc thứ tự con.'));
+    const o=(x,y,k)=>h('p',`${ten(x)} gọi ${ten(y)} là`,h('b',k.t),k.ghi?h('span',{style:'color:var(--muc2);font-size:15px'},ten(y)+' '+k.ghi):''),th=a.thieu||b.thieu;
+    dap.replaceChildren(o(xa,xb,a),o(xb,xa,b),th?h('div.canh',chuaRo(th)):'');
   };
-  $('#v-kin').replaceChildren(h('div.trang',h('h2','Xưng hô'),h('p.mo','Hai người trong họ gọi nhau thế nào, theo lối gọi miền Bắc.'),h('div.hoi',h('div',h('label','Người thứ nhất'),picker({value:xa,label:'Người thứ nhất',onpick:x=>{xa=x;ve()}})),h('div',h('label','Người thứ hai'),picker({value:xb,label:'Người thứ hai',onpick:x=>{xb=x;ve()}}))),dap));ve();
+  $('#v-kin').replaceChildren(h('div.trang',h('h2','Xưng hô'),h('p.mo','Theo phong tục người Mường: người cùng hàng, ai sinh trước thì là anh, chị, không kể con nhà anh hay con nhà em.'),h('div.hoi',h('div',h('label','Người thứ nhất'),picker({value:xa,label:'Người thứ nhất',onpick:x=>{xa=x;ve()}})),h('div',h('label','Người thứ hai'),picker({value:xb,label:'Người thứ hai',onpick:x=>{xb=x;ve()}}))),dap));ve();
 }
 
 /* ============ KHUNG ============ */
