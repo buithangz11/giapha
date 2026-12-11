@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1796910377025,
+ "updated": 1796950203216,
  "people": [
   {"id":"pf","name":"Bùi Phúc Nghiêm","gender":"m","alias":"Thuần Hậu","birth":"1868","death":"1935","dead":true,"gio":{"d":10,"m":2}},
   {"id":"pm","name":"Nguyễn Thị Lành","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -24,7 +24,7 @@
   {"id":"8","name":"Bùi Văn Khánh","gender":"m","birth":"1987","father":"2","mother":"2s"},
   {"id":"8s","name":"Phùng Thị Hà","gender":"f","birth":"1993","spouses":["8"]},
   {"id":"11","name":"Bùi Văn Thắng","gender":"m","birth":"12/6/1987","father":"3","mother":"3s","alias":"Dược","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["11s"]},
-  {"id":"11s","name":"Bùi Thị Hiếu","gender":"f","birth":"12/01/1987","spouses":["11"],"order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"- Nơi sinh: Đồng Nang, Đông Bắc, Hòa Bình (Thôn Dạnh, xã Mường Động, tỉnh Phú Thọ)"},
+  {"id":"11s","name":"Bùi Thị Hiếu","gender":"f","birth":"12/01/1987","spouses":["11"],"order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"- Nơi sinh: Đồng Nang, Đông Bắc, Hòa Bình (Thôn Dạnh, xã Mường Động, tỉnh Phú Thọ)","father":"pmxi9qzfr618f","mother":"pmxi9qzfrpjgo"},
   {"id":"12","name":"Bùi Thu Phương","gender":"f","birth":"21/10/2012","father":"11","mother":"11s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ"},
   {"id":"anc_child_1","name":"Bùi Văn Nhất","gender":"m","alias":"Bác Cả Của Cụ Nhị","birth":"1932","death":"2010","dead":true,"gio":{"d":5,"m":6},"bio":"Nhánh của Bác Nhất (anh trai Cụ Nhị).","father":"pf","mother":"pm"},
   {"id":"anc_child_1s","name":"Nguyễn Thị Đào","gender":"f","birth":"1935","spouses":["anc_child_1"]},
@@ -71,6 +71,8 @@
   {"id":"pmxhkfeijd05","name":"Bùi Văn","gender":"m","birth":"2021","father":"6","mother":"6s","order":2},
   {"id":"pmxhlwp9hy9g","name":"Bùi Văn Thành","gender":"m","birth":"1995","dead":true,"death":"2019","father":"4","mother":"4s","order":2},
   {"id":"pmxhlxfutqx0","name":"Bùi Văn Đạt","gender":"m","birth":"2015","father":"id_1791273747578","mother":"id_1791273747578s","order":1},
-  {"id":"pmxhlxp5h0iq","name":"Bùi Thị","gender":"m","birth":"2020","father":"id_1791273747578","mother":"id_1791273747578s","order":2}
+  {"id":"pmxhlxp5h0iq","name":"Bùi Thị","gender":"m","birth":"2020","father":"id_1791273747578","mother":"id_1791273747578s","order":2},
+  {"id":"pmxi9qzfr618f","name":"Bùi Văn Bình","gender":"m"},
+  {"id":"pmxi9qzfrpjgo","name":"Bùi Thị Châu","gender":"f"}
  ]
 }
