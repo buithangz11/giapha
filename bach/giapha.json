@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796975893364,
+ "updated": 1796975912700,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -86,6 +86,7 @@
   {"id":"pmxiozflueu3","name":"Bạch Thị Ồn","gender":"f","father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":1,"dead":true,"spouses":["pmxip0y1b1ku"]},
   {"id":"pmxiozpjfli4","name":"Bạch Thị Ào","gender":"f","father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":2},
   {"id":"pmxip0y1b1ku","name":"Bùi Ngọc Tấn","gender":"m","dead":true,"spouses":["pmxiozflueu3"]},
-  {"id":"pmxip1cn39af","name":"Bùi Thị Rức","gender":"f","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":1}
+  {"id":"pmxip1cn39af","name":"Bùi Thị Rức","gender":"f","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":1},
+  {"id":"pmxip21kiald","name":"Bùi Khắc Sực","gender":"m","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":2}
  ]
 }
