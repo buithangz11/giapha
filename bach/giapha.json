@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796975335111,
+ "updated": 1796975345257,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -67,6 +67,7 @@
   {"id":"pmxioou9qyiq","name":"Bùi Văn Q","gender":"m","father":"pmxiood7pkyx","mother":"pmxioneuanfm"},
   {"id":"pmxiop3zbzao","name":"Bùi Văn Hoàng","gender":"m","spouses":["pmxiont3gjza"]},
   {"id":"pmxiopdog3wt","name":"Bùi Văn Huy","gender":"m","birth":"199","father":"pmxiop3zbzao","mother":"pmxiont3gjza","order":1},
-  {"id":"pmxiopnx4ex6","name":"Bùi Văn Hiếu","gender":"m","father":"pmxiop3zbzao","mother":"pmxiont3gjza"}
+  {"id":"pmxiopnx4ex6","name":"Bùi Văn Hiếu","gender":"m","father":"pmxiop3zbzao","mother":"pmxiont3gjza"},
+  {"id":"pmxiopuah6ce","name":"Bùi Thị","gender":"m","father":"pmxiopdog3wt"}
  ]
 }
