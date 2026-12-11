@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796975947420,
+ "updated": 1796975962905,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -90,6 +90,7 @@
   {"id":"pmxip21kiald","name":"Bùi Khắc Sực","gender":"m","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":2},
   {"id":"pmxip29pulau","name":"Bùi Văn Sử","gender":"m","dead":true,"father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":3},
   {"id":"pmxip2h6r43c","name":"Bùi Văn Tiện","gender":"m","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":4},
-  {"id":"pmxip2s7h2fi","name":"Đinh Công Tô","gender":"m","spouses":["pmxip1cn39af"]}
+  {"id":"pmxip2s7h2fi","name":"Đinh Công Tô","gender":"m","spouses":["pmxip1cn39af"]},
+  {"id":"pmxip345xfd1","name":"Đinh Công Nhu","gender":"m","father":"pmxip2s7h2fi","mother":"pmxip1cn39af","order":1}
  ]
 }
