@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796976148194,
+ "updated": 1796976172498,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -84,7 +84,7 @@
   {"id":"pmxioxz8fb0q","name":"Bạch Thị Hoài","gender":"f","father":"pmxiou9r1zf8","mother":"pmxiovc3b4ni"},
   {"id":"pmxioy7jj0ps","name":"Bạch Mai Hiệp","gender":"m","father":"pmxiou9r1zf8","mother":"pmxiovc3b4ni"},
   {"id":"pmxiozflueu3","name":"Bạch Thị Ồn","gender":"f","father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":1,"dead":true,"spouses":["pmxip0y1b1ku"]},
-  {"id":"pmxiozpjfli4","name":"Bạch Thị Ào","gender":"f","father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":2},
+  {"id":"pmxiozpjfli4","name":"Bạch Thị Ào","gender":"f","father":"pmxioku9g45o","mother":"pmxiol0hho6x","order":2,"dead":true,"spouses":["pmxip7gm0qgy"]},
   {"id":"pmxip0y1b1ku","name":"Bùi Ngọc Tấn","gender":"m","dead":true,"spouses":["pmxiozflueu3"]},
   {"id":"pmxip1cn39af","name":"Bùi Thị Rức","gender":"f","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":1},
   {"id":"pmxip21kiald","name":"Bùi Khắc Sực","gender":"m","father":"pmxip0y1b1ku","mother":"pmxiozflueu3","order":2},
@@ -106,6 +106,7 @@
   {"id":"pmxip5rcz5ly","name":"Bùi Thị Thời","gender":"f","spouses":["pmxip2h6r43c"]},
   {"id":"pmxip6bktshy","name":"Bùi Văn Toàn","gender":"m","birth":"1987","father":"pmxip2h6r43c","mother":"pmxip5rcz5ly","order":1},
   {"id":"pmxip6l0umpn","name":"Bùi Thị Mừng","gender":"m","birth":"1991","father":"pmxip2h6r43c","mother":"pmxip5rcz5ly","order":2},
-  {"id":"pmxip72yffm0","name":"Bạch Thị Nhung","gender":"f","mother":"pmxiozpjfli4"}
+  {"id":"pmxip72yffm0","name":"Bạch Thị Nhung","gender":"f","mother":"pmxiozpjfli4","order":1},
+  {"id":"pmxip7gm0qgy","name":"Bạch Công Thặng","gender":"m","dead":true,"spouses":["pmxiozpjfli4"]}
  ]
 }
