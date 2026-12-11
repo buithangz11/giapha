@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796974128165,
+ "updated": 1796974141731,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -33,6 +33,7 @@
   {"id":"pmxinyyoh19n","name":"Bạch Công Cơ","gender":"m","birth":"1959","spouses":["pmxin6fqt8in"]},
   {"id":"pmxinz6uh77h","name":"Bạch Thị Ngọc Quyên","gender":"f","birth":"1983","father":"pmxinyyoh19n","mother":"pmxin6fqt8in","order":1},
   {"id":"pmxinzf4in70","name":"Bạch Thị Quỳnh","gender":"f","birth":"1988","father":"pmxinyyoh19n","mother":"pmxin6fqt8in","order":2},
-  {"id":"pmxinzsm4awj","name":"Bạch Công Quý","gender":"m","birth":"1992","father":"pmxinyyoh19n","mother":"pmxin6fqt8in"}
+  {"id":"pmxinzsm4awj","name":"Bạch Công Quý","gender":"m","birth":"1992","father":"pmxinyyoh19n","mother":"pmxin6fqt8in"},
+  {"id":"pmxio02r8mns","name":"Bùi Văn Quảng","gender":"m","birth":"1980","spouses":["pmxinz6uh77h"]}
  ]
 }
