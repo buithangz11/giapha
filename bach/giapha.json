@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796974259989,
+ "updated": 1796974271747,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"1934"},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -43,6 +43,7 @@
   {"id":"pmxio1rgx58c","name":"Bùi Văn","gender":"m","birth":"1968","dead":true,"spouses":["pmxin6z06bjm"]},
   {"id":"pmxio23iqlyn","name":"Bùi Thị Thanh","gender":"m","alias":"Thạnh","birth":"1989","father":"pmxio1rgx58c","mother":"pmxin6z06bjm","order":1},
   {"id":"pmxio2boybvv","name":"Bùi Văn Thuận","gender":"m","birth":"1991","father":"pmxio1rgx58c","mother":"pmxin6z06bjm","order":2},
-  {"id":"pmxio2marpyq","name":"Bùi Hàdsfsdf","gender":"f","father":"pmxio2boybvv"}
+  {"id":"pmxio2marpyq","name":"Bùi Hàdsfsdf","gender":"f","father":"pmxio2boybvv"},
+  {"id":"pmxio2vdotbt","name":"Bùi Hải Ly","gender":"f","birth":"2000","spouses":["pmxio2boybvv"]}
  ]
 }
