@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134962528,
+ "updated": 1797137780326,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -27,8 +27,6 @@
   {"id":"11s","name":"Bùi Thị Hiếu","gender":"f","birth":"12/01/1987","spouses":["11"],"order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"- Nơi sinh: Đồng Nang, Đông Bắc, Hòa Bình (Thôn Dạnh, xã Mường Động, tỉnh Phú Thọ)","father":"pmxi9qzfr618f","mother":"pmxi9qzfrpjgo"},
   {"id":"12","name":"Bùi Thu Phương","gender":"f","birth":"21/10/2012","father":"11","mother":"11s","order":1,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"giờ sinh 5h chiều, 7/9 âm lịch"},
   {"id":"anc_child_1","name":"Bùi Văn Hậu","gender":"m","dead":true,"gio":{"d":5,"m":6},"bio":"Nhánh của Bác Nhất (anh trai Cụ Nhị).","father":"pf","mother":"pm","order":3},
-  {"id":"anc_subchild_1s","name":"Trần Thị Mai","gender":"f","birth":"1965"},
-  {"id":"anc_child_2s","name":"Lê Văn Tự","gender":"m","birth":"1940"},
   {"id":"id_1791269565412","name":"Bùi Văn Dũng","gender":"m","birth":"12/11/1990","bio":"Ngày đẻ 17/11/1990, 1/10 âm lịch, là giáo viên cấp 3 THPT Cao Phong","father":"3","mother":"3s","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["id_1791269565412s"]},
   {"id":"id_1791269565412s","name":"Bạch Thị Diệu Hanh","gender":"f","birth":"1990","spouses":["id_1791269565412"]},
   {"id":"id_1791269585350","name":"Bùi Thảo Hiền","gender":"f","birth":"19/5/2013","father":"id_1791269565412","mother":"id_1791269565412s","bio":"13h 30 chiều ngày 10/4 âm lịch"},
