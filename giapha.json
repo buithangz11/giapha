@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134809841,
+ "updated": 1797134858174,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -167,7 +167,7 @@
   {"id":"pmxl9wn70ql2","name":"Bùi Đình Thái","gender":"m","dead":true,"father":"pmxl9w31wba1","mother":"pmxl9uwoc25x","order":3},
   {"id":"pmxl9wy8sg3x","name":"Bùi Văn Quý","gender":"m","spouses":["pmxl9v5as6zo"]},
   {"id":"pmxl9x3bwrqj","name":"Bùi Văn Dao","gender":"m","father":"pmxl9wy8sg3x","mother":"pmxl9v5as6zo","order":1},
-  {"id":"pmxl9xyn0a3m","name":"Bùi Văn Dggffg","gender":"m","father":"pmxl9wy8sg3x","mother":"pmxl9v5as6zo"},
+  {"id":"pmxl9xyn0a3m","name":"Bùi Văn Dinh","gender":"m","father":"pmxl9wy8sg3x","mother":"pmxl9v5as6zo"},
   {"id":"pmxl9yaf005h","name":"Bùi Văn Héng","gender":"m","spouses":["pmxl9vbms6v4"]},
   {"id":"pmxl9yihgxhj","name":"Bùi Thị Quế","gender":"f","father":"pmxl9yaf005h","mother":"pmxl9vbms6v4","order":1},
   {"id":"pmxl9ymfo682","name":"Bùi Văn Chín","gender":"m","father":"pmxl9yaf005h","mother":"pmxl9vbms6v4","order":2},
