@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797124679447,
+ "updated": 1797124709360,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -224,6 +224,9 @@
   {"id":"pmxl5ltxidob","name":"Bùi Văn Thường","gender":"m","birth":"1984","father":"pmxl5fykervm","mother":"pmxl5fql1jmv","order":1},
   {"id":"pmxl5m0tacsy","name":"Bùi Văn Thiều","gender":"m","birth":"1987","father":"pmxl5fykervm","mother":"pmxl5fql1jmv","order":2},
   {"id":"pmxl5m6e5t99","name":"Bùi Văn Thơ","gender":"m","father":"pmxl5fykervm","mother":"pmxl5fql1jmv","order":3},
-  {"id":"pmxl5mml2wdc","name":"Trần Thị Dung","gender":"f","spouses":["pmxl5ltxidob"]}
+  {"id":"pmxl5mml2wdc","name":"Trần Thị Dung","gender":"f","spouses":["pmxl5ltxidob"]},
+  {"id":"pmxl5my4m5ca","name":"Bùi Thị","gender":"f","father":"pmxl5ltxidob","mother":"pmxl5mml2wdc","order":1},
+  {"id":"pmxl5n2pi3nk","name":"Bùi Thị","gender":"f","father":"pmxl5m6e5t99"},
+  {"id":"pmxl5n9n2s32","name":"Bùi Thị","gender":"f","father":"pmxl5m6e5t99"}
  ]
 }
