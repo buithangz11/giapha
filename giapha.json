@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134309707,
+ "updated": 1797134330376,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -270,6 +270,8 @@
   {"id":"pmxlbcf2j7ay","name":"Bùi Thị","gender":"m","father":"pmxlbcc17cj7","mother":"pmxlbbw63ili"},
   {"id":"pmxlbcitfwz2","name":"Bùi Thị","gender":"m","father":"pmxlbcc17cj7","mother":"pmxlbbw63ili"},
   {"id":"pmxlbctej6ud","name":"Đinh Công Cùi","gender":"m","spouses":["pmxlap1j864c"]},
-  {"id":"pmxlbczw3vhb","name":"Đinh Thị Nương","gender":"f","father":"pmxlbctej6ud","mother":"pmxlap1j864c","order":1}
+  {"id":"pmxlbczw3vhb","name":"Đinh Thị Nương","gender":"f","father":"pmxlbctej6ud","mother":"pmxlap1j864c","order":1},
+  {"id":"pmxlbdbwr3jk","name":"Đinh Công Ninh","gender":"m","alias":"Khệt","father":"pmxlbctej6ud","mother":"pmxlap1j864c","order":2},
+  {"id":"pmxlbdh4bu2r","name":"Bùi Văn Thân","gender":"m","spouses":["pmxlbczw3vhb"]}
  ]
 }
