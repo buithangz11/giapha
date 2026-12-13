@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797125933989,
+ "updated": 1797125961195,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -274,6 +274,8 @@
   {"id":"pmxl6cdv9r30","name":"Bùi Thị Dung","gender":"f","father":"pmxl6ajhptpw","order":1},
   {"id":"pmxl6clodzei","name":"Bùi Văn Dướng","gender":"m","father":"pmxl6ajhptpw","order":2},
   {"id":"pmxl6d8ktrh6","name":"Bùi Thị Ánh","gender":"f","father":"pmxl6awa5cfe","order":1},
-  {"id":"pmxl6di4tvoi","name":"Bùi Văn Dướng","gender":"m","father":"pmxl6awa5cfe","order":2}
+  {"id":"pmxl6di4tvoi","name":"Bùi Văn Dướng","gender":"m","father":"pmxl6awa5cfe","order":2},
+  {"id":"pmxl6dydxvpm","name":"Bùi Văn Thạo","gender":"m","father":"pmxl6aad9imf","order":1},
+  {"id":"pmxl6e3p9s2z","name":"Bùi Văn Nguyên","gender":"m","father":"pmxl6aad9imf","order":2}
  ]
 }
