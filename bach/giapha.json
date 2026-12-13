@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797134455855,
+ "updated": 1797134469334,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -51,7 +51,7 @@
   {"id":"pmxio3w7kges","name":"Bùi Minh Châu","gender":"f","birth":"7/3/2026","father":"pmxio3p2meam","order":1},
   {"id":"pmxio49sfas1","name":"Bùi Lan Anh","gender":"f","spouses":["pmxio3p2meam"],"birth":"15/12/2006","order":2},
   {"id":"pmxio4jyggg4","name":"Bùi Thị Nguyệt","gender":"f","birth":"1998","mother":"pmxin7kq0r4n","order":1},
-  {"id":"pmxio4xvmhzd","name":"Bùi Văn Lập","gender":"m","birth":"1976","order":1,"spouses":["pmxin7kq0r4n"]},
+  {"id":"pmxio4xvmhzd","name":"Bùi Văn Lập","gender":"m","birth":"1975","order":1,"spouses":["pmxin7kq0r4n"]},
   {"id":"pmxio558icei","name":"Bùi Hải Đăng","gender":"m","birth":"2005","father":"pmxio4xvmhzd","mother":"pmxin7kq0r4n","order":2},
   {"id":"pmxioku9g45o","name":"Bạch Công Tệt","gender":"m","dead":true,"spouses":["pmxiol0hho6x"]},
   {"id":"pmxiol0hho6x","name":"Bùi Thị À","gender":"f","dead":true,"spouses":["pmxioku9g45o"]},
