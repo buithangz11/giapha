@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797125676997,
+ "updated": 1797125695395,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -258,6 +258,8 @@
   {"id":"pmxl65cq5xd5","name":"Đinh Thị Hồng Nhung","gender":"m","father":"pmxl64ozxt92","mother":"pmxl63g7x3ci"},
   {"id":"pmxl66bphh85","name":"Bùi Văn Di","gender":"m","spouses":["pmxl643tpgvx"]},
   {"id":"pmxl67cod4hw","name":"Bùi Thị Lờn","gender":"f","order":4,"spouses":["pmxl5skslhjg"]},
-  {"id":"pmxl680b1u5l","name":"Bùi Văn Lò","gender":"m","birth":"1991","father":"pmxl5skslhjg","mother":"pmxl67cod4hw","order":1}
+  {"id":"pmxl680b1u5l","name":"Bùi Văn Lò","gender":"m","birth":"1991","father":"pmxl5skslhjg","mother":"pmxl67cod4hw","order":1},
+  {"id":"pmxl686mdu60","name":"Bùi Văn Lành","gender":"m","birth":"1995","father":"pmxl5skslhjg","mother":"pmxl67cod4hw","order":2},
+  {"id":"pmxl68e3xr3n","name":"Bùi Văn Đạo","gender":"m","birth":"2000","father":"pmxl5skslhjg","mother":"pmxl67cod4hw","order":3}
  ]
 }
