@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134167403,
+ "updated": 1797134227337,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -254,6 +254,13 @@
   {"id":"pmxlb98lvlyk","name":"Bùi Văn Cường","gender":"m","father":"pmxlaok100k2","order":2},
   {"id":"pmxlb9d3f1yu","name":"Bùi Văn Chiến","gender":"m","father":"pmxlaok100k2","order":3},
   {"id":"pmxlb9jrnj8b","name":"Bùi Văn Bảy","gender":"m","spouses":["pmxlb940r8t5"]},
-  {"id":"pmxlb9zobmkc","name":"Bùi Thị Anh","gender":"m","father":"pmxlb9jrnj8b","mother":"pmxlb940r8t5","order":1}
+  {"id":"pmxlb9zobmkc","name":"Bùi Thị Anh","gender":"m","father":"pmxlb9jrnj8b","mother":"pmxlb940r8t5","order":1},
+  {"id":"pmxlbagvgyks","name":"Bùi Văn An","gender":"m","father":"pmxlb9jrnj8b","mother":"pmxlb940r8t5","order":2},
+  {"id":"pmxlbamzv9mj","name":"Bùi Thị","gender":"m","father":"pmxlb98lvlyk"},
+  {"id":"pmxlbaruz3w7","name":"Bùi Thị Vân","gender":"f","spouses":["pmxlb98lvlyk"]},
+  {"id":"pmxlbaxcky9u","name":"Bùi Thị Nga","gender":"f","spouses":["pmxlb9d3f1yu"]},
+  {"id":"pmxlbb0p758l","name":"Bùi Văn","gender":"m","father":"pmxlb9d3f1yu","mother":"pmxlbaxcky9u"},
+  {"id":"pmxlbb4t0dbl","name":"Bùi Thị","gender":"m","father":"pmxlb98lvlyk","mother":"pmxlbaruz3w7"},
+  {"id":"pmxlbb9s3c3v","name":"Bùi Văn","gender":"m","father":"pmxlb9d3f1yu","mother":"pmxlbaxcky9u"}
  ]
 }
