@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797124481005,
+ "updated": 1797124501955,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -212,7 +212,8 @@
   {"id":"pmxl5hg32p8z","name":"Bùi Thị Nhung","gender":"f","father":"pmxl5h9rio9g","mother":"pmxl5gcnie0b","order":1},
   {"id":"pmxl5hlza2ag","name":"Bùi Thị","gender":"f","father":"pmxl5h9rio9g","mother":"pmxl5gcnie0b","order":2},
   {"id":"pmxl5hqzau42","name":"Bùi Văn","gender":"m","father":"pmxl5h9rio9g","mother":"pmxl5gcnie0b","order":3},
-  {"id":"pmxl5i2kumte","name":"Bạch Công Luật","gender":"m","birth":"1980","dead":true,"mother":"pmxl5glymtbz"},
-  {"id":"pmxl5idguk1d","name":"Bạch Công Luật","gender":"m","dead":true,"spouses":["pmxl5glymtbz"]}
+  {"id":"pmxl5i2kumte","name":"Bạch Thị Ngọc Huê","gender":"f","mother":"pmxl5glymtbz","order":1},
+  {"id":"pmxl5idguk1d","name":"Bạch Công Luật","gender":"m","dead":true,"spouses":["pmxl5glymtbz"]},
+  {"id":"pmxl5itbi4hb","name":"Bạch Công Lộc","gender":"m","father":"pmxl5idguk1d","mother":"pmxl5glymtbz","order":2}
  ]
 }
