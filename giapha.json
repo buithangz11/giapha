@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797131313721,
+ "updated": 1797131333804,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -134,6 +134,6 @@
   {"id":"pmxl9jrgc3c3","name":"Bùi Thị Chanh","gender":"m","father":"pmxl9bj4kxzj","order":1},
   {"id":"pmxl9jzk4nxc","name":"Bùi Thị Thạnh","gender":"f","father":"pmxl9bj4kxzj","order":2},
   {"id":"pmxl9kehwdip","name":"Bùi Văn Thiện","gender":"m","father":"pmxl9bj4kxzj","order":3},
-  {"id":"pmxl9ktlo3nw","name":"Bùi Văn","gender":"m","father":"pmxl9bj4kxzj","order":5}
+  {"id":"pmxl9ktlo3nw","name":"Bùi Văn Th","gender":"m","father":"pmxl9bj4kxzj","order":4}
  ]
 }
