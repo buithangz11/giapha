@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797130686924,
+ "updated": 1797130705313,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -100,7 +100,7 @@
   {"id":"pmxl94eu4q6p","name":"Bùi Văn Mạnh","gender":"m","spouses":["pmxl8fvg4tzq"]},
   {"id":"pmxl95lyckuo","name":"Bạch Thị Khinh","gender":"f","spouses":["pmxl872ilqhx"]},
   {"id":"pmxl96518cno","name":"Bùi Thị Bịnh","gender":"f","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":1},
-  {"id":"pmxl96fxw4uq","name":"Bùi Thị Bàng","gender":"f","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":2},
+  {"id":"pmxl96fxw4uq","name":"Bùi Thị Bàng","gender":"f","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":2,"home":"Đú Sáng"},
   {"id":"pmxl96m9wot9","name":"Bùi Thị Thảnh","gender":"f","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":3},
   {"id":"pmxl96rn8f9s","name":"Bùi Văn Quỳnh","gender":"m","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":4},
   {"id":"pmxl9701wayi","name":"Bạch Công","gender":"m","spouses":["pmxl96518cno"]},
