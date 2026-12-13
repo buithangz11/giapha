@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134285908,
+ "updated": 1797134299409,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -268,6 +268,7 @@
   {"id":"pmxlbc7038t7","name":"Bùi Văn","gender":"m","father":"pmxlbbkgrrub"},
   {"id":"pmxlbcc17cj7","name":"Bùi Văn Thuận","gender":"m","spouses":["pmxlbbw63ili"]},
   {"id":"pmxlbcf2j7ay","name":"Bùi Thị","gender":"m","father":"pmxlbcc17cj7","mother":"pmxlbbw63ili"},
-  {"id":"pmxlbcitfwz2","name":"Bùi Thị","gender":"m","father":"pmxlbcc17cj7","mother":"pmxlbbw63ili"}
+  {"id":"pmxlbcitfwz2","name":"Bùi Thị","gender":"m","father":"pmxlbcc17cj7","mother":"pmxlbbw63ili"},
+  {"id":"pmxlbctej6ud","name":"Đinh Công Cùi","gender":"m","spouses":["pmxlap1j864c"]}
  ]
 }
