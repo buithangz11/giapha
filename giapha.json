@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797131803661,
+ "updated": 1797131820091,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -159,6 +159,8 @@
   {"id":"pmxl9uq2slpj","name":"Bùi Thị Xè","gender":"f","spouses":["pmxl87zotcoh"]},
   {"id":"pmxl9uwoc25x","name":"Bùi Thị Y","gender":"m","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":1},
   {"id":"pmxl9v5as6zo","name":"Bùi Thị Khuyên","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":2},
-  {"id":"pmxl9vbms6v4","name":"Bùi Thị Nga","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":3}
+  {"id":"pmxl9vbms6v4","name":"Bùi Thị Nga","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":3},
+  {"id":"pmxl9vickeao","name":"Bùi Thị Nghi","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":4},
+  {"id":"pmxl9voho74m","name":"Bùi Văn Kỷ","gender":"m","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":5}
  ]
 }
