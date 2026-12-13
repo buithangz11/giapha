@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134241782,
+ "updated": 1797134256549,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -262,6 +262,7 @@
   {"id":"pmxlbb0p758l","name":"Bùi Văn","gender":"m","father":"pmxlb9d3f1yu","mother":"pmxlbaxcky9u"},
   {"id":"pmxlbb4t0dbl","name":"Bùi Thị","gender":"m","father":"pmxlb98lvlyk","mother":"pmxlbaruz3w7"},
   {"id":"pmxlbb9s3c3v","name":"Bùi Văn","gender":"m","father":"pmxlb9d3f1yu","mother":"pmxlbaxcky9u"},
-  {"id":"pmxlbbkgrrub","name":"Bùi Văn Tuấn","gender":"m","father":"pmxlaoqwsgaf","order":1}
+  {"id":"pmxlbbkgrrub","name":"Bùi Văn Tuấn","gender":"m","father":"pmxlaoqwsgaf","order":1},
+  {"id":"pmxlbbw63ili","name":"Bùi Thị Oanh","gender":"f","alias":"Ong","father":"pmxlaoqwsgaf","order":2}
  ]
 }
