@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134680541,
+ "updated": 1797134699840,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -278,6 +278,8 @@
   {"id":"pmxlbe1sjhv7","name":"Vì Thị Sim","gender":"f","spouses":["pmxlbdbwr3jk"]},
   {"id":"pmxlbebazanf","name":"Đinh Thị Thanh","gender":"f","father":"pmxlbdbwr3jk","mother":"pmxlbe1sjhv7","order":1},
   {"id":"pmxlbehwcxf7","name":"Đinh Thanh Bình","gender":"m","father":"pmxlbdbwr3jk","mother":"pmxlbe1sjhv7","order":2},
-  {"id":"pmxlbkzerm37","name":"Bạch Công Hoàng","gender":"m","father":"pmxl92u1063l","mother":"pmxl8etj1crb","order":1}
+  {"id":"pmxlbkzerm37","name":"Bạch Công Hoàng","gender":"m","father":"pmxl92u1063l","mother":"pmxl8etj1crb","order":1},
+  {"id":"pmxlbl5yzdvx","name":"Bạch Công fdfd","gender":"m","father":"pmxl92u1063l","mother":"pmxl8etj1crb"},
+  {"id":"pmxlble7na60","name":"Bùi Văn","gender":"m","father":"pmxl93nrog9v","mother":"pmxl8fcgs7xz"}
  ]
 }
