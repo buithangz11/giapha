@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797124542778,
+ "updated": 1797124561165,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -216,6 +216,6 @@
   {"id":"pmxl5idguk1d","name":"Bạch Công Luật","gender":"m","dead":true,"spouses":["pmxl5glymtbz"]},
   {"id":"pmxl5itbi4hb","name":"Bạch Công Lộc","gender":"m","father":"pmxl5idguk1d","mother":"pmxl5glymtbz","order":2},
   {"id":"pmxl5j4ae2n6","name":"Bùi Văn Sỹ","gender":"f","spouses":["pmxl5guc6pyq"]},
-  {"id":"pmxl5joz22b2","name":"Bùi Văn Huyện","gender":"m","father":"pmxl5f8lp7a3","mother":"pmxl5eyfp5vl","order":1}
+  {"id":"pmxl5joz22b2","name":"Bạch Công Huyện","gender":"m","father":"pmxl5f8lp7a3","mother":"pmxl5eyfp5vl","order":1}
  ]
 }
