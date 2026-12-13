@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134858174,
+ "updated": 1797134948373,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -36,7 +36,7 @@
   {"id":"id_1791273747578","name":"Bùi Văn Tiến","gender":"m","birth":"1989","father":"4","mother":"4s"},
   {"id":"id_1791273747578s","name":"Bạch Thị Mừng","gender":"f","spouses":["id_1791273747578"]},
   {"id":"id_1791273786139","name":"Bùi Thị Lờn","gender":"f","birth":"1967","bio":"Đi làm dâu","father":"1","mother":"1s"},
-  {"id":"id_1791273786139s","name":"Bùi Văn Cầu","gender":"m","spouses":["id_1791273786139"]},
+  {"id":"id_1791273786139s","name":"Bùi Văn Đàn","gender":"m","spouses":["id_1791273786139"]},
   {"id":"id_1791273805620","name":"Bùi Văn Lò","gender":"m","birth":"1991","mother":"id_1791273786139","father":"id_1791273786139s"},
   {"id":"id_1791273805620s","name":"bùi thị","gender":"f","spouses":["id_1791273805620"]},
   {"id":"id_1791273824509","name":"Bùi Văn Lành","gender":"m","birth":"1995","mother":"id_1791273786139","father":"id_1791273786139s"},
