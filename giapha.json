@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797129306918,
+ "updated": 1797129320797,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -83,6 +83,7 @@
   {"id":"pmxl8azglupe","name":"Bạch Thị Quý","gender":"f","mother":"pmxl8aai57bf","order":1},
   {"id":"pmxl8b7pw1vq","name":"Bạch Công Tịnh","gender":"m","spouses":["pmxl8aai57bf"]},
   {"id":"pmxl8bf19rse","name":"Bạch Thị Quy","gender":"f","father":"pmxl8b7pw1vq","mother":"pmxl8aai57bf","order":2},
-  {"id":"pmxl8dt7w46k","name":"Bạch Công Luật","gender":"m","father":"pmxl8b7pw1vq","mother":"pmxl8aai57bf","order":3}
+  {"id":"pmxl8dt7w46k","name":"Bạch Công Luật","gender":"m","father":"pmxl8b7pw1vq","mother":"pmxl8aai57bf","order":3},
+  {"id":"pmxl8e40k3ef","name":"Bạch Thị Lệ","gender":"f","father":"pmxl8b7pw1vq","mother":"pmxl8aai57bf","order":4}
  ]
 }
