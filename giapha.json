@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797131846298,
+ "updated": 1797131865058,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -163,6 +163,8 @@
   {"id":"pmxl9vickeao","name":"Bùi Thị Nghi","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":4},
   {"id":"pmxl9voho74m","name":"Bùi Văn Kỷ","gender":"m","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":5},
   {"id":"pmxl9w31wba1","name":"Bùi Đình Thi","gender":"m","dead":true,"spouses":["pmxl9uwoc25x"]},
-  {"id":"pmxl9w8pov7a","name":"Bùi Thị Lợi","gender":"f","father":"pmxl9w31wba1","mother":"pmxl9uwoc25x","order":1}
+  {"id":"pmxl9w8pov7a","name":"Bùi Thị Lợi","gender":"f","father":"pmxl9w31wba1","mother":"pmxl9uwoc25x","order":1},
+  {"id":"pmxl9wh1wiyi","name":"Bùi Đình Thứ","gender":"m","birth":"1980","father":"pmxl9w31wba1","mother":"pmxl9uwoc25x","order":2},
+  {"id":"pmxl9wn70ql2","name":"Bùi Đình Thái","gender":"m","dead":true,"father":"pmxl9w31wba1","mother":"pmxl9uwoc25x","order":3}
  ]
 }
