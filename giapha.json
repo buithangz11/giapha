@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797131018687,
+ "updated": 1797131047648,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -107,7 +107,7 @@
   {"id":"pmxl98xl0sho","name":"Bùi Thị","gender":"m","father":"pmxl96rn8f9s","order":1},
   {"id":"pmxl991l84qp","name":"Bùi Kim Thị","gender":"f","spouses":["pmxl96rn8f9s"]},
   {"id":"pmxl9974kzre","name":"Bùi Văn","gender":"m","father":"pmxl96rn8f9s","mother":"pmxl991l84qp","order":2},
-  {"id":"pmxl9abboi11","name":"Bùi Văn Dơn","gender":"m","father":"anc_child_1","order":2},
+  {"id":"pmxl9abboi11","name":"Bùi Văn Dơn","gender":"m","father":"anc_child_1","order":2,"dead":true,"spouses":["pmxl9eppwngk"]},
   {"id":"pmxl9ao3gzu4","name":"Bùi Thị Giản","gender":"f","father":"anc_child_1","order":3},
   {"id":"pmxl9avd88sy","name":"Bùi Thị Chạy","gender":"f","father":"anc_child_1","order":1,"dead":true,"spouses":["pmxl9dijw9to"]},
   {"id":"pmxl9bj4kxzj","name":"Bùi Văn Chung","gender":"m","father":"anc_child_1","order":4},
@@ -118,6 +118,9 @@
   {"id":"pmxl9dxp0as2","name":"Bùi Xuân Tiến","gender":"m","father":"pmxl9dijw9to","mother":"pmxl9avd88sy","order":1},
   {"id":"pmxl9e2wcim0","name":"Bùi Xuân Tới","gender":"m","father":"pmxl9dijw9to","mother":"pmxl9avd88sy","order":2},
   {"id":"pmxl9eedgkw9","name":"Bùi fsdffsd","gender":"m","father":"pmxl9e2wcim0"},
-  {"id":"pmxl9ei448iv","name":"Bùi fdsfsfsfd","gender":"m","father":"pmxl9e2wcim0"}
+  {"id":"pmxl9ei448iv","name":"Bùi fdsfsfsfd","gender":"m","father":"pmxl9e2wcim0"},
+  {"id":"pmxl9eppwngk","name":"Bùi Thị Cường","gender":"f","spouses":["pmxl9abboi11"]},
+  {"id":"pmxl9eyq4oci","name":"Bùi Văn Lập","gender":"m","father":"pmxl9abboi11","mother":"pmxl9eppwngk","order":1},
+  {"id":"pmxl9f4fhxlv","name":"Bùi Văn Công","gender":"m","father":"pmxl9abboi11","mother":"pmxl9eppwngk","order":2}
  ]
 }
