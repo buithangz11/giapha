@@ -4,9 +4,9 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797134613715,
+ "updated": 1797134624474,
  "people": [
-  {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
+  {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
   {"id":"mf","name":"Bùi Văn","gender":"m","alias":"Phúc Quý","birth":"1870","death":"1940","dead":true,"gio":{"d":4,"m":5},"spouses":["mm"]},
   {"id":"mm","name":"Bùi Thị","gender":"f","alias":"Hiền Thục","birth":"1875","death":"1948","dead":true,"gio":{"d":22,"m":9},"spouses":["mf"]},
