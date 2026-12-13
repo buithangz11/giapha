@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797130676164,
+ "updated": 1797130686924,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -104,6 +104,7 @@
   {"id":"pmxl96m9wot9","name":"Bùi Thị Thảnh","gender":"f","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":3},
   {"id":"pmxl96rn8f9s","name":"Bùi Văn Quỳnh","gender":"m","father":"pmxl872ilqhx","mother":"pmxl95lyckuo","order":4},
   {"id":"pmxl9701wayi","name":"Bạch Công","gender":"m","spouses":["pmxl96518cno"]},
-  {"id":"pmxl975tw97l","name":"Bạch Công Thắng","gender":"m","father":"pmxl9701wayi","mother":"pmxl96518cno","order":1}
+  {"id":"pmxl975tw97l","name":"Bạch Công Thắng","gender":"m","father":"pmxl9701wayi","mother":"pmxl96518cno","order":1},
+  {"id":"pmxl97e4s3sy","name":"Bạch Thị","gender":"m","father":"pmxl9701wayi","mother":"pmxl96518cno","order":2}
  ]
 }
