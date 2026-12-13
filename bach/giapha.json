@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797124501955,
+ "updated": 1797124520314,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -206,7 +206,7 @@
   {"id":"pmxl5fykervm","name":"Bùi Văn Cắt","gender":"m","dead":true,"spouses":["pmxl5fql1jmv"]},
   {"id":"pmxl5gcnie0b","name":"Bùi Thị Bình","gender":"f","father":"pmxl5e446eqj","mother":"pmxl5fgimeqa","order":1},
   {"id":"pmxl5glymtbz","name":"Bùi Thị Quỳnh","gender":"f","father":"pmxl5e446eqj","mother":"pmxl5fgimeqa","order":2},
-  {"id":"pmxl5guc6pyq","name":"Bùi Thị Hương","gender":"m","father":"pmxl5e446eqj","mother":"pmxl5fgimeqa","order":3},
+  {"id":"pmxl5guc6pyq","name":"Bùi Thị Hương","gender":"f","father":"pmxl5e446eqj","mother":"pmxl5fgimeqa","order":3,"spouses":["pmxl5j4ae2n6"]},
   {"id":"pmxl5h0yus6j","name":"Bùi Văn Sơn","gender":"m","father":"pmxl5e446eqj","mother":"pmxl5fgimeqa","order":4},
   {"id":"pmxl5h9rio9g","name":"Bùi Văn Xưởng","gender":"m","dead":true,"spouses":["pmxl5gcnie0b"]},
   {"id":"pmxl5hg32p8z","name":"Bùi Thị Nhung","gender":"f","father":"pmxl5h9rio9g","mother":"pmxl5gcnie0b","order":1},
@@ -214,6 +214,7 @@
   {"id":"pmxl5hqzau42","name":"Bùi Văn","gender":"m","father":"pmxl5h9rio9g","mother":"pmxl5gcnie0b","order":3},
   {"id":"pmxl5i2kumte","name":"Bạch Thị Ngọc Huê","gender":"f","mother":"pmxl5glymtbz","order":1},
   {"id":"pmxl5idguk1d","name":"Bạch Công Luật","gender":"m","dead":true,"spouses":["pmxl5glymtbz"]},
-  {"id":"pmxl5itbi4hb","name":"Bạch Công Lộc","gender":"m","father":"pmxl5idguk1d","mother":"pmxl5glymtbz","order":2}
+  {"id":"pmxl5itbi4hb","name":"Bạch Công Lộc","gender":"m","father":"pmxl5idguk1d","mother":"pmxl5glymtbz","order":2},
+  {"id":"pmxl5j4ae2n6","name":"Bùi Văn Sỹ","gender":"f","spouses":["pmxl5guc6pyq"]}
  ]
 }
