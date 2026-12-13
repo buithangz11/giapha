@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1797130880235,
+ "updated": 1797130890395,
  "people": [
   {"id":"pf","name":"Bùi Văn Mồi","gender":"m","alias":"Thuần Hậu","birth":"1868","dead":true,"gio":{"d":10,"m":2},"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cầm","gender":"f","alias":"Từ Đức","birth":"1872","death":"1942","dead":true,"gio":{"d":18,"m":7},"spouses":["pf"]},
@@ -110,6 +110,7 @@
   {"id":"pmxl9abboi11","name":"Bùi Văn Dơn","gender":"m","father":"anc_child_1","order":2},
   {"id":"pmxl9ao3gzu4","name":"Bùi Thị Giản","gender":"f","father":"anc_child_1","order":3},
   {"id":"pmxl9avd88sy","name":"Bùi Thị Chạy","gender":"f","father":"anc_child_1","order":1},
-  {"id":"pmxl9bj4kxzj","name":"Bùi Văn Chung","gender":"m","father":"anc_child_1","order":4}
+  {"id":"pmxl9bj4kxzj","name":"Bùi Văn Chung","gender":"m","father":"anc_child_1","order":4},
+  {"id":"pmxl9bpbojdi","name":"Bùi Văn Kết","gender":"m","father":"anc_child_1","order":5}
  ]
 }
