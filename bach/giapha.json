@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1796978783193,
+ "updated": 1797123199188,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -22,7 +22,7 @@
   {"id":"pmxin650tj6j","name":"Bạch Thị Chiển","gender":"f","birth":"1962","father":"bach1","mother":"pmximfz9q8ui","order":1},
   {"id":"pmxin6fqt8in","name":"Bạch Thị Xuyên","gender":"f","birth":"1964","father":"bach1","mother":"pmximfz9q8ui","order":2},
   {"id":"pmxin6z06bjm","name":"Bạch Thị Dạnh","gender":"f","birth":"1968","father":"bach1","mother":"pmximfz9q8ui","order":4},
-  {"id":"pmxin7ap36ur","name":"Bạch Thị Như","gender":"f","birth":"1970","father":"bach1","mother":"pmximfz9q8ui","order":5},
+  {"id":"pmxin7ap36ur","name":"Bạch Thị Như","gender":"f","birth":"1/1/1972","father":"bach1","mother":"pmximfz9q8ui","order":5,"spouses":["pmxio3eil76s"]},
   {"id":"pmxin7kq0r4n","name":"Bạch Thị Nhiên","gender":"f","birth":"1976","father":"bach1","mother":"pmximfz9q8ui","order":6},
   {"id":"pmxinxiclusx","name":"Bùi Văn Tạo","gender":"m","birth":"1957","spouses":["pmxin650tj6j"]},
   {"id":"pmxinxpnjp96","name":"Bùi Văn Dao","gender":"m","birth":"1990","father":"pmxinxiclusx","mother":"pmxin650tj6j","order":1},
