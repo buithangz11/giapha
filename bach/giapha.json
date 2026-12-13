@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797123779479,
+ "updated": 1797123803319,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -176,6 +176,7 @@
   {"id":"pmxl513piy0f","name":"Bùi Thị Nia","gender":"f","dead":true,"father":"pmxiol6jpu5p","mother":"pmxiolc6lahf","order":2},
   {"id":"pmxl51iuuza9","name":"Bùi Thị Củm","gender":"f","father":"pmxiol6jpu5p","mother":"pmxiolc6lahf","order":3},
   {"id":"pmxl51wtykys","name":"Bùi Thị Nịa","gender":"f","dead":true,"father":"pmxiol6jpu5p","mother":"pmxiolc6lahf","order":4},
-  {"id":"pmxl5333qpps","name":"Bùi Văn Khoản","gender":"m","dead":true,"father":"pmxiol6jpu5p","mother":"pmxiolc6lahf","order":6}
+  {"id":"pmxl5333qpps","name":"Bùi Văn Khoản","gender":"m","dead":true,"father":"pmxiol6jpu5p","mother":"pmxiolc6lahf","order":6},
+  {"id":"pmxl53upic74","name":"Bùi Văn Nai","gender":"m","dead":true,"spouses":["pmxl5017iy12"]}
  ]
 }
