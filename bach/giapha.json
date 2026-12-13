@@ -5,7 +5,7 @@
  "root": "bach1",
  "genStart": 1,
  "nhanGoc": "Tổ họ Bạch",
- "updated": 1797124599256,
+ "updated": 1797124610135,
  "people": [
   {"id":"bach1","name":"Bạch Mai Tỉnh","gender":"m","bio":"Ông ngoại. Bấm “Sửa thông tin” để ghi tên thật.","birth":"10/8/1934","father":"pmxioku9g45o","mother":"pmxiol0hho6x","spouses":["pmximfz9q8ui"],"order":3},
   {"id":"b3","name":"Bùi Văn Lừ","gender":"m","birth":"12/12/1963","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["b3s"]},
@@ -219,6 +219,7 @@
   {"id":"pmxl5joz22b2","name":"Bạch Công Huyện","gender":"m","father":"pmxl5f8lp7a3","mother":"pmxl5eyfp5vl","order":1},
   {"id":"pmxl5kivyc7t","name":"Bạch Công Tâm","gender":"m","father":"pmxl5f8lp7a3","mother":"pmxl5eyfp5vl","order":2},
   {"id":"pmxl5kqo6a2u","name":"Bạch Công Thiện","gender":"m","father":"pmxl5f8lp7a3","mother":"pmxl5eyfp5vl","order":3},
-  {"id":"pmxl5kwpi6xs","name":"Bùi Thị Thoa","gender":"f","spouses":["pmxl5joz22b2"]}
+  {"id":"pmxl5kwpi6xs","name":"Bùi Thị Thoa","gender":"f","spouses":["pmxl5joz22b2"]},
+  {"id":"pmxl5l3i6oer","name":"Bùi Thị Lan","gender":"f","spouses":["pmxl5kivyc7t"]}
  ]
 }
