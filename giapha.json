@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1798364191257,
+ "updated": 1798364224284,
  "people": [
   {"id":"pf","name":"Bùi Văn Muồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cằm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -134,7 +134,7 @@
   {"id":"pmxl9mkfgban","name":"Bùi Thị","gender":"m","dead":true,"father":"pmxl9bpbojdi","mother":"pmxl9lmhoufo","order":1},
   {"id":"pmxl9nx10vpy","name":"Bùi Văn Tiếp","gender":"m","spouses":["pmxl87o6d05j"],"dead":true},
   {"id":"pmxl9oj0s98h","name":"Bùi Thị Giàng","gender":"f","father":"pmxl87o6d05j","mother":"pmxl9nx10vpy","order":1,"bio":"Miền Nam"},
-  {"id":"pmxl9orhwyl6","name":"Bùi Văn Dâm","gender":"m","father":"pmxl87o6d05j","mother":"pmxl9nx10vpy","order":2},
+  {"id":"pmxl9orhwyl6","name":"Bùi Văn Dâm","gender":"m","father":"pmxl87o6d05j","mother":"pmxl9nx10vpy","order":2,"dead":true,"spouses":["pmy5nm9gz0bz"]},
   {"id":"pmxl9oy3hom0","name":"Bùi Văn Chẩm","gender":"m","father":"pmxl87o6d05j","mother":"pmxl9nx10vpy","order":3,"bio":"Miền Nam"},
   {"id":"pmxl9p61wzv9","name":"Bùi Thị Tứ","gender":"f","father":"pmxl87o6d05j","mother":"pmxl9nx10vpy","order":4},
   {"id":"pmxl9q1rwlsa","name":"Bùi Văn Nhuận","gender":"m","father":"pmxl9orhwyl6","order":1},
@@ -299,6 +299,7 @@
   {"id":"pmy5neaitvuq","name":"Bùi Văn Chiến","gender":"m","bio":"Thung Mường","spouses":["pmxl9ao3gzu4"]},
   {"id":"pmy5nhgmsxwe","name":"Bùi Văn Đức","gender":"m","dead":true,"father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":2},
   {"id":"pmy5nliszkbp","name":"Bùi Văn Khẩm","gender":"m","order":1,"spouses":["pmxl9oj0s98h"]},
-  {"id":"pmy5nlnzn3fo","name":"Bùi Văn Thưởng","gender":"m","father":"pmy5nliszkbp","mother":"pmxl9oj0s98h","order":1}
+  {"id":"pmy5nlnzn3fo","name":"Bùi Văn Thưởng","gender":"m","father":"pmy5nliszkbp","mother":"pmxl9oj0s98h","order":1},
+  {"id":"pmy5nm9gz0bz","name":"Bùi Thị Lương","gender":"f","spouses":["pmxl9orhwyl6"]}
  ]
 }
