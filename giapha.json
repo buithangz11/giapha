@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1798364020430,
+ "updated": 1798364039906,
  "people": [
   {"id":"pf","name":"Bùi Văn Muồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cằm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -150,7 +150,7 @@
   {"id":"pmxl9tlakwin","name":"Bùi Thị ....","gender":"m","father":"pmxl9st8d72a","mother":"pmxl9rsusf7w"},
   {"id":"pmxl9uq2slpj","name":"Bùi Thị Xè","gender":"f","spouses":["pmxl87zotcoh"]},
   {"id":"pmxl9uwoc25x","name":"Bùi Thị Y","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":1},
-  {"id":"pmxl9v5as6zo","name":"Bùi Thị Khuyên","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":3,"spouses":["pmxl9wy8sg3x"]},
+  {"id":"pmxl9v5as6zo","name":"Bùi Thị Khuyên","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":3,"spouses":["pmxl9wy8sg3x"],"bio":"Làm dâu xóm Quê Kho (Mường Rếch)"},
   {"id":"pmxl9vbms6v4","name":"Bùi Thị Nga","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":4,"spouses":["pmxl9yaf005h"]},
   {"id":"pmxl9vickeao","name":"Bùi Thị Nghi","gender":"f","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":5,"spouses":["pmxla15nwex4"]},
   {"id":"pmxl9voho74m","name":"Bùi Văn Kỷ","gender":"m","father":"pmxl87zotcoh","mother":"pmxl9uq2slpj","order":6,"spouses":["pmxla2cv02qk"]},
