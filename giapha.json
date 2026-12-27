@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1798363537089,
+ "updated": 1798363558975,
  "people": [
   {"id":"pf","name":"Bùi Văn Muồi","gender":"m","alias":"Thuần Hậu","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cằm","gender":"f","alias":"Từ Đức","dead":true,"spouses":["pf"]},
@@ -282,6 +282,7 @@
   {"id":"pmy5n323kb6u","name":"Bùi Thị Cử","gender":"f","spouses":["pmxl8aq1hqn3"]},
   {"id":"pmy5n5kyfxmt","name":"Bùi Văn Ạo","gender":"m","bio":"xóm củ","spouses":["pmxl872ilqhx"]},
   {"id":"pmy5n76uv8to","name":"Bùi Văn Bạo","gender":"m","father":"pmy5n5kyfxmt","mother":"pmxl872ilqhx"},
-  {"id":"pmy5n7ndrcon","name":"Bùi Thị Bịnh","gender":"m","father":"pmy5n76uv8to","order":1}
+  {"id":"pmy5n7ndrcon","name":"Bùi Thị Bịnh","gender":"m","father":"pmy5n76uv8to","order":1},
+  {"id":"pmy5n855yjm1","name":"Bùi Thị Bàng","gender":"f","father":"pmy5n76uv8to","order":2}
  ]
 }
