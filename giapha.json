@@ -4,7 +4,7 @@
  "subtitle": "",
  "root": "1",
  "genStart": 1,
- "updated": 1798364584778,
+ "updated": 1798364606930,
  "people": [
   {"id":"pf","name":"Bùi Văn Muồi","gender":"m","dead":true,"spouses":["pm"]},
   {"id":"pm","name":"Bùi Thị Cằm","gender":"f","dead":true,"spouses":["pf"]},
@@ -17,7 +17,7 @@
   {"id":"3","name":"Bùi Văn Lừ","gender":"m","alias":"Chú Hai","birth":"12/12/1963","father":"1","mother":"1s","order":2,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","spouses":["3s"],"bio":"Ngày sinh 14/12/1963 - 20/10 Âm lịch"},
   {"id":"3s","name":"Bạch Thị Diệu","gender":"f","birth":"21/6/1966","spouses":["3"],"order":3,"home":"Thôn Củ, xã Mường Động, tỉnh Phú Thọ","bio":"Ngày sinh 24/6/1963 âm lịch 6/5"},
   {"id":"4","name":"Bùi Văn Chiểu","gender":"m","alias":"Chú Ba","birth":"1965","father":"1","mother":"1s"},
-  {"id":"4s","name":"Bùi Thị ...","gender":"f","spouses":["4"]},
+  {"id":"4s","name":"Bùi Thị Huân","gender":"f","spouses":["4"]},
   {"id":"6","name":"Bùi Văn Khương","gender":"m","birth":"1984","father":"2","mother":"2s","order":1,"home":"Bình Dương , thành phố HCM","spouses":["6s"]},
   {"id":"6s","name":"Trần Thị Mỹ Linh","gender":"f","birth":"1983","spouses":["6"],"home":"Bình Dương, Thành phố HCM"},
   {"id":"7","name":"Bùi Hoàng Anh","gender":"m","birth":"2016","father":"6","mother":"6s"},
